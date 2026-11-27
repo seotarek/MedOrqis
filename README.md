@@ -15,9 +15,10 @@
 [![npm version](https://img.shields.io/badge/npm-v2.1.2-cb3837?style=for-the-badge&logo=npm)](https://www.npmjs.com/package/medorqis)
 [![Verification: 36/36 Passed (100%)](https://img.shields.io/badge/Verification-36%2F36%20Passed%20(100%25)-brightgreen.svg?style=for-the-badge)](tests/reports/VERIFICATION_REPORT.md)
 [![GitHub CI](https://img.shields.io/badge/GitHub_CI-passing-success.svg?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/seotarek/MedOrqis/actions)
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg?style=for-the-badge)](LICENSE)
+[![License: Proprietary & IP Protected](https://img.shields.io/badge/License-Proprietary_%26_IP_Protected-crimson.svg?style=for-the-badge)](LICENSE)
+[![IP Status](https://img.shields.io/badge/IP_Status-Patent_%26_Copyright_Pending-purple.svg?style=for-the-badge)](LICENSE)
 
-**MedOrqis** is an open-source, evidence-grounded, cross-platform ecosystem of **24 specialized clinical AI skills**, **12 deterministic zero-token clinical calculators & safety engines**, and multi-platform adapters (Skills CLI, Claude Code, Gemini CLI, Model Context Protocol, and OpenAI).
+**MedOrqis** is an evidence-grounded, cross-platform ecosystem of **24 specialized clinical AI skills**, **12 deterministic zero-token clinical calculators & safety engines**, and multi-platform adapters (Skills CLI, Claude Code, Gemini CLI, Model Context Protocol, and OpenAI).
 
 > [!TIP]
 > 🌐 **Interactive Web Hub & Live Zero-Token Calculators**:  
@@ -289,5 +290,7 @@ If you use MedOrqis in clinical informatics, medical AI research, or clinical de
 ---
 
 ## 📜 License
-Licensed under the [Apache License, Version 2.0](LICENSE).
+Licensed under **MedOrqis™ Proprietary & Restricted Research License** (Copyright © 2026 Eng. Tarek Mohamed / Tarek Khallaf. All Rights Reserved. Patent & Copyright Pending). See [LICENSE](LICENSE) for full terms.
+
+> **Notice**: Early baseline proof-of-concept scripts (v0.1) were shared under Apache 2.0 during initial academic testing. All post-trained clinical weights, specialized tool-calling adapters, curated bilingual datasets, and the production MedOrqis ecosystem are strictly proprietary and registered.
 Medical vocabularies and guidelines are attributed in [DATA_LICENSES_AND_ATTRIBUTIONS.md](DATA_LICENSES_AND_ATTRIBUTIONS.md).

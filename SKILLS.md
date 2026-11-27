@@ -3,7 +3,8 @@
 [![Verification: 100% Passed](https://img.shields.io/badge/Verification-100%25%20Passed-brightgreen.svg)](tests/reports/VERIFICATION_REPORT.md)
 [![Safety: IEC 62304 / ISO 14971](https://img.shields.io/badge/Safety%20Class-Class%20A%20%7C%20B%20%7C%20C-red.svg)](SAFETY_AND_GOVERNANCE.md)
 [![Skills: 24 Registered](https://img.shields.io/badge/Skills-24%20Medical%20Skills-teal.svg)](skills/)
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+[![License: Proprietary & IP Protected](https://img.shields.io/badge/License-Proprietary_%26_IP_Protected-crimson.svg)](LICENSE)
+[![IP Status](https://img.shields.io/badge/IP_Status-Patent_%26_Copyright_Pending-purple.svg)](LICENSE)
 
 Welcome to the official catalog of **MedOrqis (v2.1.0)** — an evidence-grounded, cross-platform ecosystem of **24 risk-stratified medical AI skills**, deterministic zero-token clinical calculators, and multi-platform adapters (Skills CLI, Claude Code, Gemini CLI, Model Context Protocol, and OpenAI).
 
