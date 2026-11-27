@@ -1,7 +1,7 @@
 # MedOrqis — Medical AI Skills Ecosystem (v2.1.2)
 
 [![Live Interactive Catalog](https://img.shields.io/badge/Live_Catalog-seotarek.github.io%2FMedOrqis-00e5a3?style=for-the-badge&logo=google-chrome&logoColor=black)](https://seotarek.github.io/MedOrqis/)
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.23937802-blue.svg?style=for-the-badge&logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.23937802)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24586066-blue.svg?style=for-the-badge&logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.24586066)
 [![PyPI version](https://img.shields.io/pypi/v/medorqis.svg?style=for-the-badge&logo=pypi&logoColor=white&color=3775A9)](https://pypi.org/project/medorqis/)
 [![Glama MCP Server](https://glama.ai/mcp/servers/seotarek/MedOrqis/badges/score.svg)](https://glama.ai/mcp/servers/seotarek/MedOrqis)
 [![TDQS Score](https://tdqs.dev/reports/f8u67tchoa/badge.svg)](https://tdqs.dev/reports/f8u67tchoa)
@@ -281,9 +281,9 @@ If you use MedOrqis in clinical informatics, medical AI research, or clinical de
   month        = nov,
   year         = 2026,
   publisher    = {Zenodo},
-  version      = {v2.1.1},
-  doi          = {10.5281/zenodo.23937802},
-  url          = {https://doi.org/10.5281/zenodo.23937802}
+  version      = {v2.1.2},
+  doi          = {10.5281/zenodo.24586066},
+  url          = {https://doi.org/10.5281/zenodo.24586066}
 }
 ```
 
