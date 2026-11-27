@@ -1,0 +1,27 @@
+{
+  "title": "MedOrqis: Bilingual (Arabic/English) Medical AI Skills Ecosystem & Zero-Token Clinical Calculators",
+  "description": "MedOrqis is a comprehensive clinical decision-support ecosystem featuring 24 specialized medical AI skills, deterministic zero-token clinical safety calculators, and cross-platform clinical tool-calling architectures. All rights reserved by author Eng. Tarek Mohamed (Tarek Khallaf).",
+  "creators": [
+    {
+      "name": "Mohamed, Tarek",
+      "affiliation": "MedOrqis / Eternal Pharma",
+      "orcid": ""
+    }
+  ],
+  "access_right": "open",
+  "license": "other-closed",
+  "keywords": [
+    "medical-ai",
+    "clinical-decision-support",
+    "arabic-healthcare",
+    "clinical-calculators",
+    "bilingual-medicine",
+    "iso-14971",
+    "iec-62304",
+    "drug-interactions",
+    "cardiology",
+    "nephrology"
+  ],
+  "upload_type": "software",
+  "publication_date": "2026-11-27"
+}
