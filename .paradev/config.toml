@@ -1,0 +1,14 @@
+[setup]
+# Dependencies, a workspace-local .venv and .env for every new workspace.
+run = ["./.paradev/setup.sh"]
+
+[terminals.dev]
+# No dev server: MedOrqis is an MCP stdio server plus a static docs/ site.
+# The Run button previews the catalog site that GitHub Pages publishes.
+run = "./.paradev/run.sh"
+default = true
+
+[ports.web]
+default = 8080
+label = "Docs preview"
+preview = true
