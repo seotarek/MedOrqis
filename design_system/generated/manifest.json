@@ -1,0 +1,30 @@
+{
+  "compiler": "design_system/compiler.py",
+  "version": 1,
+  "systems": [
+    {
+      "id": "atlas",
+      "name": "Atlas",
+      "tier": "research-evidence",
+      "source": "design_system/systems/atlas.json",
+      "output": "design_system/generated/atlas.css",
+      "sha256": "72fd16fd841d7432b335f6ce0b710cf4302de05f90d9d032430c7ed2568539be"
+    },
+    {
+      "id": "triage",
+      "name": "Triage",
+      "tier": "emergency-response",
+      "source": "design_system/systems/triage.json",
+      "output": "design_system/generated/triage.css",
+      "sha256": "320bdf72bca72b65671bff7e07393ab349c9bb3133d32aca295236f070678f74"
+    },
+    {
+      "id": "vitals",
+      "name": "Vitals",
+      "tier": "clinical-monitoring",
+      "source": "design_system/systems/vitals.json",
+      "output": "design_system/generated/vitals.css",
+      "sha256": "87935b9f6f66e643772822a93c703f39420ecc25fe0ae15b8b5a5141817a311c"
+    }
+  ]
+}

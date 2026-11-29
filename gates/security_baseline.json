@@ -1,0 +1,6 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "policy": "Exact file/rule/line allowlist only. No blanket file exclusions. Every entry requires justification.",
+  "allowlist": []
+}

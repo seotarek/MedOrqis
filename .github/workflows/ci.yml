@@ -32,6 +32,14 @@ jobs:
           python -m pip install --upgrade pip
           pip install jsonschema
 
+      - name: Verify DTCG Design Systems Are Reproducible
+        run: |
+          python3 design_system/compiler.py --check
+
+      - name: Run Deterministic Interface Gates
+        run: |
+          python3 gates/run_all_gates.py
+
       - name: Run Harmonized Clinical Test Suites
         run: |
           python3 tests/run_all_tests.py

@@ -172,6 +172,14 @@ def run_all_suites():
             "scope": "Negation preservation with clause-stop boundaries across 126 curated test cases (MSA, Egyptian, Gulf, Levantine, Maghrebi, EN, FR, ES), BiDi numeric/unit fidelity (mg, mcg, g), regional trade brand-to-INN mapping."
         },
         {
+            "id": "5",
+            "name": "Design Systems, DTCG Compiler & Deterministic Gate Tests",
+            "dir": os.path.join(BASE_DIR, "tests", "design_system"),
+            "pattern": "test_design_systems.py",
+            "module": "design_system/compiler.py & gates/run_all_gates.py",
+            "scope": "Three unique DTCG systems (Vitals, Triage, Atlas), byte-reproducible CSS compilation, WCAG AAA contrast recomputation from tokens, FSM reachability and double-submit locks, six parallel deterministic gates."
+        },
+        {
             "id": "4",
             "name": "Security, PHI Redaction, Citation & Platform Adapter Tests",
             "dir": os.path.join(BASE_DIR, "tests", "platform_adapters"),

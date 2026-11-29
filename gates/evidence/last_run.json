@@ -1,0 +1,449 @@
+{
+  "timestamp": "2026-11-29T10:05:15.403536+00:00",
+  "summary": {
+    "gates": 6,
+    "passed": 6,
+    "failed": 0,
+    "status": "ALL_GATES_PASSED"
+  },
+  "results": [
+    {
+      "name": "contrast",
+      "exit_code": 0,
+      "status": "PASS",
+      "report": {
+        "gate": "contrast",
+        "status": "PASS",
+        "checked_files": 3,
+        "metrics": {
+          "pairs_checked": 36,
+          "minimum_text": 7.0,
+          "minimum_ui": 4.5,
+          "ratios": [
+            {
+              "system": "atlas",
+              "pair": "Atlas body on canvas",
+              "theme": "light",
+              "tier": "text",
+              "ratio": 17.452,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "atlas",
+              "pair": "Atlas body on canvas",
+              "theme": "dark",
+              "tier": "text",
+              "ratio": 17.452,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "atlas",
+              "pair": "Atlas muted on panel",
+              "theme": "light",
+              "tier": "text",
+              "ratio": 9.221,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "atlas",
+              "pair": "Atlas muted on panel",
+              "theme": "dark",
+              "tier": "text",
+              "ratio": 8.999,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "atlas",
+              "pair": "Atlas action label",
+              "theme": "light",
+              "tier": "text",
+              "ratio": 8.629,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "atlas",
+              "pair": "Atlas action label",
+              "theme": "dark",
+              "tier": "text",
+              "ratio": 9.048,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "atlas",
+              "pair": "Atlas warning on canvas",
+              "theme": "light",
+              "tier": "text",
+              "ratio": 7.988,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "atlas",
+              "pair": "Atlas warning on canvas",
+              "theme": "dark",
+              "tier": "text",
+              "ratio": 8.084,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "atlas",
+              "pair": "Atlas verified on canvas",
+              "theme": "light",
+              "tier": "text",
+              "ratio": 7.601,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "atlas",
+              "pair": "Atlas verified on canvas",
+              "theme": "dark",
+              "tier": "text",
+              "ratio": 8.539,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "atlas",
+              "pair": "Atlas border on panel",
+              "theme": "light",
+              "tier": "ui",
+              "ratio": 6.157,
+              "minimum": 4.5,
+              "pass": true
+            },
+            {
+              "system": "atlas",
+              "pair": "Atlas border on panel",
+              "theme": "dark",
+              "tier": "ui",
+              "ratio": 6.108,
+              "minimum": 4.5,
+              "pass": true
+            },
+            {
+              "system": "triage",
+              "pair": "Triage body on canvas",
+              "theme": "light",
+              "tier": "text",
+              "ratio": 17.909,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "triage",
+              "pair": "Triage body on canvas",
+              "theme": "dark",
+              "tier": "text",
+              "ratio": 17.909,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "triage",
+              "pair": "Triage muted on panel",
+              "theme": "light",
+              "tier": "text",
+              "ratio": 10.107,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "triage",
+              "pair": "Triage muted on panel",
+              "theme": "dark",
+              "tier": "text",
+              "ratio": 9.963,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "triage",
+              "pair": "Triage action label",
+              "theme": "light",
+              "tier": "text",
+              "ratio": 8.379,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "triage",
+              "pair": "Triage action label",
+              "theme": "dark",
+              "tier": "text",
+              "ratio": 8.306,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "triage",
+              "pair": "Triage warning on canvas",
+              "theme": "light",
+              "tier": "text",
+              "ratio": 7.058,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "triage",
+              "pair": "Triage warning on canvas",
+              "theme": "dark",
+              "tier": "text",
+              "ratio": 9.786,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "triage",
+              "pair": "Triage danger on canvas",
+              "theme": "light",
+              "tier": "text",
+              "ratio": 11.179,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "triage",
+              "pair": "Triage danger on canvas",
+              "theme": "dark",
+              "tier": "text",
+              "ratio": 8.145,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "triage",
+              "pair": "Triage border on panel",
+              "theme": "light",
+              "tier": "ui",
+              "ratio": 6.584,
+              "minimum": 4.5,
+              "pass": true
+            },
+            {
+              "system": "triage",
+              "pair": "Triage border on panel",
+              "theme": "dark",
+              "tier": "ui",
+              "ratio": 6.728,
+              "minimum": 4.5,
+              "pass": true
+            },
+            {
+              "system": "vitals",
+              "pair": "Vitals body on canvas",
+              "theme": "light",
+              "tier": "text",
+              "ratio": 17.629,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "vitals",
+              "pair": "Vitals body on canvas",
+              "theme": "dark",
+              "tier": "text",
+              "ratio": 17.629,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "vitals",
+              "pair": "Vitals muted on panel",
+              "theme": "light",
+              "tier": "text",
+              "ratio": 9.595,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "vitals",
+              "pair": "Vitals muted on panel",
+              "theme": "dark",
+              "tier": "text",
+              "ratio": 8.21,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "vitals",
+              "pair": "Vitals action label",
+              "theme": "light",
+              "tier": "text",
+              "ratio": 7.788,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "vitals",
+              "pair": "Vitals action label",
+              "theme": "dark",
+              "tier": "text",
+              "ratio": 9.803,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "vitals",
+              "pair": "Vitals warning on canvas",
+              "theme": "light",
+              "tier": "text",
+              "ratio": 7.428,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "vitals",
+              "pair": "Vitals warning on canvas",
+              "theme": "dark",
+              "tier": "text",
+              "ratio": 10.135,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "vitals",
+              "pair": "Vitals danger on canvas",
+              "theme": "light",
+              "tier": "text",
+              "ratio": 8.293,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "vitals",
+              "pair": "Vitals danger on canvas",
+              "theme": "dark",
+              "tier": "text",
+              "ratio": 8.384,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "vitals",
+              "pair": "Vitals border on panel",
+              "theme": "light",
+              "tier": "ui",
+              "ratio": 4.535,
+              "minimum": 4.5,
+              "pass": true
+            },
+            {
+              "system": "vitals",
+              "pair": "Vitals border on panel",
+              "theme": "dark",
+              "tier": "ui",
+              "ratio": 5.571,
+              "minimum": 4.5,
+              "pass": true
+            }
+          ]
+        },
+        "findings": []
+      }
+    },
+    {
+      "name": "logical-properties",
+      "exit_code": 0,
+      "status": "PASS",
+      "report": {
+        "gate": "logical-properties",
+        "status": "PASS",
+        "checked_files": 11,
+        "metrics": {
+          "declarations_scanned": 304
+        },
+        "findings": []
+      }
+    },
+    {
+      "name": "fsm-integrity",
+      "exit_code": 0,
+      "status": "PASS",
+      "report": {
+        "gate": "fsm-integrity",
+        "status": "PASS",
+        "checked_files": 1,
+        "metrics": {
+          "machines": 3,
+          "details": {
+            "clinical-action": {
+              "states": 7,
+              "transitions": 14,
+              "reachable": 7,
+              "async_states": 1,
+              "locked_states": 1
+            },
+            "calculator-result": {
+              "states": 6,
+              "transitions": 9,
+              "reachable": 6,
+              "async_states": 1,
+              "locked_states": 1
+            },
+            "theme-switch": {
+              "states": 3,
+              "transitions": 6,
+              "reachable": 3,
+              "async_states": 0,
+              "locked_states": 0
+            }
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "name": "anti-slop",
+      "exit_code": 0,
+      "status": "PASS",
+      "report": {
+        "gate": "anti-slop",
+        "status": "PASS",
+        "checked_files": 0,
+        "metrics": {
+          "hardcoded_hex_outside_tokens": 0
+        },
+        "findings": []
+      }
+    },
+    {
+      "name": "layout-stability",
+      "exit_code": 0,
+      "status": "PASS",
+      "report": {
+        "gate": "layout-stability",
+        "status": "PASS",
+        "checked_files": 1,
+        "metrics": {
+          "examples/golden-showcase/index.html": {
+            "max_depth": 7
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "name": "security-sast",
+      "exit_code": 0,
+      "status": "PASS",
+      "report": {
+        "gate": "security-sast",
+        "status": "PASS",
+        "checked_files": 3,
+        "metrics": {
+          "patterns": 8,
+          "allowlisted": 0
+        },
+        "findings": []
+      }
+    }
+  ]
+}

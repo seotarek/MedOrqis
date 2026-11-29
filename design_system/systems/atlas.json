@@ -1,0 +1,117 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$description": "MedOrqis Atlas — scholarly, evidence-first system for research, citation and guideline surfaces. Palette: deep indigo-free forest + mineral violet-free ochre. Unique signature: marginal rule and folio numerals.",
+  "id": "atlas",
+  "name": "Atlas",
+  "tagline": "Evidence has a shape.",
+  "tier": "research-evidence",
+  "tokens": {
+    "primitive": {
+      "color": {
+        "paper": {
+          "950": { "$type": "color", "$value": "#10160f" },
+          "900": { "$type": "color", "$value": "#1b2419" },
+          "800": { "$type": "color", "$value": "#2a3626" },
+          "700": { "$type": "color", "$value": "#3c4c35" },
+          "600": { "$type": "color", "$value": "#546748" },
+          "500": { "$type": "color", "$value": "#70855f" },
+          "400": { "$type": "color", "$value": "#94a67f" },
+          "300": { "$type": "color", "$value": "#bac7a7" },
+          "200": { "$type": "color", "$value": "#dce4ce" },
+          "100": { "$type": "color", "$value": "#eef2e6" },
+          "50": { "$type": "color", "$value": "#f8faf3" },
+          "0": { "$type": "color", "$value": "#ffffff" }
+        },
+        "mineral": {
+          "700": { "$type": "color", "$value": "#5b4a13" },
+          "600": { "$type": "color", "$value": "#7a6319" },
+          "500": { "$type": "color", "$value": "#997d20" },
+          "300": { "$type": "color", "$value": "#d0b457" },
+          "100": { "$type": "color", "$value": "#f8edca" }
+        },
+        "oxide": {
+          "700": { "$type": "color", "$value": "#81371e" },
+          "600": { "$type": "color", "$value": "#a64626" },
+          "500": { "$type": "color", "$value": "#f29470" },
+          "100": { "$type": "color", "$value": "#ffeadf" }
+        },
+        "verified": {
+          "700": { "$type": "color", "$value": "#145c3c" },
+          "600": { "$type": "color", "$value": "#1a774d" },
+          "500": { "$type": "color", "$value": "#5cc492" },
+          "100": { "$type": "color", "$value": "#d9f5e7" }
+        }
+      },
+      "dimension": {
+        "space": {
+          "1": { "$type": "dimension", "$value": "0.25rem" },
+          "2": { "$type": "dimension", "$value": "0.5rem" },
+          "3": { "$type": "dimension", "$value": "0.75rem" },
+          "4": { "$type": "dimension", "$value": "1rem" },
+          "6": { "$type": "dimension", "$value": "1.5rem" },
+          "8": { "$type": "dimension", "$value": "2rem" },
+          "12": { "$type": "dimension", "$value": "3rem" }
+        },
+        "radius": {
+          "sm": { "$type": "dimension", "$value": "2px" },
+          "md": { "$type": "dimension", "$value": "5px" },
+          "lg": { "$type": "dimension", "$value": "10px" }
+        },
+        "margin": { "$type": "dimension", "$value": "64px" },
+        "touch": { "$type": "dimension", "$value": "44px" }
+      },
+      "fontFamily": {
+        "sans": { "$type": "fontFamily", "$value": "'Newsreader', 'Noto Sans Arabic', Georgia, serif" },
+        "mono": { "$type": "fontFamily", "$value": "'IBM Plex Mono', ui-monospace, monospace" }
+      },
+      "duration": {
+        "fast": { "$type": "duration", "$value": "100ms" },
+        "calm": { "$type": "duration", "$value": "200ms" }
+      }
+    },
+    "semantic": {
+      "light": {
+        "canvas": { "$type": "color", "$value": "{color.paper.50}" },
+        "panel": { "$type": "color", "$value": "{color.paper.0}" },
+        "subtle": { "$type": "color", "$value": "{color.paper.200}" },
+        "text": { "$type": "color", "$value": "{color.paper.950}" },
+        "text-muted": { "$type": "color", "$value": "{color.paper.700}" },
+        "border": { "$type": "color", "$value": "{color.paper.600}" },
+        "accent": { "$type": "color", "$value": "{color.mineral.700}" },
+        "accent-text": { "$type": "color", "$value": "{color.paper.0}" },
+        "warning": { "$type": "color", "$value": "{color.oxide.700}" },
+        "danger": { "$type": "color", "$value": "{color.oxide.700}" },
+        "verified": { "$type": "color", "$value": "{color.verified.700}" }
+      },
+      "dark": {
+        "canvas": { "$type": "color", "$value": "{color.paper.950}" },
+        "panel": { "$type": "color", "$value": "{color.paper.900}" },
+        "subtle": { "$type": "color", "$value": "{color.paper.800}" },
+        "text": { "$type": "color", "$value": "{color.paper.50}" },
+        "text-muted": { "$type": "color", "$value": "{color.paper.300}" },
+        "border": { "$type": "color", "$value": "{color.paper.400}" },
+        "accent": { "$type": "color", "$value": "{color.mineral.300}" },
+        "accent-text": { "$type": "color", "$value": "{color.paper.950}" },
+        "warning": { "$type": "color", "$value": "{color.oxide.500}" },
+        "danger": { "$type": "color", "$value": "{color.oxide.500}" },
+        "verified": { "$type": "color", "$value": "{color.verified.500}" }
+      }
+    }
+  },
+  "signature": {
+    "motif": "folio-margin",
+    "description": "A typographic margin rule and folio-style section numbers. Evidence strength is encoded with a labelled GRADE badge, never color alone.",
+    "css": {
+      "border-inline-start": "1px solid var(--md-sys-border)",
+      "padding-inline-start": "var(--md-sys-space-4)"
+    }
+  },
+  "contrastPairs": [
+    { "name": "Atlas body on canvas", "bg": "canvas", "fg": "text", "tier": "text", "themes": ["light", "dark"] },
+    { "name": "Atlas muted on panel", "bg": "panel", "fg": "text-muted", "tier": "text", "themes": ["light", "dark"] },
+    { "name": "Atlas action label", "bg": "accent", "fg": "accent-text", "tier": "text", "themes": ["light", "dark"] },
+    { "name": "Atlas warning on canvas", "bg": "canvas", "fg": "warning", "tier": "text", "themes": ["light", "dark"] },
+    { "name": "Atlas verified on canvas", "bg": "canvas", "fg": "verified", "tier": "text", "themes": ["light", "dark"] },
+    { "name": "Atlas border on panel", "bg": "panel", "fg": "border", "tier": "ui", "themes": ["light", "dark"] }
+  ]
+}

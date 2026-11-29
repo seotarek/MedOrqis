@@ -1,0 +1,79 @@
+"""Deterministic tests for the three MedOrqis design systems and gates."""
+
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "gates"))
+
+from design_system.compiler import emit_css, load_system  # noqa: E402
+from _core.contrast import contrast_ratio, hex_to_rgb, system_tokens  # noqa: E402
+
+
+class TestDesignSystems(unittest.TestCase):
+    def test_three_unique_systems(self):
+        systems = [load_system(p) for p in sorted((ROOT / "design_system/systems").glob("*.json"))]
+        self.assertEqual([s["id"] for s in systems], ["atlas", "triage", "vitals"])
+        self.assertEqual(len({s["signature"]["motif"] for s in systems}), 3)
+        self.assertEqual(len({s["name"] for s in systems}), 3)
+
+    def test_compiler_is_reproducible_and_logical(self):
+        for src in sorted((ROOT / "design_system/systems").glob("*.json")):
+            css = emit_css(load_system(src))
+            self.assertIn("--md-sys-canvas", css)
+            self.assertNotIn("margin-left:", css)
+            self.assertNotIn("padding-right:", css)
+
+    def test_every_declared_contrast_pair_meets_threshold(self):
+        for src in sorted((ROOT / "design_system/systems").glob("*.json")):
+            system = load_system(src)
+            _, semantics = system_tokens(system)
+            for pair in system["contrastPairs"]:
+                minimum = 7.0 if pair["tier"] == "text" else 4.5
+                for theme in pair["themes"]:
+                    ratio = contrast_ratio(
+                        hex_to_rgb(semantics[theme][pair["bg"]]),
+                        hex_to_rgb(semantics[theme][pair["fg"]]),
+                    )
+                    self.assertGreaterEqual(
+                        ratio, minimum,
+                        f"{system['id']} {pair['name']} [{theme}]: {ratio:.2f} < {minimum}",
+                    )
+
+    def test_generated_css_matches_compiler(self):
+        proc = subprocess.run(
+            [sys.executable, str(ROOT / "design_system/compiler.py"), "--check"],
+            cwd=ROOT, capture_output=True, text=True,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+
+    def test_all_six_gates_pass(self):
+        proc = subprocess.run(
+            [sys.executable, str(ROOT / "gates/run_all_gates.py"), "--json"],
+            cwd=ROOT, capture_output=True, text=True,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stdout[:1000] + proc.stderr[:1000])
+        evidence = json.loads(proc.stdout)
+        self.assertEqual(evidence["summary"]["gates"], 6)
+        self.assertEqual(evidence["summary"]["failed"], 0)
+
+    def test_fsm_graph_properties(self):
+        spec = json.loads((ROOT / "design_system/fsm/component-states.json").read_text(encoding="utf-8"))
+        for machine in spec["machines"]:
+            states = machine["states"]
+            for name, definition in states.items():
+                for event, target in definition.get("on", {}).items():
+                    self.assertIn(target, states, f"{machine['name']}:{name}:{event}")
+                if definition.get("isAsync"):
+                    self.assertIs(definition.get("allowClick"), False)
+                    self.assertGreaterEqual(len(definition["on"]), 2)
+
+
+if __name__ == "__main__":
+    unittest.main()
