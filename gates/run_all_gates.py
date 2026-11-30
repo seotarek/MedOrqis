@@ -35,6 +35,7 @@ GATES = [
     ("security-sast", "security_gate.py", ["design_system", "examples/golden-showcase"]),
     ("performance-budget", "performance_gate.py", []),
     ("visual-regression-spec", "visual_gate.py", []),
+    ("css-contract", "css_contract_gate.py", ["design_system/generated"]),
 ]
 
 
