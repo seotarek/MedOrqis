@@ -1,8 +1,8 @@
 {
-  "timestamp": "2026-11-30T01:54:55.568687+00:00",
+  "timestamp": "2026-11-30T02:14:33.411825+00:00",
   "summary": {
-    "gates": 12,
-    "passed": 12,
+    "gates": 13,
+    "passed": 13,
     "failed": 0,
     "status": "ALL_GATES_PASSED"
   },
@@ -630,7 +630,7 @@
       "report": {
         "gate": "logical-properties",
         "status": "PASS",
-        "checked_files": 18,
+        "checked_files": 19,
         "metrics": {
           "declarations_scanned": 539
         },
@@ -824,6 +824,24 @@
         "metrics": {
           "css_files": 5,
           "required_selectors": 7
+        },
+        "findings": []
+      }
+    },
+    {
+      "name": "release-manifest",
+      "exit_code": 0,
+      "status": "PASS",
+      "report": {
+        "gate": "release-manifest",
+        "status": "PASS",
+        "checked_files": 2,
+        "metrics": {
+          "release": "1.2.0",
+          "systems": 5,
+          "declared_gates": 13,
+          "actual_gates": 13,
+          "changelog_entries": 3
         },
         "findings": []
       }

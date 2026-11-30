@@ -27,6 +27,7 @@ gates/
   performance_gate.py                  # CSS byte budgets, no external requests
   visual_gate.py                       # snapshot spec integrity and selectors
   css_contract_gate.py                 # compiled component contract and syntax
+  release_gate.py                      # semver manifest vs actual systems/gates
   logical_gate.py                      # zero physical CSS axes
   fsm_gate.py                          # reachability, deadlocks, async locks
   antislop_gate.py                     # generic gradients, emoji, raw hex
