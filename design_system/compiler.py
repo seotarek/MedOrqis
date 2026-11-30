@@ -112,6 +112,8 @@ def emit_css(data: dict[str, Any]) -> str:
         add(f"  --md-sys-touch: {resolved['dimension.touch']['value']};")
     if "dimension.rail" in resolved:
         add(f"  --md-sys-rail: {resolved['dimension.rail']['value']};")
+    if "dimension.rule" in resolved:
+        add(f"  --md-sys-rule: {resolved['dimension.rule']['value']};")
     if "dimension.hairline" in resolved:
         add(f"  --md-sys-hairline: {resolved['dimension.hairline']['value']};")
     if "dimension.margin" in resolved:

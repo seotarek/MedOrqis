@@ -1,18 +1,19 @@
 # MedOrqis Design Systems — Engineering Specification
 
-MedOrqis ships **three purpose-built design systems**, each with its own palette, typography, geometry, signature motif, and interaction grammar. They are not reskins of a common template: each system encodes a different clinical context.
+MedOrqis ships **four purpose-built design systems**, each with its own palette, typography, geometry, signature motif, and interaction grammar. They are not reskins of a common template: each system encodes a different clinical context.
 
 | System | ID | Context | Signature motif | Typography |
 | :--- | :--- | :--- | :--- | :--- |
 | **Vitals** | `vitals` | Longitudinal monitoring, measurement surfaces | Waveform baseline on a measurement grid | IBM Plex Sans |
 | **Triage** | `triage` | Emergency response, red flags, escalation | Hard severity rail + hazard hatch | Barlow Condensed |
 | **Atlas** | `atlas` | Evidence, citation, guidelines, research | Folio margin + GRADE evidence badge | Newsreader |
+| **Cobalt** | `cobalt` | Audit trails, registries, administration | Blueprint registration + tabular numerals | IBM Plex Sans |
 
 ## Architecture
 
 ```
 design_system/
-  systems/{vitals,triage,atlas}.json   # W3C DTCG source of truth (3 tiers)
+  systems/{vitals,triage,atlas,cobalt}.json  # W3C DTCG source of truth (3 tiers)
   compiler.py                         # deterministic CSS compiler
   generated/{id}.css                   # committed, byte-reproducible CSS
   generated/manifest.json              # SHA-256 of every generated artifact
@@ -63,6 +64,6 @@ No AI-indigo gradients, no raw emoji controls, no generic font stacks, no hardco
 
 ## Live showcase
 
-Open `examples/golden-showcase/index.html` (or the published Pages path) to switch between all three systems and both themes, and to exercise the FSM-driven calculator.
+Open `examples/golden-showcase/index.html` (or the published Pages path) to switch between all four systems and both themes, and to exercise the FSM-driven calculator.
 
 > Clinical disclaimer: these systems govern presentation only. They are not medical devices and do not replace licensed clinical review.

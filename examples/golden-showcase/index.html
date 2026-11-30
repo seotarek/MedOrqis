@@ -55,6 +55,7 @@
         <button class="control" type="button" data-system="vitals" aria-pressed="true">Vitals</button>
         <button class="control" type="button" data-system="triage" aria-pressed="false">Triage</button>
         <button class="control" type="button" data-system="atlas" aria-pressed="false">Atlas</button>
+        <button class="control" type="button" data-system="cobalt" aria-pressed="false">Cobalt</button>
         <button class="control" type="button" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
       </div>
     </header>
@@ -115,7 +116,8 @@
     const SYSTEMS = {
       vitals: { href: '../../design_system/generated/vitals.css', tier: 'clinical-monitoring', motif: 'Waveform baseline', desc: 'Hairline measurement grid with ECG-style trace, drawn from currentColor.', tagline: 'Calm signal. Precise reading. Vitals is built for longitudinal monitoring and measurement surfaces.' },
       triage: { href: '../../design_system/generated/triage.css', tier: 'emergency-response', motif: 'Severity rail', desc: 'Hard-edged severity rail with hazard hatch. Severity is encoded by shape and label, never color alone.', tagline: 'Signal over noise. Seconds matter. Triage is built for emergency and high-urgency decision surfaces.' },
-      atlas: { href: '../../design_system/generated/atlas.css', tier: 'research-evidence', motif: 'Folio margin', desc: 'Typographic margin rule and folio numerals. Evidence strength uses a labelled GRADE badge.', tagline: 'Evidence has a shape. Atlas is built for research, citation and guideline surfaces.' }
+      atlas: { href: '../../design_system/generated/atlas.css', tier: 'research-evidence', motif: 'Folio margin', desc: 'Typographic margin rule and folio numerals. Evidence strength uses a labelled GRADE badge.', tagline: 'Evidence has a shape. Atlas is built for research, citation and guideline surfaces.' },
+      cobalt: { href: '../../design_system/generated/cobalt.css', tier: 'audit-administration', motif: 'Blueprint registration', desc: 'Registration crosses and tabular numerals for audit trails. Provenance uses labelled badges.', tagline: 'Traceable by design. Cobalt is built for registries, audit trails and administration.' }
     };
 
     let currentSystem = 'vitals';

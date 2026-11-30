@@ -11,6 +11,14 @@
       "sha256": "72fd16fd841d7432b335f6ce0b710cf4302de05f90d9d032430c7ed2568539be"
     },
     {
+      "id": "cobalt",
+      "name": "Cobalt",
+      "tier": "audit-administration",
+      "source": "design_system/systems/cobalt.json",
+      "output": "design_system/generated/cobalt.css",
+      "sha256": "77290b2f9d3bc6ce6ce7ba187ca78fdae7d2d6878383245793feb6dc99b72c2c"
+    },
+    {
       "id": "triage",
       "name": "Triage",
       "tier": "emergency-response",

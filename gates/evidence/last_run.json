@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-29T10:05:15.403536+00:00",
+  "timestamp": "2026-11-30T00:43:59.643952+00:00",
   "summary": {
     "gates": 6,
     "passed": 6,
@@ -14,9 +14,9 @@
       "report": {
         "gate": "contrast",
         "status": "PASS",
-        "checked_files": 3,
+        "checked_files": 4,
         "metrics": {
-          "pairs_checked": 36,
+          "pairs_checked": 50,
           "minimum_text": 7.0,
           "minimum_ui": 4.5,
           "ratios": [
@@ -125,6 +125,132 @@
               "theme": "dark",
               "tier": "ui",
               "ratio": 6.108,
+              "minimum": 4.5,
+              "pass": true
+            },
+            {
+              "system": "cobalt",
+              "pair": "Cobalt body on canvas",
+              "theme": "light",
+              "tier": "text",
+              "ratio": 17.436,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "cobalt",
+              "pair": "Cobalt body on canvas",
+              "theme": "dark",
+              "tier": "text",
+              "ratio": 17.436,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "cobalt",
+              "pair": "Cobalt muted on panel",
+              "theme": "light",
+              "tier": "text",
+              "ratio": 9.846,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "cobalt",
+              "pair": "Cobalt muted on panel",
+              "theme": "dark",
+              "tier": "text",
+              "ratio": 9.886,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "cobalt",
+              "pair": "Cobalt action label",
+              "theme": "light",
+              "tier": "text",
+              "ratio": 9.877,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "cobalt",
+              "pair": "Cobalt action label",
+              "theme": "dark",
+              "tier": "text",
+              "ratio": 8.963,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "cobalt",
+              "pair": "Cobalt warning on canvas",
+              "theme": "light",
+              "tier": "text",
+              "ratio": 7.502,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "cobalt",
+              "pair": "Cobalt warning on canvas",
+              "theme": "dark",
+              "tier": "text",
+              "ratio": 10.13,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "cobalt",
+              "pair": "Cobalt danger on canvas",
+              "theme": "light",
+              "tier": "text",
+              "ratio": 8.527,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "cobalt",
+              "pair": "Cobalt danger on canvas",
+              "theme": "dark",
+              "tier": "text",
+              "ratio": 8.379,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "cobalt",
+              "pair": "Cobalt verified on canvas",
+              "theme": "light",
+              "tier": "text",
+              "ratio": 7.504,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "cobalt",
+              "pair": "Cobalt verified on canvas",
+              "theme": "dark",
+              "tier": "text",
+              "ratio": 10.144,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "cobalt",
+              "pair": "Cobalt border on panel",
+              "theme": "light",
+              "tier": "ui",
+              "ratio": 6.504,
+              "minimum": 4.5,
+              "pass": true
+            },
+            {
+              "system": "cobalt",
+              "pair": "Cobalt border on panel",
+              "theme": "dark",
+              "tier": "ui",
+              "ratio": 6.471,
               "minimum": 4.5,
               "pass": true
             },
@@ -356,9 +482,9 @@
       "report": {
         "gate": "logical-properties",
         "status": "PASS",
-        "checked_files": 11,
+        "checked_files": 13,
         "metrics": {
-          "declarations_scanned": 304
+          "declarations_scanned": 364
         },
         "findings": []
       }
