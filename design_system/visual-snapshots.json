@@ -3,20 +3,125 @@
   "version": "1.0.0",
   "description": "Deterministic visual regression specification. Each case is reproducible without network access and with a fixed viewport, theme and system.",
   "defaults": {
-    "viewport": { "width": 1280, "height": 900, "deviceScaleFactor": 1 },
+    "viewport": {
+      "width": 1280,
+      "height": 900,
+      "deviceScaleFactor": 1
+    },
     "reducedMotion": "reduce",
     "waitFor": "networkidle",
     "colorScheme": "dark"
   },
   "cases": [
-    { "id": "vitals-dark", "url": "examples/golden-showcase/index.html", "system": "vitals", "theme": "dark", "selectors": [".masthead", "#page-title", ".grid"] },
-    { "id": "vitals-light", "url": "examples/golden-showcase/index.html", "system": "vitals", "theme": "light", "selectors": [".masthead", "#page-title", ".grid"] },
-    { "id": "triage-dark", "url": "examples/golden-showcase/index.html", "system": "triage", "theme": "dark", "selectors": [".masthead", "#page-title", ".grid"] },
-    { "id": "atlas-light", "url": "examples/golden-showcase/index.html", "system": "atlas", "theme": "light", "selectors": [".masthead", "#page-title", ".grid"] },
-    { "id": "cobalt-dark", "url": "examples/golden-showcase/index.html", "system": "cobalt", "theme": "dark", "selectors": [".masthead", "#page-title", ".grid"] },
-    { "id": "serein-light", "url": "examples/golden-showcase/index.html", "system": "serein", "theme": "light", "selectors": [".masthead", "#page-title", ".grid"] },
-    { "id": "meridian-dark", "url": "examples/golden-showcase/index.html", "system": "meridian", "theme": "dark", "selectors": [".masthead", "#page-title", ".grid"] },
-    { "id": "rtl-vitals", "url": "examples/golden-showcase/ar.html", "system": "vitals", "theme": "dark", "selectors": ["h1", ".controls", ".card"] },
-    { "id": "token-registry", "url": "examples/golden-showcase/tokens.html", "system": "cobalt", "theme": "dark", "selectors": ["#palette", "#semantic", "#contrast"] }
+    {
+      "id": "vitals-dark",
+      "url": "examples/golden-showcase/index.html",
+      "system": "vitals",
+      "theme": "dark",
+      "selectors": [
+        ".masthead",
+        "#page-title",
+        ".grid"
+      ]
+    },
+    {
+      "id": "vitals-light",
+      "url": "examples/golden-showcase/index.html",
+      "system": "vitals",
+      "theme": "light",
+      "selectors": [
+        ".masthead",
+        "#page-title",
+        ".grid"
+      ]
+    },
+    {
+      "id": "triage-dark",
+      "url": "examples/golden-showcase/index.html",
+      "system": "triage",
+      "theme": "dark",
+      "selectors": [
+        ".masthead",
+        "#page-title",
+        ".grid"
+      ]
+    },
+    {
+      "id": "atlas-light",
+      "url": "examples/golden-showcase/index.html",
+      "system": "atlas",
+      "theme": "light",
+      "selectors": [
+        ".masthead",
+        "#page-title",
+        ".grid"
+      ]
+    },
+    {
+      "id": "cobalt-dark",
+      "url": "examples/golden-showcase/index.html",
+      "system": "cobalt",
+      "theme": "dark",
+      "selectors": [
+        ".masthead",
+        "#page-title",
+        ".grid"
+      ]
+    },
+    {
+      "id": "serein-light",
+      "url": "examples/golden-showcase/index.html",
+      "system": "serein",
+      "theme": "light",
+      "selectors": [
+        ".masthead",
+        "#page-title",
+        ".grid"
+      ]
+    },
+    {
+      "id": "meridian-dark",
+      "url": "examples/golden-showcase/index.html",
+      "system": "meridian",
+      "theme": "dark",
+      "selectors": [
+        ".masthead",
+        "#page-title",
+        ".grid"
+      ]
+    },
+    {
+      "id": "rtl-vitals",
+      "url": "examples/golden-showcase/ar.html",
+      "system": "vitals",
+      "theme": "dark",
+      "selectors": [
+        "h1",
+        ".controls",
+        ".card"
+      ]
+    },
+    {
+      "id": "token-registry",
+      "url": "examples/golden-showcase/tokens.html",
+      "system": "cobalt",
+      "theme": "dark",
+      "selectors": [
+        "#palette",
+        "#semantic",
+        "#contrast"
+      ]
+    },
+    {
+      "id": "asepsis-dark",
+      "url": "examples/golden-showcase/index.html",
+      "system": "asepsis",
+      "theme": "dark",
+      "selectors": [
+        ".masthead",
+        "#page-title",
+        ".grid"
+      ]
+    }
   ]
 }

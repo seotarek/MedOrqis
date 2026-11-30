@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MedOrqis Design Systems — Golden Showcase</title>
-  <meta name="description" content="Six deterministic, WCAG 2.2 AAA design systems for clinical AI: Vitals, Triage, Atlas, Cobalt, Serein and Meridian.">
+  <meta name="description" content="Seven deterministic, WCAG 2.2 AAA design systems for clinical AI: Vitals, Triage, Atlas, Cobalt, Serein, Meridian and Asepsis.">
   <link rel="stylesheet" href="../../design_system/generated/vitals.css">
   <style>
     /* Showcase shell uses only public --md-sys-* aliases. No hardcoded colors. */
@@ -58,12 +58,13 @@
         <button class="control" type="button" data-system="cobalt" aria-pressed="false">Cobalt</button>
         <button class="control" type="button" data-system="serein" aria-pressed="false">Serein</button>
         <button class="control" type="button" data-system="meridian" aria-pressed="false">Meridian</button>
+        <button class="control" type="button" data-system="asepsis" aria-pressed="false">Asepsis</button>
         <button class="control" type="button" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
       </div>
     </header>
 
     <section aria-labelledby="page-title">
-      <p class="eyebrow">Six deterministic systems · W3C DTCG · WCAG 2.2 AAA</p>
+      <p class="eyebrow">Seven deterministic systems · W3C DTCG · WCAG 2.2 AAA</p>
       <h1 id="page-title">Clinical interfaces,<br>engineered not decorated.</h1>
       <p class="lede" id="tagline">Calm signal. Precise reading. Vitals is built for longitudinal monitoring and measurement surfaces.</p>
     </section>
@@ -109,7 +110,7 @@
           <li>bidi-integrity · bdi isolation</li>
           <li>wcag-a11y-structure · focus + targets</li>
           <li>performance-budget · offline + CSS bytes</li>
-          <li>visual-regression-spec · 9 snapshots</li>
+          <li>visual-regression-spec · 10 snapshots</li>
           <li>css-contract · compiled component API</li>
           <li>release-manifest · semver + changelog</li>
           <li>docs-freshness · copy vs source truth</li>
@@ -131,7 +132,8 @@
       atlas: { href: '../../design_system/generated/atlas.css', tier: 'research-evidence', motif: 'Folio margin', desc: 'Typographic margin rule and folio numerals. Evidence strength uses a labelled GRADE badge.', tagline: 'Evidence has a shape. Atlas is built for research, citation and guideline surfaces.' },
       cobalt: { href: '../../design_system/generated/cobalt.css', tier: 'audit-administration', motif: 'Blueprint registration', desc: 'Registration crosses and tabular numerals for audit trails. Provenance uses labelled badges.', tagline: 'Traceable by design. Cobalt is built for registries, audit trails and administration.' },
       serein: { href: '../../design_system/generated/serein.css', tier: 'patient-accessibility', motif: 'Quiet halo', desc: 'Generous breathing space, 48px targets and a single static focus halo. Motion is zero by design.', tagline: 'Quiet by default. Clear always. Serein is built for patient-facing and neurodiverse interfaces.' },
-      meridian: { href: '../../design_system/generated/meridian.css', tier: 'operations-dashboard', motif: 'Registration grid', desc: 'A 3px status rail, hairline rules and tabular numerals for dense multi-patient dashboards.', tagline: 'Many signals. One clear line. Meridian is built for high-density clinical operations.' }
+      meridian: { href: '../../design_system/generated/meridian.css', tier: 'operations-dashboard', motif: 'Registration grid', desc: 'A 3px status rail, hairline rules and tabular numerals for dense multi-patient dashboards.', tagline: 'Many signals. One clear line. Meridian is built for high-density clinical operations.' },
+      asepsis: { href: '../../design_system/generated/asepsis.css', tier: 'perioperative-safety', motif: 'Checklist rail', desc: 'A hard checklist rail with an inset marker for verified perioperative steps and sterile-field clarity.', tagline: 'Every step verified. Nothing assumed. Asepsis is built for perioperative safety workflows.' }
     };
 
     let currentSystem = 'vitals';
@@ -152,9 +154,10 @@
       cobalt: { SELECT: 'loading', RESET: 'vitals' },
       serein: { SELECT: 'loading', RESET: 'vitals' },
       meridian: { SELECT: 'loading', RESET: 'vitals' },
+      asepsis: { SELECT: 'loading', RESET: 'vitals' },
       loading: { STYLE_READY: 'applied', STYLE_ERROR: 'error' },
       applied: { TIMEOUT: 'idle' },
-      idle: { SELECT: 'loading', SELECT_VITALS: 'vitals', SELECT_TRIAGE: 'triage', SELECT_ATLAS: 'atlas', SELECT_COBALT: 'cobalt', SELECT_SEREIN: 'serein', SELECT_MERIDIAN: 'meridian', RESET: 'vitals' },
+      idle: { SELECT: 'loading', SELECT_VITALS: 'vitals', SELECT_TRIAGE: 'triage', SELECT_ATLAS: 'atlas', SELECT_COBALT: 'cobalt', SELECT_SEREIN: 'serein', SELECT_MERIDIAN: 'meridian', SELECT_ASEPSIS: 'asepsis', RESET: 'vitals' },
       error: { RETRY: 'loading', RESET: 'vitals' }
     };
 

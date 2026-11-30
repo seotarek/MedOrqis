@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-30T21:35:23.268149+00:00",
+  "timestamp": "2026-11-30T21:45:22.009003+00:00",
   "summary": {
     "gates": 16,
     "passed": 16,
@@ -14,12 +14,120 @@
       "report": {
         "gate": "contrast",
         "status": "PASS",
-        "checked_files": 6,
+        "checked_files": 7,
         "metrics": {
-          "pairs_checked": 74,
+          "pairs_checked": 86,
           "minimum_text": 7.0,
           "minimum_ui": 4.5,
           "ratios": [
+            {
+              "system": "asepsis",
+              "pair": "Asepsis body on canvas",
+              "theme": "light",
+              "tier": "text",
+              "ratio": 17.369,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "asepsis",
+              "pair": "Asepsis body on canvas",
+              "theme": "dark",
+              "tier": "text",
+              "ratio": 17.369,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "asepsis",
+              "pair": "Asepsis muted on panel",
+              "theme": "light",
+              "tier": "text",
+              "ratio": 9.975,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "asepsis",
+              "pair": "Asepsis muted on panel",
+              "theme": "dark",
+              "tier": "text",
+              "ratio": 9.976,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "asepsis",
+              "pair": "Asepsis action label",
+              "theme": "light",
+              "tier": "text",
+              "ratio": 9.455,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "asepsis",
+              "pair": "Asepsis action label",
+              "theme": "dark",
+              "tier": "text",
+              "ratio": 11.662,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "asepsis",
+              "pair": "Asepsis warning on canvas",
+              "theme": "light",
+              "tier": "text",
+              "ratio": 7.119,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "asepsis",
+              "pair": "Asepsis warning on canvas",
+              "theme": "dark",
+              "tier": "text",
+              "ratio": 9.791,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "asepsis",
+              "pair": "Asepsis danger on canvas",
+              "theme": "light",
+              "tier": "text",
+              "ratio": 8.397,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "asepsis",
+              "pair": "Asepsis danger on canvas",
+              "theme": "dark",
+              "tier": "text",
+              "ratio": 9.042,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "asepsis",
+              "pair": "Asepsis border on panel",
+              "theme": "light",
+              "tier": "ui",
+              "ratio": 6.529,
+              "minimum": 4.5,
+              "pass": true
+            },
+            {
+              "system": "asepsis",
+              "pair": "Asepsis border on panel",
+              "theme": "dark",
+              "tier": "ui",
+              "ratio": 6.803,
+              "minimum": 4.5,
+              "pass": true
+            },
             {
               "system": "atlas",
               "pair": "Atlas body on canvas",
@@ -698,9 +806,14 @@
       "report": {
         "gate": "dtcg-token-integrity",
         "status": "PASS",
-        "checked_files": 6,
+        "checked_files": 7,
         "metrics": {
           "systems": {
+            "asepsis": {
+              "primitives": 44,
+              "semantic_keys": 10,
+              "pairs": 6
+            },
             "atlas": {
               "primitives": 41,
               "semantic_keys": 11,
@@ -743,9 +856,9 @@
       "report": {
         "gate": "logical-properties",
         "status": "PASS",
-        "checked_files": 21,
+        "checked_files": 23,
         "metrics": {
-          "declarations_scanned": 623
+          "declarations_scanned": 685
         },
         "findings": []
       }
@@ -783,9 +896,9 @@
               "locked_states": 0
             },
             "system-switch": {
-              "states": 10,
-              "transitions": 24,
-              "reachable": 10,
+              "states": 11,
+              "transitions": 27,
+              "reachable": 11,
               "async_states": 1,
               "locked_states": 1
             }
@@ -888,10 +1001,11 @@
       "report": {
         "gate": "performance-budget",
         "status": "PASS",
-        "checked_files": 6,
+        "checked_files": 7,
         "metrics": {
-          "css_files": 6,
+          "css_files": 7,
           "sizes_bytes": {
+            "design_system/generated/asepsis.css": 4592,
             "design_system/generated/atlas.css": 4505,
             "design_system/generated/cobalt.css": 4636,
             "design_system/generated/meridian.css": 4412,
@@ -899,7 +1013,7 @@
             "design_system/generated/triage.css": 4534,
             "design_system/generated/vitals.css": 4497
           },
-          "total_bytes": 26887,
+          "total_bytes": 31479,
           "max_system_css_bytes": 24576,
           "max_total_css_bytes": 98304
         },
@@ -915,8 +1029,9 @@
         "status": "PASS",
         "checked_files": 1,
         "metrics": {
-          "cases": 9,
+          "cases": 10,
           "systems": [
+            "asepsis",
             "atlas",
             "cobalt",
             "meridian",
@@ -935,9 +1050,9 @@
       "report": {
         "gate": "css-contract",
         "status": "PASS",
-        "checked_files": 6,
+        "checked_files": 7,
         "metrics": {
-          "css_files": 6,
+          "css_files": 7,
           "required_selectors": 7
         },
         "findings": []
@@ -952,11 +1067,11 @@
         "status": "PASS",
         "checked_files": 2,
         "metrics": {
-          "release": "1.3.2",
-          "systems": 6,
+          "release": "1.4.0",
+          "systems": 7,
           "declared_gates": 16,
           "actual_gates": 16,
-          "changelog_entries": 6
+          "changelog_entries": 7
         },
         "findings": []
       }
@@ -971,7 +1086,7 @@
         "checked_files": 6,
         "metrics": {
           "docs_checked": 6,
-          "system_count": 6,
+          "system_count": 7,
           "gate_count": 16
         },
         "findings": []
@@ -984,11 +1099,11 @@
       "report": {
         "gate": "system-registry",
         "status": "PASS",
-        "checked_files": 78,
+        "checked_files": 91,
         "metrics": {
-          "systems": 6,
+          "systems": 7,
           "surfaces_per_system": 13,
-          "total_checks": 78
+          "total_checks": 91
         },
         "findings": []
       }
@@ -1000,9 +1115,9 @@
       "report": {
         "gate": "motion-theme",
         "status": "PASS",
-        "checked_files": 6,
+        "checked_files": 7,
         "metrics": {
-          "css_files": 6
+          "css_files": 7
         },
         "findings": []
       }
