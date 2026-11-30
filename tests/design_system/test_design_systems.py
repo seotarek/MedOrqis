@@ -53,14 +53,14 @@ class TestDesignSystems(unittest.TestCase):
         )
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
 
-    def test_all_eight_gates_pass(self):
+    def test_all_nine_gates_pass(self):
         proc = subprocess.run(
             [sys.executable, str(ROOT / "gates/run_all_gates.py"), "--json"],
             cwd=ROOT, capture_output=True, text=True,
         )
         self.assertEqual(proc.returncode, 0, proc.stdout[:1000] + proc.stderr[:1000])
         evidence = json.loads(proc.stdout)
-        self.assertEqual(evidence["summary"]["gates"], 8)
+        self.assertEqual(evidence["summary"]["gates"], 9)
         self.assertEqual(evidence["summary"]["failed"], 0)
 
     def test_fsm_graph_properties(self):

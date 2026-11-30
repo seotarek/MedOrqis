@@ -1,8 +1,8 @@
 {
-  "timestamp": "2026-11-30T00:56:51.205243+00:00",
+  "timestamp": "2026-11-30T01:02:39.701904+00:00",
   "summary": {
-    "gates": 8,
-    "passed": 8,
+    "gates": 9,
+    "passed": 9,
     "failed": 0,
     "status": "ALL_GATES_PASSED"
   },
@@ -603,6 +603,25 @@
           },
           "examples/golden-showcase/index.html": {
             "max_depth": 7
+          }
+        },
+        "findings": []
+      }
+    },
+    {
+      "name": "wcag-a11y-structure",
+      "exit_code": 0,
+      "status": "PASS",
+      "report": {
+        "gate": "wcag-a11y-structure",
+        "status": "PASS",
+        "checked_files": 2,
+        "metrics": {
+          "examples/golden-showcase/ar.html": {
+            "focus_visible": true
+          },
+          "examples/golden-showcase/index.html": {
+            "focus_visible": true
           }
         },
         "findings": []
