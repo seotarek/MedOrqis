@@ -38,6 +38,7 @@ GATES = [
     ("css-contract", "css_contract_gate.py", ["design_system/generated"]),
     ("release-manifest", "release_gate.py", []),
     ("docs-freshness", "docs_freshness_gate.py", []),
+    ("system-registry", "system_registry_gate.py", ["design_system/systems"]),
 ]
 
 

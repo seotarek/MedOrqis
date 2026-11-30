@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "release": "1.3.0",
+  "release": "1.3.1",
   "released": "2026-11-30",
   "policy": "Semantic versioning for the design-system layer. MAJOR: token contract breaking change. MINOR: new system or gate. PATCH: token value or copy fix.",
   "systems": {
@@ -12,10 +12,11 @@
     "meridian": { "version": "1.0.0", "status": "stable" }
   },
   "gates": {
-    "count": 14,
+    "count": 15,
     "policy": "All gates must exit 0 before a release is tagged."
   },
   "changelog": [
+    { "version": "1.3.1", "date": "2026-11-30", "changes": ["Add system-registry gate enforcing 13 runtime surfaces per design system"] },
     { "version": "1.3.0", "date": "2026-11-30", "changes": ["Add Meridian operations-dashboard system", "Add JUnit gate evidence and docs-freshness gate"] },
     { "version": "1.2.0", "date": "2026-11-30", "changes": ["Add docs-freshness gate", "Add release-manifest gate", "Add css-contract gate", "Add visual-regression-spec gate", "Add performance-budget gate", "Add wcag-a11y-structure gate", "Add bidi-integrity gate", "Add dtcg-token-integrity gate"] },
     { "version": "1.1.0", "date": "2026-11-30", "changes": ["Add Cobalt and Serein systems", "Add token registry and Arabic RTL showcase", "Add CLI design commands"] },
