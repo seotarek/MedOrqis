@@ -1,6 +1,6 @@
 # MedOrqis Design Systems — Engineering Specification
 
-MedOrqis ships **six purpose-built design systems**, each with its own palette, typography, geometry, signature motif, and interaction grammar. They are not reskins of a common template: each system encodes a different clinical context.
+MedOrqis ships **seven purpose-built design systems**, each with its own palette, typography, geometry, signature motif, and interaction grammar. They are not reskins of a common template: each system encodes a different clinical context.
 
 | System | ID | Context | Signature motif | Typography |
 | :--- | :--- | :--- | :--- | :--- |
@@ -10,12 +10,13 @@ MedOrqis ships **six purpose-built design systems**, each with its own palette, 
 | **Cobalt** | `cobalt` | Audit trails, registries, administration | Blueprint registration + tabular numerals | IBM Plex Sans |
 | **Serein** | `serein` | Patient-facing, neurodiverse, low-stimulation | Quiet halo + 48px targets + zero motion | Atkinson Hyperlegible |
 | **Meridian** | `meridian` | High-density operations dashboards | Registration grid + 3px status rail + tabular numerals | IBM Plex Sans |
+| **Asepsis** | `asepsis` | Perioperative checklists, sterile-field safety | Checklist rail + inset marker | Source Sans 3 |
 
 ## Architecture
 
 ```
 design_system/
-  systems/{vitals,triage,atlas,cobalt,serein,meridian}.json  # W3C DTCG source of truth (3 tiers)
+  systems/{vitals,triage,atlas,cobalt,serein,meridian,asepsis}.json  # W3C DTCG source of truth (3 tiers)
   compiler.py                         # deterministic CSS compiler
   generated/{id}.css                   # committed, byte-reproducible CSS
   generated/manifest.json              # SHA-256 of every generated artifact
@@ -76,10 +77,10 @@ No AI-indigo gradients, no raw emoji controls, no generic font stacks, no hardco
 
 ## Visual regression specification
 
-`design_system/visual-snapshots.json` declares nine reproducible snapshots (both themes, all six systems, the RTL page and the token registry). The visual gate verifies every case points to a real page, a compiled CSS file, and selectors that exist. The spec is tool-agnostic: any headless browser runner can consume it with the fixed viewport and reduced-motion defaults.
+`design_system/visual-snapshots.json` declares ten reproducible snapshots (both themes, all seven systems, the RTL page and the token registry). The visual gate verifies every case points to a real page, a compiled CSS file, and selectors that exist. The spec is tool-agnostic: any headless browser runner can consume it with the fixed viewport and reduced-motion defaults.
 
 ## Live showcase
 
-Open `examples/golden-showcase/index.html` (or the published Pages path) to switch between all six systems and both themes, and to exercise the FSM-driven calculator. The Arabic RTL counterpart is `examples/golden-showcase/ar.html`, which demonstrates `bdi`-isolated numeric/unit runs.
+Open `examples/golden-showcase/index.html` (or the published Pages path) to switch between all seven systems and both themes, and to exercise the FSM-driven calculator. The Arabic RTL counterpart is `examples/golden-showcase/ar.html`, which demonstrates `bdi`-isolated numeric/unit runs.
 
 > Clinical disclaimer: these systems govern presentation only. They are not medical devices and do not replace licensed clinical review.

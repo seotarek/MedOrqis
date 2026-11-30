@@ -1,0 +1,120 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$description": "MedOrqis Asepsis — perioperative checklist and sterile-field system. Palette: sterile linen + instrument steel + surgical green + incision crimson. Unique signature: checklist rail with a hard inset marker.",
+  "id": "asepsis",
+  "name": "Asepsis",
+  "tagline": "Every step verified. Nothing assumed.",
+  "tier": "perioperative-safety",
+  "tokens": {
+    "primitive": {
+      "color": {
+        "linen": {
+          "950": { "$type": "color", "$value": "#121614" },
+          "900": { "$type": "color", "$value": "#1b211e" },
+          "800": { "$type": "color", "$value": "#28302c" },
+          "700": { "$type": "color", "$value": "#3a4540" },
+          "600": { "$type": "color", "$value": "#52615a" },
+          "500": { "$type": "color", "$value": "#6f8078" },
+          "400": { "$type": "color", "$value": "#9aaba3" },
+          "300": { "$type": "color", "$value": "#c0cdc7" },
+          "200": { "$type": "color", "$value": "#dce5e1" },
+          "100": { "$type": "color", "$value": "#edf2ef" },
+          "50": { "$type": "color", "$value": "#f7faf8" },
+          "0": { "$type": "color", "$value": "#ffffff" }
+        },
+        "steel": {
+          "800": { "$type": "color", "$value": "#1f3a3d" },
+          "700": { "$type": "color", "$value": "#26484c" },
+          "600": { "$type": "color", "$value": "#2f5b60" },
+          "400": { "$type": "color", "$value": "#7fc0c7" },
+          "300": { "$type": "color", "$value": "#a8d7dc" },
+          "200": { "$type": "color", "$value": "#d0eaed" }
+        },
+        "surgical": {
+          "700": { "$type": "color", "$value": "#1f5a36" },
+          "600": { "$type": "color", "$value": "#1f7a45" },
+          "300": { "$type": "color", "$value": "#86d9a5" },
+          "100": { "$type": "color", "$value": "#d7f2e1" }
+        },
+        "incision": {
+          "700": { "$type": "color", "$value": "#8f1d2c" },
+          "500": { "$type": "color", "$value": "#d94452" },
+          "300": { "$type": "color", "$value": "#ff9aa3" },
+          "100": { "$type": "color", "$value": "#ffe1e4" }
+        },
+        "caution": {
+          "700": { "$type": "color", "$value": "#7a4a00" },
+          "400": { "$type": "color", "$value": "#f0b429" },
+          "100": { "$type": "color", "$value": "#fff0c7" }
+        }
+      },
+      "dimension": {
+        "space": {
+          "1": { "$type": "dimension", "$value": "0.25rem" },
+          "2": { "$type": "dimension", "$value": "0.5rem" },
+          "3": { "$type": "dimension", "$value": "0.75rem" },
+          "4": { "$type": "dimension", "$value": "1rem" },
+          "6": { "$type": "dimension", "$value": "1.5rem" },
+          "8": { "$type": "dimension", "$value": "2rem" }
+        },
+        "radius": {
+          "sm": { "$type": "dimension", "$value": "3px" },
+          "md": { "$type": "dimension", "$value": "6px" },
+          "lg": { "$type": "dimension", "$value": "10px" }
+        },
+        "rail": { "$type": "dimension", "$value": "4px" },
+        "touch": { "$type": "dimension", "$value": "44px" }
+      },
+      "fontFamily": {
+        "sans": { "$type": "fontFamily", "$value": "'Source Sans 3', 'Noto Sans Arabic', system-ui, sans-serif" },
+        "mono": { "$type": "fontFamily", "$value": "'IBM Plex Mono', ui-monospace, monospace" }
+      },
+      "duration": {
+        "fast": { "$type": "duration", "$value": "100ms" },
+        "calm": { "$type": "duration", "$value": "180ms" }
+      }
+    },
+    "semantic": {
+      "light": {
+        "canvas": { "$type": "color", "$value": "{color.linen.50}" },
+        "panel": { "$type": "color", "$value": "{color.linen.0}" },
+        "subtle": { "$type": "color", "$value": "{color.linen.100}" },
+        "text": { "$type": "color", "$value": "{color.linen.950}" },
+        "text-muted": { "$type": "color", "$value": "{color.linen.700}" },
+        "border": { "$type": "color", "$value": "{color.linen.600}" },
+        "accent": { "$type": "color", "$value": "{color.steel.700}" },
+        "accent-text": { "$type": "color", "$value": "{color.linen.50}" },
+        "warning": { "$type": "color", "$value": "{color.caution.700}" },
+        "danger": { "$type": "color", "$value": "{color.incision.700}" }
+      },
+      "dark": {
+        "canvas": { "$type": "color", "$value": "{color.linen.950}" },
+        "panel": { "$type": "color", "$value": "{color.linen.900}" },
+        "subtle": { "$type": "color", "$value": "{color.linen.800}" },
+        "text": { "$type": "color", "$value": "{color.linen.50}" },
+        "text-muted": { "$type": "color", "$value": "{color.linen.300}" },
+        "border": { "$type": "color", "$value": "{color.linen.400}" },
+        "accent": { "$type": "color", "$value": "{color.steel.300}" },
+        "accent-text": { "$type": "color", "$value": "{color.linen.950}" },
+        "warning": { "$type": "color", "$value": "{color.caution.400}" },
+        "danger": { "$type": "color", "$value": "{color.incision.300}" }
+      }
+    }
+  },
+  "signature": {
+    "motif": "checklist-rail",
+    "description": "A hard checklist rail with an inset square marker, evoking verified perioperative steps without decorative noise.",
+    "css": {
+      "border-inline-start": "var(--md-sys-rail, 4px) solid var(--md-sys-accent)",
+      "box-shadow": "inset 0.75rem 0 0 -0.5rem var(--md-sys-subtle)"
+    }
+  },
+  "contrastPairs": [
+    { "name": "Asepsis body on canvas", "bg": "canvas", "fg": "text", "tier": "text", "themes": ["light", "dark"] },
+    { "name": "Asepsis muted on panel", "bg": "panel", "fg": "text-muted", "tier": "text", "themes": ["light", "dark"] },
+    { "name": "Asepsis action label", "bg": "accent", "fg": "accent-text", "tier": "text", "themes": ["light", "dark"] },
+    { "name": "Asepsis warning on canvas", "bg": "canvas", "fg": "warning", "tier": "text", "themes": ["light", "dark"] },
+    { "name": "Asepsis danger on canvas", "bg": "canvas", "fg": "danger", "tier": "text", "themes": ["light", "dark"] },
+    { "name": "Asepsis border on panel", "bg": "panel", "fg": "border", "tier": "ui", "themes": ["light", "dark"] }
+  ]
+}

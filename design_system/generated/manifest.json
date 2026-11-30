@@ -3,6 +3,14 @@
   "version": 1,
   "systems": [
     {
+      "id": "asepsis",
+      "name": "Asepsis",
+      "tier": "perioperative-safety",
+      "source": "design_system/systems/asepsis.json",
+      "output": "design_system/generated/asepsis.css",
+      "sha256": "2439ef3b2da285aa1f538b11cc4d0833dcf097beac04a48fcf15b9ddc0339f43"
+    },
+    {
       "id": "atlas",
       "name": "Atlas",
       "tier": "research-evidence",

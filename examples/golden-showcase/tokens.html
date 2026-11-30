@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MedOrqis — Design Token Registry</title>
-  <meta name="description" content="Live DTCG token registry for six MedOrqis design systems with verified WCAG contrast evidence.">
+  <meta name="description" content="Live DTCG token registry for seven MedOrqis design systems with verified WCAG contrast evidence.">
   <link rel="stylesheet" href="../../design_system/generated/vitals.css">
   <style>
     body { margin: 0; background-color: var(--md-sys-canvas); color: var(--md-sys-text); font-family: var(--md-sys-font-sans); line-height: 1.5; }
@@ -34,7 +34,7 @@
       <div><p class="eyebrow">MedOrqis / token registry</p><h1>Design token evidence</h1></div>
       <button class="control" type="button" id="theme-toggle">Toggle theme</button>
     </header>
-    <p>Six DTCG systems. Every value below is read from the source-of-truth JSON and every ratio is recomputed with the WCAG luminance equation — nothing is hardcoded in this page.</p>
+    <p>Seven DTCG systems. Every value below is read from the source-of-truth JSON and every ratio is recomputed with the WCAG luminance equation — nothing is hardcoded in this page.</p>
     <div class="controls" role="group" aria-label="Choose design system">
       <button class="control" type="button" data-system="vitals" aria-pressed="true">Vitals</button>
       <button class="control" type="button" data-system="triage" aria-pressed="false">Triage</button>
@@ -42,6 +42,7 @@
       <button class="control" type="button" data-system="cobalt" aria-pressed="false">Cobalt</button>
       <button class="control" type="button" data-system="serein" aria-pressed="false">Serein</button>
       <button class="control" type="button" data-system="meridian" aria-pressed="false">Meridian</button>
+      <button class="control" type="button" data-system="asepsis" aria-pressed="false">Asepsis</button>
     </div>
     <section aria-labelledby="palette-heading">
       <h2 id="palette-heading" class="eyebrow">Primitive palette</h2>
@@ -63,7 +64,8 @@
       atlas: '../../design_system/systems/atlas.json',
       cobalt: '../../design_system/systems/cobalt.json',
       serein: '../../design_system/systems/serein.json',
-      meridian: '../../design_system/systems/meridian.json'
+      meridian: '../../design_system/systems/meridian.json',
+      asepsis: '../../design_system/systems/asepsis.json'
     };
     const CSS = {
       vitals: '../../design_system/generated/vitals.css',
@@ -71,7 +73,8 @@
       atlas: '../../design_system/generated/atlas.css',
       cobalt: '../../design_system/generated/cobalt.css',
       serein: '../../design_system/generated/serein.css',
-      meridian: '../../design_system/generated/meridian.css'
+      meridian: '../../design_system/generated/meridian.css',
+      asepsis: '../../design_system/generated/asepsis.css'
     };
     const REF = /^\{([a-zA-Z0-9_.-]+)\}$/;
     let active = 'vitals';

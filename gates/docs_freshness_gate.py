@@ -30,7 +30,7 @@ HTML_DOCS = [
 
 # Stale phrases that have appeared in the repo and must not return.
 STALE_PATTERNS = [
-    re.compile(r"(?:أربعة|خمسة)\s+أنظمة\s+تصميم"),
+    re.compile(r"(?:أربعة|خمسة|ستة)\s+أنظمة\s+تصميم"),
     re.compile(r"\b(?:THREE|Three|three)\s+DETERMINISTIC\s+SYSTEMS\b", re.I),
     re.compile(r"\b(?:FOUR|Four|four)\s+DTCG\s+SYSTEMS\b", re.I),
     re.compile(r"\b(?:SIX|Six|six)\s+DETERMINISTIC\s+GATES\b", re.I),

@@ -6,22 +6,63 @@
       "name": "clinical-action",
       "initial": "idle",
       "states": {
-        "idle": { "on": { "POINTER_ENTER": "hover", "FOCUS": "focusVisible", "SUBMIT": "validating" } },
-        "hover": { "on": { "POINTER_LEAVE": "idle", "SUBMIT": "validating" } },
-        "focusVisible": { "on": { "BLUR": "idle", "SUBMIT": "validating" } },
-        "validating": { "on": { "VALID": "loading", "INVALID": "error" } },
+        "idle": {
+          "on": {
+            "POINTER_ENTER": "hover",
+            "FOCUS": "focusVisible",
+            "SUBMIT": "validating"
+          }
+        },
+        "hover": {
+          "on": {
+            "POINTER_LEAVE": "idle",
+            "SUBMIT": "validating"
+          }
+        },
+        "focusVisible": {
+          "on": {
+            "BLUR": "idle",
+            "SUBMIT": "validating"
+          }
+        },
+        "validating": {
+          "on": {
+            "VALID": "loading",
+            "INVALID": "error"
+          }
+        },
         "loading": {
           "isAsync": true,
           "allowClick": false,
-          "on": { "RESOLVE": "success", "REJECT": "error" }
+          "on": {
+            "RESOLVE": "success",
+            "REJECT": "error"
+          }
         },
-        "success": { "durationMs": 1600, "on": { "TIMEOUT": "idle" } },
-        "error": { "on": { "RETRY": "validating", "RESET": "idle" } }
+        "success": {
+          "durationMs": 1600,
+          "on": {
+            "TIMEOUT": "idle"
+          }
+        },
+        "error": {
+          "on": {
+            "RETRY": "validating",
+            "RESET": "idle"
+          }
+        }
       },
       "invariants": {
-        "requiresAsyncStates": ["loading"],
-        "requiresDoubleSubmitLock": ["loading"],
-        "requiresFeedbackStates": ["success", "error"],
+        "requiresAsyncStates": [
+          "loading"
+        ],
+        "requiresDoubleSubmitLock": [
+          "loading"
+        ],
+        "requiresFeedbackStates": [
+          "success",
+          "error"
+        ],
         "forbidOpacityDimmingInLoading": true
       }
     },
@@ -29,21 +70,53 @@
       "name": "calculator-result",
       "initial": "empty",
       "states": {
-        "empty": { "on": { "INPUT_CHANGE": "dirty" } },
-        "dirty": { "on": { "COMPUTE": "computing", "CLEAR": "empty" } },
+        "empty": {
+          "on": {
+            "INPUT_CHANGE": "dirty"
+          }
+        },
+        "dirty": {
+          "on": {
+            "COMPUTE": "computing",
+            "CLEAR": "empty"
+          }
+        },
         "computing": {
           "isAsync": true,
           "allowClick": false,
-          "on": { "RESULT": "ready", "REFUSAL": "refused" }
+          "on": {
+            "RESULT": "ready",
+            "REFUSAL": "refused"
+          }
         },
-        "ready": { "on": { "INPUT_CHANGE": "dirty", "EXPORT": "exported" } },
-        "refused": { "on": { "ACKNOWLEDGE": "dirty" } },
-        "exported": { "durationMs": 1200, "on": { "TIMEOUT": "ready" } }
+        "ready": {
+          "on": {
+            "INPUT_CHANGE": "dirty",
+            "EXPORT": "exported"
+          }
+        },
+        "refused": {
+          "on": {
+            "ACKNOWLEDGE": "dirty"
+          }
+        },
+        "exported": {
+          "durationMs": 1200,
+          "on": {
+            "TIMEOUT": "ready"
+          }
+        }
       },
       "invariants": {
-        "requiresAsyncStates": ["computing"],
-        "requiresDoubleSubmitLock": ["computing"],
-        "requiresFeedbackStates": ["refused"],
+        "requiresAsyncStates": [
+          "computing"
+        ],
+        "requiresDoubleSubmitLock": [
+          "computing"
+        ],
+        "requiresFeedbackStates": [
+          "refused"
+        ],
         "forbidOpacityDimmingInLoading": true
       }
     },
@@ -51,9 +124,24 @@
       "name": "theme-switch",
       "initial": "system",
       "states": {
-        "system": { "on": { "SELECT_LIGHT": "light", "SELECT_DARK": "dark" } },
-        "light": { "on": { "SELECT_DARK": "dark", "SELECT_SYSTEM": "system" } },
-        "dark": { "on": { "SELECT_LIGHT": "light", "SELECT_SYSTEM": "system" } }
+        "system": {
+          "on": {
+            "SELECT_LIGHT": "light",
+            "SELECT_DARK": "dark"
+          }
+        },
+        "light": {
+          "on": {
+            "SELECT_DARK": "dark",
+            "SELECT_SYSTEM": "system"
+          }
+        },
+        "dark": {
+          "on": {
+            "SELECT_LIGHT": "light",
+            "SELECT_SYSTEM": "system"
+          }
+        }
       },
       "invariants": {
         "requiresAsyncStates": [],
@@ -66,18 +154,56 @@
       "name": "system-switch",
       "initial": "vitals",
       "states": {
-        "vitals": { "on": { "SELECT": "loading", "RESET": "vitals" } },
-        "triage": { "on": { "SELECT": "loading", "RESET": "vitals" } },
-        "atlas": { "on": { "SELECT": "loading", "RESET": "vitals" } },
-        "cobalt": { "on": { "SELECT": "loading", "RESET": "vitals" } },
-        "serein": { "on": { "SELECT": "loading", "RESET": "vitals" } },
-        "meridian": { "on": { "SELECT": "loading", "RESET": "vitals" } },
+        "vitals": {
+          "on": {
+            "SELECT": "loading",
+            "RESET": "vitals"
+          }
+        },
+        "triage": {
+          "on": {
+            "SELECT": "loading",
+            "RESET": "vitals"
+          }
+        },
+        "atlas": {
+          "on": {
+            "SELECT": "loading",
+            "RESET": "vitals"
+          }
+        },
+        "cobalt": {
+          "on": {
+            "SELECT": "loading",
+            "RESET": "vitals"
+          }
+        },
+        "serein": {
+          "on": {
+            "SELECT": "loading",
+            "RESET": "vitals"
+          }
+        },
+        "meridian": {
+          "on": {
+            "SELECT": "loading",
+            "RESET": "vitals"
+          }
+        },
         "loading": {
           "isAsync": true,
           "allowClick": false,
-          "on": { "STYLE_READY": "applied", "STYLE_ERROR": "error" }
+          "on": {
+            "STYLE_READY": "applied",
+            "STYLE_ERROR": "error"
+          }
         },
-        "applied": { "durationMs": 120, "on": { "TIMEOUT": "idle" } },
+        "applied": {
+          "durationMs": 120,
+          "on": {
+            "TIMEOUT": "idle"
+          }
+        },
         "idle": {
           "on": {
             "SELECT": "loading",
@@ -87,15 +213,34 @@
             "SELECT_COBALT": "cobalt",
             "SELECT_SEREIN": "serein",
             "SELECT_MERIDIAN": "meridian",
+            "RESET": "vitals",
+            "SELECT_ASEPSIS": "asepsis"
+          }
+        },
+        "error": {
+          "on": {
+            "RETRY": "loading",
             "RESET": "vitals"
           }
         },
-        "error": { "on": { "RETRY": "loading", "RESET": "vitals" } }
+        "asepsis": {
+          "on": {
+            "SELECT": "loading",
+            "RESET": "vitals"
+          }
+        }
       },
       "invariants": {
-        "requiresAsyncStates": ["loading"],
-        "requiresDoubleSubmitLock": ["loading"],
-        "requiresFeedbackStates": ["error", "applied"],
+        "requiresAsyncStates": [
+          "loading"
+        ],
+        "requiresDoubleSubmitLock": [
+          "loading"
+        ],
+        "requiresFeedbackStates": [
+          "error",
+          "applied"
+        ],
         "forbidOpacityDimmingInLoading": true
       }
     }

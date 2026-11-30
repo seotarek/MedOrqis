@@ -20,9 +20,9 @@ from _core.contrast import REF, contrast_ratio, hex_to_rgb, system_tokens  # noq
 class TestDesignSystems(unittest.TestCase):
     def test_five_unique_systems(self):
         systems = [load_system(p) for p in sorted((ROOT / "design_system/systems").glob("*.json"))]
-        self.assertEqual([s["id"] for s in systems], ["atlas", "cobalt", "meridian", "serein", "triage", "vitals"])
-        self.assertEqual(len({s["signature"]["motif"] for s in systems}), 6)
-        self.assertEqual(len({s["name"] for s in systems}), 6)
+        self.assertEqual([s["id"] for s in systems], ["asepsis", "atlas", "cobalt", "meridian", "serein", "triage", "vitals"])
+        self.assertEqual(len({s["signature"]["motif"] for s in systems}), 7)
+        self.assertEqual(len({s["name"] for s in systems}), 7)
 
     def test_compiler_is_reproducible_and_logical(self):
         for src in sorted((ROOT / "design_system/systems").glob("*.json")):
