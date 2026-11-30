@@ -71,6 +71,7 @@
         "atlas": { "on": { "SELECT": "loading", "RESET": "vitals" } },
         "cobalt": { "on": { "SELECT": "loading", "RESET": "vitals" } },
         "serein": { "on": { "SELECT": "loading", "RESET": "vitals" } },
+        "meridian": { "on": { "SELECT": "loading", "RESET": "vitals" } },
         "loading": {
           "isAsync": true,
           "allowClick": false,
@@ -85,6 +86,7 @@
             "SELECT_ATLAS": "atlas",
             "SELECT_COBALT": "cobalt",
             "SELECT_SEREIN": "serein",
+            "SELECT_MERIDIAN": "meridian",
             "RESET": "vitals"
           }
         },

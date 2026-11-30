@@ -122,7 +122,7 @@ Instructions:
     console.log('  \x1b[36mnpx medorqis list\x1b[0m      List all 24 risk-tiered clinical AI skills');
     console.log('  \x1b[36mnpx medorqis prompt\x1b[0m    Generate universal prompt to give to ANY AI model');
     console.log('  \x1b[36mnpx medorqis mcp\x1b[0m       Show MCP server stdio configuration');
-    console.log('  \x1b[36mnpx medorqis design:compile\x1b[0m  Compile the five DTCG design systems');
+    console.log('  \x1b[36mnpx medorqis design:compile\x1b[0m  Compile the six DTCG design systems');
     console.log('  \x1b[36mnpx medorqis design:verify\x1b[0m   Fail if generated CSS is stale');
     console.log('  \x1b[36mnpx medorqis design:gates\x1b[0m    Run all nine deterministic gates');
     console.log('  \x1b[36mnpx medorqis help\x1b[0m      Display this help message\n');

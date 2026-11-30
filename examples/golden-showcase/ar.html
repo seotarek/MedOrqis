@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MedOrqis — أنظمة التصميم</title>
-  <meta name="description" content="أربعة أنظمة تصميم قطعية للذكاء السريري: Vitals و Triage و Atlas و Cobalt.">
+  <meta name="description" content="ستة أنظمة تصميم قطعية للذكاء السريري: Vitals و Triage و Atlas و Cobalt و Serein و Meridian.">
   <link rel="stylesheet" href="../../design_system/generated/vitals.css">
   <style>
     body { margin: 0; min-block-size: 100vh; background-color: var(--md-sys-canvas); color: var(--md-sys-text); font-family: var(--md-sys-font-sans); line-height: 1.7; }
@@ -23,7 +23,7 @@
   <main class="shell">
     <p class="eyebrow">MEDORQIS / DESIGN SYSTEMS</p>
     <h1>واجهات سريرية مصممة هندسياً</h1>
-    <p>خمسة أنظمة تصميم مميزة لسياقات سريرية مختلفة، مبنية على رموز W3C DTCG وحواجز WCAG 2.2 AAA.</p>
+    <p>ستة أنظمة تصميم مميزة لسياقات سريرية مختلفة، مبنية على رموز W3C DTCG وحواجز WCAG 2.2 AAA.</p>
 
     <div class="controls" role="group" aria-label="اختر نظام التصميم">
       <button class="control" type="button" data-system="vitals" aria-pressed="true">فيتالز</button>
@@ -31,6 +31,7 @@
       <button class="control" type="button" data-system="atlas" aria-pressed="false">أطلس</button>
       <button class="control" type="button" data-system="cobalt" aria-pressed="false">كوبالت</button>
       <button class="control" type="button" data-system="serein" aria-pressed="false">سيرين</button>
+      <button class="control" type="button" data-system="meridian" aria-pressed="false">ميريديان</button>
     </div>
 
     <section class="card" aria-labelledby="dose-title">
@@ -47,6 +48,7 @@
         <li>أطلس — الأدلة والمراجع العلمية.</li>
         <li>كوبالت — السجلات والتدقيق الإداري.</li>
         <li>سيرين — واجهات المرضى وتجربة هادئة منخفضة التحفيز.</li>
+        <li>ميريديان — لوحات العمليات عالية الكثافة وشبكة تسجيل البيانات.</li>
       </ul>
     </section>
   </main>
@@ -57,7 +59,8 @@
       triage: '../../design_system/generated/triage.css',
       atlas: '../../design_system/generated/atlas.css',
       cobalt: '../../design_system/generated/cobalt.css',
-      serein: '../../design_system/generated/serein.css'
+      serein: '../../design_system/generated/serein.css',
+      meridian: '../../design_system/generated/meridian.css'
     };
     let link = document.querySelector('link[data-md-system]');
     if (!link) { link = document.createElement('link'); link.rel = 'stylesheet'; link.dataset.mdSystem = 'active'; document.head.appendChild(link); }

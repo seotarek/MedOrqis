@@ -1,0 +1,116 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$description": "MedOrqis Meridian — high-density clinical data terminal for multi-patient dashboards. Palette: deep ink + signal amber + cold mint. Unique signature: registration grid with a status rail and tabular numerals.",
+  "id": "meridian",
+  "name": "Meridian",
+  "tagline": "Many signals. One clear line.",
+  "tier": "operations-dashboard",
+  "tokens": {
+    "primitive": {
+      "color": {
+        "ink": {
+          "950": { "$type": "color", "$value": "#0b1014" },
+          "900": { "$type": "color", "$value": "#131b21" },
+          "800": { "$type": "color", "$value": "#1d2830" },
+          "700": { "$type": "color", "$value": "#2d3b45" },
+          "600": { "$type": "color", "$value": "#425462" },
+          "500": { "$type": "color", "$value": "#617683" },
+          "400": { "$type": "color", "$value": "#8ea3ae" },
+          "300": { "$type": "color", "$value": "#b8c9d2" },
+          "200": { "$type": "color", "$value": "#dbe6eb" },
+          "100": { "$type": "color", "$value": "#eef3f6" },
+          "50": { "$type": "color", "$value": "#f8fafb" },
+          "0": { "$type": "color", "$value": "#ffffff" }
+        },
+        "amber": {
+          "800": { "$type": "color", "$value": "#5a3205" },
+          "700": { "$type": "color", "$value": "#7a4708" },
+          "600": { "$type": "color", "$value": "#9c5f0a" },
+          "500": { "$type": "color", "$value": "#e8a233" },
+          "400": { "$type": "color", "$value": "#ffc46b" },
+          "300": { "$type": "color", "$value": "#ffe0a8" }
+        },
+        "mint": {
+          "700": { "$type": "color", "$value": "#0b4d42" },
+          "600": { "$type": "color", "$value": "#0f6a5b" },
+          "500": { "$type": "color", "$value": "#15917c" },
+          "300": { "$type": "color", "$value": "#79d9c3" },
+          "100": { "$type": "color", "$value": "#c7f2e7" }
+        },
+        "alert": {
+          "700": { "$type": "color", "$value": "#8b1a24" },
+          "500": { "$type": "color", "$value": "#d84753" },
+          "300": { "$type": "color", "$value": "#ff9aa2" }
+        }
+      },
+      "dimension": {
+        "space": {
+          "1": { "$type": "dimension", "$value": "0.25rem" },
+          "2": { "$type": "dimension", "$value": "0.5rem" },
+          "3": { "$type": "dimension", "$value": "0.75rem" },
+          "4": { "$type": "dimension", "$value": "1rem" },
+          "6": { "$type": "dimension", "$value": "1.5rem" },
+          "8": { "$type": "dimension", "$value": "2rem" }
+        },
+        "radius": {
+          "sm": { "$type": "dimension", "$value": "2px" },
+          "md": { "$type": "dimension", "$value": "4px" },
+          "lg": { "$type": "dimension", "$value": "8px" }
+        },
+        "rail": { "$type": "dimension", "$value": "3px" },
+        "rule": { "$type": "dimension", "$value": "1px" },
+        "touch": { "$type": "dimension", "$value": "44px" }
+      },
+      "fontFamily": {
+        "sans": { "$type": "fontFamily", "$value": "'IBM Plex Sans', 'Noto Sans Arabic', system-ui, sans-serif" },
+        "mono": { "$type": "fontFamily", "$value": "'IBM Plex Mono', ui-monospace, monospace" }
+      },
+      "duration": {
+        "fast": { "$type": "duration", "$value": "90ms" },
+        "calm": { "$type": "duration", "$value": "180ms" }
+      }
+    },
+    "semantic": {
+      "light": {
+        "canvas": { "$type": "color", "$value": "{color.ink.50}" },
+        "panel": { "$type": "color", "$value": "{color.ink.0}" },
+        "subtle": { "$type": "color", "$value": "{color.ink.100}" },
+        "text": { "$type": "color", "$value": "{color.ink.950}" },
+        "text-muted": { "$type": "color", "$value": "{color.ink.700}" },
+        "border": { "$type": "color", "$value": "{color.ink.600}" },
+        "accent": { "$type": "color", "$value": "{color.amber.800}" },
+        "accent-text": { "$type": "color", "$value": "{color.ink.50}" },
+        "warning": { "$type": "color", "$value": "{color.amber.700}" },
+        "danger": { "$type": "color", "$value": "{color.alert.700}" }
+      },
+      "dark": {
+        "canvas": { "$type": "color", "$value": "{color.ink.950}" },
+        "panel": { "$type": "color", "$value": "{color.ink.900}" },
+        "subtle": { "$type": "color", "$value": "{color.ink.800}" },
+        "text": { "$type": "color", "$value": "{color.ink.50}" },
+        "text-muted": { "$type": "color", "$value": "{color.ink.300}" },
+        "border": { "$type": "color", "$value": "{color.ink.400}" },
+        "accent": { "$type": "color", "$value": "{color.amber.300}" },
+        "accent-text": { "$type": "color", "$value": "{color.ink.950}" },
+        "warning": { "$type": "color", "$value": "{color.amber.400}" },
+        "danger": { "$type": "color", "$value": "{color.alert.300}" }
+      }
+    }
+  },
+  "signature": {
+    "motif": "registration-grid",
+    "description": "A 3px status rail, hairline registration rules and tabular numerals for scanning dense patient data at a glance.",
+    "css": {
+      "border-inline-start": "var(--md-sys-rail, 3px) solid var(--md-sys-accent)",
+      "font-variant-numeric": "tabular-nums"
+    }
+  },
+  "contrastPairs": [
+    { "name": "Meridian body on canvas", "bg": "canvas", "fg": "text", "tier": "text", "themes": ["light", "dark"] },
+    { "name": "Meridian muted on panel", "bg": "panel", "fg": "text-muted", "tier": "text", "themes": ["light", "dark"] },
+    { "name": "Meridian action label", "bg": "accent", "fg": "accent-text", "tier": "text", "themes": ["light", "dark"] },
+    { "name": "Meridian warning on canvas", "bg": "canvas", "fg": "warning", "tier": "text", "themes": ["light", "dark"] },
+    { "name": "Meridian danger on canvas", "bg": "canvas", "fg": "danger", "tier": "text", "themes": ["light", "dark"] },
+    { "name": "Meridian border on panel", "bg": "panel", "fg": "border", "tier": "ui", "themes": ["light", "dark"] }
+  ]
+}

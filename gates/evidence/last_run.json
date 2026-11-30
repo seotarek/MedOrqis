@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-30T02:30:04.648399+00:00",
+  "timestamp": "2026-11-30T02:47:03.263959+00:00",
   "summary": {
     "gates": 14,
     "passed": 14,
@@ -14,9 +14,9 @@
       "report": {
         "gate": "contrast",
         "status": "PASS",
-        "checked_files": 5,
+        "checked_files": 6,
         "metrics": {
-          "pairs_checked": 62,
+          "pairs_checked": 74,
           "minimum_text": 7.0,
           "minimum_ui": 4.5,
           "ratios": [
@@ -251,6 +251,114 @@
               "theme": "dark",
               "tier": "ui",
               "ratio": 6.471,
+              "minimum": 4.5,
+              "pass": true
+            },
+            {
+              "system": "meridian",
+              "pair": "Meridian body on canvas",
+              "theme": "light",
+              "tier": "text",
+              "ratio": 18.261,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "meridian",
+              "pair": "Meridian body on canvas",
+              "theme": "dark",
+              "tier": "text",
+              "ratio": 18.261,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "meridian",
+              "pair": "Meridian muted on panel",
+              "theme": "light",
+              "tier": "text",
+              "ratio": 11.519,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "meridian",
+              "pair": "Meridian muted on panel",
+              "theme": "dark",
+              "tier": "text",
+              "ratio": 10.215,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "meridian",
+              "pair": "Meridian action label",
+              "theme": "light",
+              "tier": "text",
+              "ratio": 10.595,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "meridian",
+              "pair": "Meridian action label",
+              "theme": "dark",
+              "tier": "text",
+              "ratio": 15.003,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "meridian",
+              "pair": "Meridian warning on canvas",
+              "theme": "light",
+              "tier": "text",
+              "ratio": 7.341,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "meridian",
+              "pair": "Meridian warning on canvas",
+              "theme": "dark",
+              "tier": "text",
+              "ratio": 12.163,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "meridian",
+              "pair": "Meridian danger on canvas",
+              "theme": "light",
+              "tier": "text",
+              "ratio": 8.832,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "meridian",
+              "pair": "Meridian danger on canvas",
+              "theme": "dark",
+              "tier": "text",
+              "ratio": 9.464,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "meridian",
+              "pair": "Meridian border on panel",
+              "theme": "light",
+              "tier": "ui",
+              "ratio": 7.847,
+              "minimum": 4.5,
+              "pass": true
+            },
+            {
+              "system": "meridian",
+              "pair": "Meridian border on panel",
+              "theme": "dark",
+              "tier": "ui",
+              "ratio": 6.631,
               "minimum": 4.5,
               "pass": true
             },
@@ -590,7 +698,7 @@
       "report": {
         "gate": "dtcg-token-integrity",
         "status": "PASS",
-        "checked_files": 5,
+        "checked_files": 6,
         "metrics": {
           "systems": {
             "atlas": {
@@ -602,6 +710,11 @@
               "primitives": 42,
               "semantic_keys": 11,
               "pairs": 7
+            },
+            "meridian": {
+              "primitives": 42,
+              "semantic_keys": 10,
+              "pairs": 6
             },
             "serein": {
               "primitives": 39,
@@ -630,9 +743,9 @@
       "report": {
         "gate": "logical-properties",
         "status": "PASS",
-        "checked_files": 19,
+        "checked_files": 21,
         "metrics": {
-          "declarations_scanned": 539
+          "declarations_scanned": 599
         },
         "findings": []
       }
@@ -670,9 +783,9 @@
               "locked_states": 0
             },
             "system-switch": {
-              "states": 9,
-              "transitions": 21,
-              "reachable": 9,
+              "states": 10,
+              "transitions": 24,
+              "reachable": 10,
               "async_states": 1,
               "locked_states": 1
             }
@@ -775,17 +888,18 @@
       "report": {
         "gate": "performance-budget",
         "status": "PASS",
-        "checked_files": 5,
+        "checked_files": 6,
         "metrics": {
-          "css_files": 5,
+          "css_files": 6,
           "sizes_bytes": {
             "design_system/generated/atlas.css": 4325,
             "design_system/generated/cobalt.css": 4456,
+            "design_system/generated/meridian.css": 4232,
             "design_system/generated/serein.css": 4123,
             "design_system/generated/triage.css": 4362,
             "design_system/generated/vitals.css": 4333
           },
-          "total_bytes": 21599,
+          "total_bytes": 25831,
           "max_system_css_bytes": 24576,
           "max_total_css_bytes": 98304
         },
@@ -801,10 +915,11 @@
         "status": "PASS",
         "checked_files": 1,
         "metrics": {
-          "cases": 8,
+          "cases": 9,
           "systems": [
             "atlas",
             "cobalt",
+            "meridian",
             "serein",
             "triage",
             "vitals"
@@ -820,9 +935,9 @@
       "report": {
         "gate": "css-contract",
         "status": "PASS",
-        "checked_files": 5,
+        "checked_files": 6,
         "metrics": {
-          "css_files": 5,
+          "css_files": 6,
           "required_selectors": 7
         },
         "findings": []
@@ -837,11 +952,11 @@
         "status": "PASS",
         "checked_files": 2,
         "metrics": {
-          "release": "1.2.0",
-          "systems": 5,
+          "release": "1.3.0",
+          "systems": 6,
           "declared_gates": 14,
           "actual_gates": 14,
-          "changelog_entries": 3
+          "changelog_entries": 4
         },
         "findings": []
       }
@@ -856,7 +971,7 @@
         "checked_files": 6,
         "metrics": {
           "docs_checked": 6,
-          "system_count": 5,
+          "system_count": 6,
           "gate_count": 14
         },
         "findings": []

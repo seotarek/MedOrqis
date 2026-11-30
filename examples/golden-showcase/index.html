@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MedOrqis Design Systems — Golden Showcase</title>
-  <meta name="description" content="Five deterministic, WCAG 2.2 AAA design systems for clinical AI: Vitals, Triage, Atlas, Cobalt and Serein.">
+  <meta name="description" content="Six deterministic, WCAG 2.2 AAA design systems for clinical AI: Vitals, Triage, Atlas, Cobalt, Serein and Meridian.">
   <link rel="stylesheet" href="../../design_system/generated/vitals.css">
   <style>
     /* Showcase shell uses only public --md-sys-* aliases. No hardcoded colors. */
@@ -57,12 +57,13 @@
         <button class="control" type="button" data-system="atlas" aria-pressed="false">Atlas</button>
         <button class="control" type="button" data-system="cobalt" aria-pressed="false">Cobalt</button>
         <button class="control" type="button" data-system="serein" aria-pressed="false">Serein</button>
+        <button class="control" type="button" data-system="meridian" aria-pressed="false">Meridian</button>
         <button class="control" type="button" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
       </div>
     </header>
 
     <section aria-labelledby="page-title">
-      <p class="eyebrow">Five deterministic systems · W3C DTCG · WCAG 2.2 AAA</p>
+      <p class="eyebrow">Six deterministic systems · W3C DTCG · WCAG 2.2 AAA</p>
       <h1 id="page-title">Clinical interfaces,<br>engineered not decorated.</h1>
       <p class="lede" id="tagline">Calm signal. Precise reading. Vitals is built for longitudinal monitoring and measurement surfaces.</p>
     </section>
@@ -127,7 +128,8 @@
       triage: { href: '../../design_system/generated/triage.css', tier: 'emergency-response', motif: 'Severity rail', desc: 'Hard-edged severity rail with hazard hatch. Severity is encoded by shape and label, never color alone.', tagline: 'Signal over noise. Seconds matter. Triage is built for emergency and high-urgency decision surfaces.' },
       atlas: { href: '../../design_system/generated/atlas.css', tier: 'research-evidence', motif: 'Folio margin', desc: 'Typographic margin rule and folio numerals. Evidence strength uses a labelled GRADE badge.', tagline: 'Evidence has a shape. Atlas is built for research, citation and guideline surfaces.' },
       cobalt: { href: '../../design_system/generated/cobalt.css', tier: 'audit-administration', motif: 'Blueprint registration', desc: 'Registration crosses and tabular numerals for audit trails. Provenance uses labelled badges.', tagline: 'Traceable by design. Cobalt is built for registries, audit trails and administration.' },
-      serein: { href: '../../design_system/generated/serein.css', tier: 'patient-accessibility', motif: 'Quiet halo', desc: 'Generous breathing space, 48px targets and a single static focus halo. Motion is zero by design.', tagline: 'Quiet by default. Clear always. Serein is built for patient-facing and neurodiverse interfaces.' }
+      serein: { href: '../../design_system/generated/serein.css', tier: 'patient-accessibility', motif: 'Quiet halo', desc: 'Generous breathing space, 48px targets and a single static focus halo. Motion is zero by design.', tagline: 'Quiet by default. Clear always. Serein is built for patient-facing and neurodiverse interfaces.' },
+      meridian: { href: '../../design_system/generated/meridian.css', tier: 'operations-dashboard', motif: 'Registration grid', desc: 'A 3px status rail, hairline rules and tabular numerals for dense multi-patient dashboards.', tagline: 'Many signals. One clear line. Meridian is built for high-density clinical operations.' }
     };
 
     let currentSystem = 'vitals';
@@ -147,9 +149,10 @@
       atlas: { SELECT: 'loading', RESET: 'vitals' },
       cobalt: { SELECT: 'loading', RESET: 'vitals' },
       serein: { SELECT: 'loading', RESET: 'vitals' },
+      meridian: { SELECT: 'loading', RESET: 'vitals' },
       loading: { STYLE_READY: 'applied', STYLE_ERROR: 'error' },
       applied: { TIMEOUT: 'idle' },
-      idle: { SELECT: 'loading', SELECT_VITALS: 'vitals', SELECT_TRIAGE: 'triage', SELECT_ATLAS: 'atlas', SELECT_COBALT: 'cobalt', SELECT_SEREIN: 'serein', RESET: 'vitals' },
+      idle: { SELECT: 'loading', SELECT_VITALS: 'vitals', SELECT_TRIAGE: 'triage', SELECT_ATLAS: 'atlas', SELECT_COBALT: 'cobalt', SELECT_SEREIN: 'serein', SELECT_MERIDIAN: 'meridian', RESET: 'vitals' },
       error: { RETRY: 'loading', RESET: 'vitals' }
     };
 

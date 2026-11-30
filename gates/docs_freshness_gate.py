@@ -30,6 +30,7 @@ HTML_DOCS = [
 
 # Stale phrases that have appeared in the repo and must not return.
 STALE_PATTERNS = [
+    re.compile(r"(?:أربعة|خمسة)\s+أنظمة\s+تصميم"),
     re.compile(r"\b(?:THREE|Three|three)\s+DETERMINISTIC\s+SYSTEMS\b", re.I),
     re.compile(r"\b(?:FOUR|Four|four)\s+DTCG\s+SYSTEMS\b", re.I),
     re.compile(r"\b(?:SIX|Six|six)\s+DETERMINISTIC\s+GATES\b", re.I),
@@ -59,9 +60,15 @@ def run(docs: list[Path]) -> Result:
             for match in pattern.finditer(text):
                 line = text.count("\n", 0, match.start()) + 1
                 result.add(rel_path, line, f"stale copy: {match.group(0)}", "docs/stale")
-        # Any spelled-out numeric before "DTCG systems" must match reality.
-        for match in re.finditer(r"\b(?:DTCG\s+systems|design\s+systems)\b", text, re.I):
+        # Any spelled-out numeric before a systems phrase must match reality.
+        system_phrases = re.compile(
+            r"\b(?:DTCG\s+systems|design\s+systems|deterministic\s+systems|أنظمة\s+تصميم)\b", re.I
+        )
+        for match in system_phrases.finditer(text):
             window = text[max(0, match.start()-24):match.start()].lower()
+            # Arabic number words precede the phrase with a space; English ones
+            # are adjacent. A 24-char window covers both without crossing into
+            # a neighbouring clause such as "and fourteen deterministic gates".
             for value, word in NUMBER_WORDS.items():
                 if re.search(rf"\b{word}\b", window) and value != system_count:
                     line = text.count("\n", 0, match.start()) + 1

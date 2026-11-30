@@ -19,6 +19,14 @@
       "sha256": "77290b2f9d3bc6ce6ce7ba187ca78fdae7d2d6878383245793feb6dc99b72c2c"
     },
     {
+      "id": "meridian",
+      "name": "Meridian",
+      "tier": "operations-dashboard",
+      "source": "design_system/systems/meridian.json",
+      "output": "design_system/generated/meridian.css",
+      "sha256": "b8d20819fb8a920952a390dc42292673c3db614516a7b9265b2ba22ebc36e7cb"
+    },
+    {
       "id": "serein",
       "name": "Serein",
       "tier": "patient-accessibility",
