@@ -91,6 +91,7 @@ def emit_css(data: dict[str, Any]) -> str:
     add(":root {")
     add(f"  --md-system-id: {data['id']};")
     add(f"  --md-system-motif: {data['signature']['motif']};")
+    add("  color-scheme: light dark;")
     for path in sorted(resolved):
         add(f"  {css_name(path)}: {resolved[path]['value']};")
     add("")
@@ -172,7 +173,12 @@ def emit_css(data: dict[str, Any]) -> str:
     add("}")
     add("")
     add("@media (prefers-reduced-motion: reduce) {")
-    add("  .md-button { transition-duration: 0ms; }")
+    add("  *, *::before, *::after {")
+    add("    animation-duration: 0ms !important;")
+    add("    animation-iteration-count: 1 !important;")
+    add("    transition-duration: 0ms !important;")
+    add("    scroll-behavior: auto !important;")
+    add("  }")
     add("}")
     return "\n".join(lines) + "\n"
 

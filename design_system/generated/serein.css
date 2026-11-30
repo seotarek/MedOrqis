@@ -5,6 +5,7 @@
 :root {
   --md-system-id: serein;
   --md-system-motif: quiet-halo;
+  color-scheme: light dark;
   --md-t-color-clay-100: #f9ecd4;
   --md-t-color-clay-300: #e8c98f;
   --md-t-color-clay-700: #6b4a1f;
@@ -118,5 +119,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .md-button { transition-duration: 0ms; }
+  *, *::before, *::after {
+    animation-duration: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0ms !important;
+    scroll-behavior: auto !important;
+  }
 }

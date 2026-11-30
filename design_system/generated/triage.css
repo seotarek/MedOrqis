@@ -5,6 +5,7 @@
 :root {
   --md-system-id: triage;
   --md-system-motif: severity-rail;
+  color-scheme: light dark;
   --md-t-color-copper-100: #fbe6d2;
   --md-t-color-copper-300: #e89a56;
   --md-t-color-copper-500: #c25c19;
@@ -121,5 +122,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .md-button { transition-duration: 0ms; }
+  *, *::before, *::after {
+    animation-duration: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0ms !important;
+    scroll-behavior: auto !important;
+  }
 }
