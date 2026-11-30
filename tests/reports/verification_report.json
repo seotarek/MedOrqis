@@ -1,11 +1,11 @@
 {
   "report_version": "2.1.1",
-  "timestamp": "2026-11-30T03:25:32.994297+00:00",
-  "release_tag": "v2.1.2-50-geabd4aa",
-  "base_commit": "eabd4aaff1b778bc285955144c99969cf9385f14",
+  "timestamp": "2026-11-30T03:54:38.532375+00:00",
+  "release_tag": "v2.1.2-51-g6b390f5",
+  "base_commit": "6b390f54fdee9550de8aa96d5d9dbd6c31ba18be",
   "python_version": "3.15.2 (3.15.2-1.fc45.x86_64, Oct 26 2026, 00:00:00) [GCC 16.2.1 20260819 (Red Hat 16.2.1-2)]",
-  "total_tests": 69,
-  "passed": 69,
+  "total_tests": 70,
+  "passed": 70,
   "failures": 0,
   "errors": 0,
   "pass_rate_percent": 100.0,
@@ -18,7 +18,7 @@
     {
       "id": "1",
       "name": "Deterministic Clinical Engines & Documentation Tests",
-      "dir": "/home/tarek/.paradev/worktrees/pc/perpetual-hexagon-c4036e03/tests/unit",
+      "dir": "tests/unit",
       "pattern": "test_*.py",
       "module": "core/clinical_calculators.py & core/clinical_documenter.py",
       "scope": "CHA2DS2-VA (ESC 2024 sex neutrality), CKD-EPI 2021, Bedside Schwartz, Cockcroft-Gault, Pediatric Dose Capping, HAS-BLED, NEWS2, Wells DVT/PE, MELD-Na (OPTN 2016), Glasgow-Blatchford, ACC/AHA Pooled Cohort ASCVD, plus Deterministic SOAP/ISBAR generation, Laboratory Panic Values, and automated risk score embedding.",
@@ -28,12 +28,12 @@
       "errors": 0,
       "pass_rate": 100.0,
       "status": "PASSED",
-      "duration_seconds": 0.025
+      "duration_seconds": 0.036
     },
     {
       "id": "2",
       "name": "Clinical Safety Guardrails & Epistemic Provenance Tests",
-      "dir": "/home/tarek/.paradev/worktrees/pc/perpetual-hexagon-c4036e03/tests/safety",
+      "dir": "tests/safety",
       "pattern": "test_safety_and_provenance.py",
       "module": "core/safety_guardrails.py & core/context_validator.py",
       "scope": "Epistemic provenance lockdown (hypothesis dosing refusal, empty provenance refusal), missing age gatekeeper, sentinel emergency triggers (Stroke FAST, ACS crushing chest pain, anaphylaxis, match_mode ANY), red-flag female atypical MI, anticoagulation + GI bleed conflict, critical DDI screening (Warfarin + NSAID, Apixaban + Diclofenac, Sildenafil + Nitroglycerin), negated symptom filtering.",
@@ -43,12 +43,12 @@
       "errors": 0,
       "pass_rate": 100.0,
       "status": "PASSED",
-      "duration_seconds": 0.017
+      "duration_seconds": 0.02
     },
     {
       "id": "3",
       "name": "Multilingual Semantic Invariance & Dialect Benchmark",
-      "dir": "/home/tarek/.paradev/worktrees/pc/perpetual-hexagon-c4036e03/tests/multilingual",
+      "dir": "tests/multilingual",
       "pattern": "test_multilingual_benchmark.py",
       "module": "core/terminology_normalizer.py",
       "scope": "Negation preservation with clause-stop boundaries across 126 curated test cases (MSA, Egyptian, Gulf, Levantine, Maghrebi, EN, FR, ES), BiDi numeric/unit fidelity (mg, mcg, g), regional trade brand-to-INN mapping.",
@@ -58,27 +58,27 @@
       "errors": 0,
       "pass_rate": 100.0,
       "status": "PASSED",
-      "duration_seconds": 0.011
+      "duration_seconds": 0.009
     },
     {
       "id": "5",
       "name": "Design Systems, DTCG Compiler & Deterministic Gate Tests",
-      "dir": "/home/tarek/.paradev/worktrees/pc/perpetual-hexagon-c4036e03/tests/design_system",
+      "dir": "tests/design_system",
       "pattern": "test_design_systems.py",
       "module": "design_system/compiler.py & gates/run_all_gates.py",
       "scope": "Six unique DTCG systems (Vitals, Triage, Atlas, Cobalt, Serein, Meridian), byte-reproducible CSS compilation, WCAG AAA contrast recomputation from tokens, FSM reachability and double-submit locks, fifteen parallel deterministic gates.",
-      "tests_run": 10,
-      "passed": 10,
+      "tests_run": 11,
+      "passed": 11,
       "failures": 0,
       "errors": 0,
       "pass_rate": 100.0,
       "status": "PASSED",
-      "duration_seconds": 1.946
+      "duration_seconds": 1.999
     },
     {
       "id": "4",
       "name": "Security, PHI Redaction, Citation & Platform Adapter Tests",
-      "dir": "/home/tarek/.paradev/worktrees/pc/perpetual-hexagon-c4036e03/tests/platform_adapters",
+      "dir": "tests/platform_adapters",
       "pattern": "test_security_and_adapters.py",
       "module": "core/ & mcp_server/ & adapters/ & skills/",
       "scope": "SHA-256 cryptographic file integrity manifest (45 files: 24 skills, 11 core modules, dictionaries), PHI scrubbing (Egypt NID 14d, Saudi Iqama 10d, MRN), prompt injection defense, 2-stage citation entailment & population mismatch, live stdio MCP JSON-RPC contract, OpenAI strict parameters, scalar allowed-tools frontmatter in all 24 skills.",
@@ -88,7 +88,7 @@
       "errors": 0,
       "pass_rate": 100.0,
       "status": "PASSED",
-      "duration_seconds": 0.25
+      "duration_seconds": 0.261
     }
   ]
 }

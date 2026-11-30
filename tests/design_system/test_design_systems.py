@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import subprocess
 import sys
 import unittest
@@ -87,6 +88,16 @@ class TestDesignSystems(unittest.TestCase):
         registry = (showcase / "tokens.html").read_text(encoding="utf-8")
         self.assertIn("replaceChildren", registry)
         self.assertIn("createElement", registry)
+
+    def test_signature_tokens_are_emitted(self):
+        """Signature motifs must only reference tokens the compiler emits."""
+        sources = sorted((ROOT / "design_system/systems").glob("*.json"))
+        for src in sources:
+            system = load_system(src)
+            css = (ROOT / "design_system/generated" / f"{src.stem}.css").read_text(encoding="utf-8")
+            for prop, value in system["signature"]["css"].items():
+                for ref in re.findall(r"var\((--[a-z0-9-]+)", value):
+                    self.assertIn(ref, css, f"{src.name}: {prop} uses undeclared {ref}")
 
     def test_junit_evidence_is_well_formed(self):
         """Gate evidence must be consumable by CI as JUnit XML."""

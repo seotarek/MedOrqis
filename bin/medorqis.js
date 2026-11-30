@@ -124,7 +124,7 @@ Instructions:
     console.log('  \x1b[36mnpx medorqis mcp\x1b[0m       Show MCP server stdio configuration');
     console.log('  \x1b[36mnpx medorqis design:compile\x1b[0m  Compile the six DTCG design systems');
     console.log('  \x1b[36mnpx medorqis design:verify\x1b[0m   Fail if generated CSS is stale');
-    console.log('  \x1b[36mnpx medorqis design:gates\x1b[0m    Run all nine deterministic gates');
+    console.log('  \x1b[36mnpx medorqis design:gates\x1b[0m    Run all fifteen deterministic gates');
     console.log('  \x1b[36mnpx medorqis help\x1b[0m      Display this help message\n');
     console.log('\x1b[1mInstall Skills into your Agent:\x1b[0m');
     console.log('  \x1b[32mnpx skills add seotarek/MedOrqis\x1b[0m                   \x1b[90m# Install full suite\x1b[0m');

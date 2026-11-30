@@ -201,11 +201,13 @@ def run_all_suites():
 
     for s_info in suites_info:
         m = run_suite_and_get_metrics(loader, s_info["dir"], s_info["pattern"])
+        # Report paths relative to the repo root so evidence is reproducible.
+        s_info_for_report = {**s_info, "dir": os.path.relpath(s_info["dir"], BASE_DIR)}
         total_tests += m["tests_run"]
         total_passed += m["passed"]
         total_failures += m["failures"]
         total_errors += m["errors"]
-        suite_metrics.append({**s_info, **m})
+        suite_metrics.append({**s_info_for_report, **m})
         print(f"[{m['status']}] {s_info['name']}: {m['passed']}/{m['tests_run']} passed ({m['pass_rate']}% in {m['duration_seconds']}s)")
 
     overall_pass_rate = (total_passed / total_tests * 100.0) if total_tests > 0 else 0.0

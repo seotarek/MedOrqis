@@ -50,7 +50,12 @@ def run(release_path: Path) -> Result:
         result.add(rel_path, 0, f"gate count mismatch: declared={declared_gates} actual={actual_gates}", "release/gates")
 
     versions = [str(c.get("version", "")) for c in data.get("changelog", [])]
-    if versions != sorted(versions, reverse=True):
+    def semver_key(v: str) -> tuple[int, int, int]:
+        parts = v.split(".")
+        return tuple(int(p) for p in (parts + ["0", "0", "0"])[:3]) if all(
+            p.isdigit() for p in (parts + ["0"])[:3]
+        ) else (0, 0, 0)
+    if versions != sorted(versions, key=semver_key, reverse=True):
         result.add(rel_path, 0, "changelog is not in descending version order", "release/changelog")
     if versions and versions[0] != data.get("release"):
         result.add(rel_path, 0, "latest changelog entry does not match release", "release/changelog")

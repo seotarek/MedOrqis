@@ -72,8 +72,14 @@ def main() -> int:
     jobs = []
     for name, script, default_args in GATES:
         if args.target:
-            # Gates with their own argument schema opt out of the generic override.
-            gate_args = default_args if script in {"performance_gate.py", "visual_gate.py", "release_gate.py", "docs_freshness_gate.py"} else [args.target]
+            # Only source-scanning gates accept a user target. Structural,
+            # contract and manifest gates must always inspect their own truth.
+            scan_gates = {
+                "contrast_gate.py", "token_gate.py", "logical_gate.py",
+                "antislop_gate.py", "bidi_gate.py", "layout_gate.py",
+                "a11y_gate.py", "security_gate.py",
+            }
+            gate_args = [args.target] if script in scan_gates else default_args
         else:
             gate_args = default_args
         jobs.append((name, script, gate_args))

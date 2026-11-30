@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-30T03:25:31.799038+00:00",
+  "timestamp": "2026-11-30T03:54:37.134888+00:00",
   "summary": {
     "gates": 15,
     "passed": 15,
@@ -896,10 +896,10 @@
             "design_system/generated/cobalt.css": 4456,
             "design_system/generated/meridian.css": 4232,
             "design_system/generated/serein.css": 4123,
-            "design_system/generated/triage.css": 4362,
-            "design_system/generated/vitals.css": 4333
+            "design_system/generated/triage.css": 4354,
+            "design_system/generated/vitals.css": 4317
           },
-          "total_bytes": 25831,
+          "total_bytes": 25807,
           "max_system_css_bytes": 24576,
           "max_total_css_bytes": 98304
         },

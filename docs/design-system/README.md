@@ -75,7 +75,7 @@ No AI-indigo gradients, no raw emoji controls, no generic font stacks, no hardco
 
 ## Visual regression specification
 
-`design_system/visual-snapshots.json` declares eight reproducible snapshots (both themes, all six systems, the RTL page and the token registry). The visual gate verifies every case points to a real page, a compiled CSS file, and selectors that exist. The spec is tool-agnostic: any headless browser runner can consume it with the fixed viewport and reduced-motion defaults.
+`design_system/visual-snapshots.json` declares nine reproducible snapshots (both themes, all six systems, the RTL page and the token registry). The visual gate verifies every case points to a real page, a compiled CSS file, and selectors that exist. The spec is tool-agnostic: any headless browser runner can consume it with the fixed viewport and reduced-motion defaults.
 
 ## Live showcase
 

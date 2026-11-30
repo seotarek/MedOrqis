@@ -101,7 +101,7 @@
 }
 
 .md-signature {
-  background-image: linear-gradient(var(--md-sys-surface-subtle) 1px, transparent 1px), linear-gradient(90deg, var(--md-sys-surface-subtle) 1px, transparent 1px);
+  background-image: linear-gradient(var(--md-sys-subtle) 1px, transparent 1px), linear-gradient(90deg, var(--md-sys-subtle) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 

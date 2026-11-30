@@ -101,7 +101,7 @@
 }
 
 .md-signature {
-  background-image: repeating-linear-gradient(45deg, transparent 0 6px, var(--md-sys-surface-subtle) 6px 12px);
+  background-image: repeating-linear-gradient(45deg, transparent 0 6px, var(--md-sys-subtle) 6px 12px);
   border-inline-start: var(--md-sys-rail) solid var(--md-sys-accent);
 }
 
