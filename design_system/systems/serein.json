@@ -1,0 +1,113 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$description": "MedOrqis Serein — low-stimulation, high-legibility system for patient-facing and neurodiverse interfaces. Palette: warm paper + sage + muted clay. Unique signature: generous quiet spacing and a single static focus halo.",
+  "id": "serein",
+  "name": "Serein",
+  "tagline": "Quiet by default. Clear always.",
+  "tier": "patient-accessibility",
+  "tokens": {
+    "primitive": {
+      "color": {
+        "paper": {
+          "950": { "$type": "color", "$value": "#141210" },
+          "900": { "$type": "color", "$value": "#201d19" },
+          "800": { "$type": "color", "$value": "#302c26" },
+          "700": { "$type": "color", "$value": "#464036" },
+          "600": { "$type": "color", "$value": "#605848" },
+          "500": { "$type": "color", "$value": "#7d7460" },
+          "400": { "$type": "color", "$value": "#a69c86" },
+          "300": { "$type": "color", "$value": "#c8bfaa" },
+          "200": { "$type": "color", "$value": "#e3dccd" },
+          "100": { "$type": "color", "$value": "#f0ece3" },
+          "50": { "$type": "color", "$value": "#faf8f4" },
+          "0": { "$type": "color", "$value": "#ffffff" }
+        },
+        "sage": {
+          "700": { "$type": "color", "$value": "#1d362e" },
+          "600": { "$type": "color", "$value": "#244037" },
+          "500": { "$type": "color", "$value": "#2f4f43" },
+          "300": { "$type": "color", "$value": "#a8d5c3" },
+          "100": { "$type": "color", "$value": "#dceee6" }
+        },
+        "clay": {
+          "700": { "$type": "color", "$value": "#6b4a1f" },
+          "300": { "$type": "color", "$value": "#e8c98f" },
+          "100": { "$type": "color", "$value": "#f9ecd4" }
+        },
+        "rose": {
+          "700": { "$type": "color", "$value": "#7a2d2d" },
+          "300": { "$type": "color", "$value": "#f0a8a8" },
+          "100": { "$type": "color", "$value": "#fbe3e3" }
+        }
+      },
+      "dimension": {
+        "space": {
+          "1": { "$type": "dimension", "$value": "0.5rem" },
+          "2": { "$type": "dimension", "$value": "0.75rem" },
+          "3": { "$type": "dimension", "$value": "1rem" },
+          "4": { "$type": "dimension", "$value": "1.5rem" },
+          "6": { "$type": "dimension", "$value": "2rem" },
+          "8": { "$type": "dimension", "$value": "3rem" },
+          "12": { "$type": "dimension", "$value": "4rem" }
+        },
+        "radius": {
+          "sm": { "$type": "dimension", "$value": "8px" },
+          "md": { "$type": "dimension", "$value": "14px" },
+          "lg": { "$type": "dimension", "$value": "22px" }
+        },
+        "halo": { "$type": "dimension", "$value": "4px" },
+        "touch": { "$type": "dimension", "$value": "48px" }
+      },
+      "fontFamily": {
+        "sans": { "$type": "fontFamily", "$value": "'Atkinson Hyperlegible', 'Noto Sans Arabic', system-ui, sans-serif" },
+        "mono": { "$type": "fontFamily", "$value": "'IBM Plex Mono', ui-monospace, monospace" }
+      },
+      "duration": {
+        "fast": { "$type": "duration", "$value": "0ms" },
+        "calm": { "$type": "duration", "$value": "0ms" }
+      }
+    },
+    "semantic": {
+      "light": {
+        "canvas": { "$type": "color", "$value": "{color.paper.50}" },
+        "panel": { "$type": "color", "$value": "{color.paper.0}" },
+        "subtle": { "$type": "color", "$value": "{color.paper.100}" },
+        "text": { "$type": "color", "$value": "{color.paper.950}" },
+        "text-muted": { "$type": "color", "$value": "{color.paper.700}" },
+        "border": { "$type": "color", "$value": "{color.paper.500}" },
+        "accent": { "$type": "color", "$value": "{color.sage.600}" },
+        "accent-text": { "$type": "color", "$value": "{color.paper.50}" },
+        "warning": { "$type": "color", "$value": "{color.clay.700}" },
+        "danger": { "$type": "color", "$value": "{color.rose.700}" }
+      },
+      "dark": {
+        "canvas": { "$type": "color", "$value": "{color.paper.950}" },
+        "panel": { "$type": "color", "$value": "{color.paper.900}" },
+        "subtle": { "$type": "color", "$value": "{color.paper.800}" },
+        "text": { "$type": "color", "$value": "{color.paper.50}" },
+        "text-muted": { "$type": "color", "$value": "{color.paper.300}" },
+        "border": { "$type": "color", "$value": "{color.paper.400}" },
+        "accent": { "$type": "color", "$value": "{color.sage.300}" },
+        "accent-text": { "$type": "color", "$value": "{color.paper.950}" },
+        "warning": { "$type": "color", "$value": "{color.clay.300}" },
+        "danger": { "$type": "color", "$value": "{color.rose.300}" }
+      }
+    }
+  },
+  "signature": {
+    "motif": "quiet-halo",
+    "description": "Generous breathing space, 48px minimum targets and a single static focus halo. Motion durations are zero by design.",
+    "css": {
+      "outline": "var(--md-sys-halo, 4px) solid var(--md-sys-accent)",
+      "letter-spacing": "0.01em"
+    }
+  },
+  "contrastPairs": [
+    { "name": "Serein body on canvas", "bg": "canvas", "fg": "text", "tier": "text", "themes": ["light", "dark"] },
+    { "name": "Serein muted on panel", "bg": "panel", "fg": "text-muted", "tier": "text", "themes": ["light", "dark"] },
+    { "name": "Serein action label", "bg": "accent", "fg": "accent-text", "tier": "text", "themes": ["light", "dark"] },
+    { "name": "Serein warning on canvas", "bg": "canvas", "fg": "warning", "tier": "text", "themes": ["light", "dark"] },
+    { "name": "Serein danger on canvas", "bg": "canvas", "fg": "danger", "tier": "text", "themes": ["light", "dark"] },
+    { "name": "Serein border on panel", "bg": "panel", "fg": "border", "tier": "ui", "themes": ["light", "dark"] }
+  ]
+}

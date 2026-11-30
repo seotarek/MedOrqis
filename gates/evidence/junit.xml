@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="medorqis-gates" tests="15" failures="0" errors="0">
+<testsuite name="contrast" tests="1" failures="0" errors="0">
+  <testcase name="contrast" />
+</testsuite>
+<testsuite name="dtcg-token-integrity" tests="1" failures="0" errors="0">
+  <testcase name="dtcg-token-integrity" />
+</testsuite>
+<testsuite name="logical-properties" tests="1" failures="0" errors="0">
+  <testcase name="logical-properties" />
+</testsuite>
+<testsuite name="fsm-integrity" tests="1" failures="0" errors="0">
+  <testcase name="fsm-integrity" />
+</testsuite>
+<testsuite name="anti-slop" tests="1" failures="0" errors="0">
+  <testcase name="anti-slop" />
+</testsuite>
+<testsuite name="bidi-integrity" tests="1" failures="0" errors="0">
+  <testcase name="bidi-integrity" />
+</testsuite>
+<testsuite name="layout-stability" tests="1" failures="0" errors="0">
+  <testcase name="layout-stability" />
+</testsuite>
+<testsuite name="wcag-a11y-structure" tests="1" failures="0" errors="0">
+  <testcase name="wcag-a11y-structure" />
+</testsuite>
+<testsuite name="security-sast" tests="1" failures="0" errors="0">
+  <testcase name="security-sast" />
+</testsuite>
+<testsuite name="performance-budget" tests="1" failures="0" errors="0">
+  <testcase name="performance-budget" />
+</testsuite>
+<testsuite name="visual-regression-spec" tests="1" failures="0" errors="0">
+  <testcase name="visual-regression-spec" />
+</testsuite>
+<testsuite name="css-contract" tests="1" failures="0" errors="0">
+  <testcase name="css-contract" />
+</testsuite>
+<testsuite name="release-manifest" tests="1" failures="0" errors="0">
+  <testcase name="release-manifest" />
+</testsuite>
+<testsuite name="docs-freshness" tests="1" failures="0" errors="0">
+  <testcase name="docs-freshness" />
+</testsuite>
+<testsuite name="system-registry" tests="1" failures="0" errors="0">
+  <testcase name="system-registry" />
+</testsuite>
+</testsuites>

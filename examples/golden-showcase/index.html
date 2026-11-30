@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-md-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MedOrqis Design Systems — Golden Showcase</title>
+  <meta name="description" content="Six deterministic, WCAG 2.2 AAA design systems for clinical AI: Vitals, Triage, Atlas, Cobalt, Serein and Meridian.">
+  <link rel="stylesheet" href="../../design_system/generated/vitals.css">
+  <style>
+    /* Showcase shell uses only public --md-sys-* aliases. No hardcoded colors. */
+    :root { color-scheme: light dark; }
+    body {
+      margin: 0;
+      min-block-size: 100vh;
+      background-color: var(--md-sys-canvas);
+      color: var(--md-sys-text);
+      font-family: var(--md-sys-font-sans);
+      line-height: 1.5;
+    }
+    .shell { max-inline-size: 72rem; margin-inline: auto; padding-inline: var(--md-sys-space-4); padding-block: var(--md-sys-space-8); }
+    .masthead { display: flex; flex-wrap: wrap; gap: var(--md-sys-space-4); align-items: center; justify-content: space-between; border-block-end: 1px solid var(--md-sys-border); padding-block-end: var(--md-sys-space-4); }
+    .brand { display: flex; align-items: center; gap: var(--md-sys-space-3); font-weight: 700; letter-spacing: -0.02em; }
+    .brand-mark { inline-size: 2.25rem; block-size: 2.25rem; border-radius: var(--md-sys-radius-sm); background-color: var(--md-sys-accent); color: var(--md-sys-accent-text); display: grid; place-items: center; font-family: var(--md-sys-font-mono); }
+    .eyebrow { font-family: var(--md-sys-font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--md-sys-text-muted); }
+    h1 { font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.08; margin-block: var(--md-sys-space-6) var(--md-sys-space-3); letter-spacing: -0.03em; }
+    h2 { font-size: 1.35rem; margin-block-end: var(--md-sys-space-3); }
+    p { color: var(--md-sys-text-muted); }
+    .lede { max-inline-size: 48rem; font-size: 1.1rem; }
+    .controls { display: flex; flex-wrap: wrap; gap: var(--md-sys-space-2); margin-block: var(--md-sys-space-6); }
+    .control { min-block-size: 44px; min-inline-size: 44px; padding-inline: var(--md-sys-space-3); background-color: var(--md-sys-panel); color: var(--md-sys-text); border: 1px solid var(--md-sys-border); border-radius: var(--md-sys-radius-sm); cursor: pointer; }
+    .control[aria-pressed="true"] { background-color: var(--md-sys-accent); color: var(--md-sys-accent-text); border-color: var(--md-sys-accent); }
+    .control:focus-visible { outline: 3px solid var(--md-sys-accent); outline-offset: 2px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--md-sys-space-4); margin-block: var(--md-sys-space-6); }
+    .card { background-color: var(--md-sys-panel); border: 1px solid var(--md-sys-border); border-radius: var(--md-sys-radius-md); padding-inline: var(--md-sys-space-4); padding-block: var(--md-sys-space-4); }
+    .card h3 { margin-block: 0 var(--md-sys-space-2); }
+    .tag { display: inline-block; font-family: var(--md-sys-font-mono); font-size: 0.7rem; padding-inline: var(--md-sys-space-2); padding-block: 0.15rem; border: 1px solid var(--md-sys-border); border-radius: var(--md-sys-radius-sm); color: var(--md-sys-text-muted); }
+    .calc { display: grid; gap: var(--md-sys-space-3); }
+    label { display: grid; gap: var(--md-sys-space-1); font-size: 0.875rem; font-weight: 600; }
+    input, select { min-block-size: 44px; padding-inline: var(--md-sys-space-2); background-color: var(--md-sys-canvas); color: var(--md-sys-text); border: 1px solid var(--md-sys-border); border-radius: var(--md-sys-radius-sm); font-family: var(--md-sys-font-mono); }
+    input:focus-visible, select:focus-visible { outline: 3px solid var(--md-sys-accent); outline-offset: 2px; }
+    .result { min-block-size: 4.5rem; padding-inline: var(--md-sys-space-3); padding-block: var(--md-sys-space-3); background-color: var(--md-sys-subtle); border-radius: var(--md-sys-radius-sm); font-family: var(--md-sys-font-mono); }
+    .status { font-family: var(--md-sys-font-mono); font-size: 0.8rem; color: var(--md-sys-text-muted); }
+    .swatches { display: flex; flex-wrap: wrap; gap: var(--md-sys-space-2); margin-block-start: var(--md-sys-space-3); }
+    .swatch { inline-size: 2rem; block-size: 2rem; border-radius: var(--md-sys-radius-sm); border: 1px solid var(--md-sys-border); }
+    .footer { border-block-start: 1px solid var(--md-sys-border); margin-block-start: var(--md-sys-space-8); padding-block-start: var(--md-sys-space-4); font-size: 0.85rem; }
+    .sr-only { position: absolute; inline-size: 1px; block-size: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    @media (prefers-reduced-motion: reduce) { * { transition-duration: 0ms !important; animation-duration: 0ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">M</span><span>MedOrqis <span class="eyebrow">/ design systems</span></span></div>
+      <div class="controls" role="group" aria-label="Design system">
+        <button class="control" type="button" data-system="vitals" aria-pressed="true">Vitals</button>
+        <button class="control" type="button" data-system="triage" aria-pressed="false">Triage</button>
+        <button class="control" type="button" data-system="atlas" aria-pressed="false">Atlas</button>
+        <button class="control" type="button" data-system="cobalt" aria-pressed="false">Cobalt</button>
+        <button class="control" type="button" data-system="serein" aria-pressed="false">Serein</button>
+        <button class="control" type="button" data-system="meridian" aria-pressed="false">Meridian</button>
+        <button class="control" type="button" id="theme-toggle" aria-label="Toggle color theme">Theme</button>
+      </div>
+    </header>
+
+    <section aria-labelledby="page-title">
+      <p class="eyebrow">Six deterministic systems · W3C DTCG · WCAG 2.2 AAA</p>
+      <h1 id="page-title">Clinical interfaces,<br>engineered not decorated.</h1>
+      <p class="lede" id="tagline">Calm signal. Precise reading. Vitals is built for longitudinal monitoring and measurement surfaces.</p>
+    </section>
+
+    <section class="grid" aria-label="System characteristics">
+      <article class="card md-surface md-signature">
+        <span class="tag" id="tier-tag">clinical-monitoring</span>
+        <h3 id="motif-title">Waveform baseline</h3>
+        <p id="motif-desc">Hairline measurement grid with ECG-style trace, drawn from currentColor.</p>
+        <div class="swatches" aria-label="System palette">
+          <span class="swatch" style="background-color: var(--md-sys-accent)" title="accent"></span>
+          <span class="swatch" style="background-color: var(--md-sys-text)" title="text"></span>
+          <span class="swatch" style="background-color: var(--md-sys-border)" title="border"></span>
+          <span class="swatch" style="background-color: var(--md-sys-panel)" title="panel"></span>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="tag">live fsm</span>
+        <h3>Deterministic calculator</h3>
+        <p>Every interaction follows a validated state graph with a double-submission lock.</p>
+        <div class="calc">
+          <label>Weight (kg)<input id="weight" type="number" min="1" max="300" step="0.1" value="70" inputmode="decimal"></label>
+          <label>Dose (mg/kg)<input id="dose" type="number" min="0" max="100" step="0.1" value="10" inputmode="decimal"></label>
+          <button class="md-button" type="button" id="compute">Compute dose</button>
+          <output class="result" id="result" aria-live="polite">idle · awaiting input</output>
+          <p class="status" id="state-status" role="status">state: idle</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="tag">quality gates</span>
+        <h3>Evidence before assertions</h3>
+        <p>Fifteen deterministic gates run in parallel. Contrast is recomputed from source tokens with the WCAG luminance equation.</p>
+        <ul id="gate-list">
+          <li>contrast · AAA text / AA UI</li>
+          <li>logical-properties · zero physical axes</li>
+          <li>fsm-integrity · reachability + locks</li>
+          <li>anti-slop · zero generic gradients</li>
+          <li>layout-stability · CLS budget</li>
+          <li>security-sast · fail-closed</li>
+          <li>dtcg-token-integrity · theme symmetry</li>
+          <li>bidi-integrity · bdi isolation</li>
+          <li>wcag-a11y-structure · focus + targets</li>
+          <li>performance-budget · offline + CSS bytes</li>
+          <li>visual-regression-spec · 9 snapshots</li>
+          <li>css-contract · compiled component API</li>
+          <li>release-manifest · semver + changelog</li>
+          <li>docs-freshness · copy vs source truth</li>
+          <li>system-registry · 13 surfaces per system</li>
+        </ul>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <p>Not a medical device. Demonstration of interface engineering only. All clinical outputs require licensed reviewer sign-off.</p>
+    </footer>
+  </main>
+
+  <script>
+    const SYSTEMS = {
+      vitals: { href: '../../design_system/generated/vitals.css', tier: 'clinical-monitoring', motif: 'Waveform baseline', desc: 'Hairline measurement grid with ECG-style trace, drawn from currentColor.', tagline: 'Calm signal. Precise reading. Vitals is built for longitudinal monitoring and measurement surfaces.' },
+      triage: { href: '../../design_system/generated/triage.css', tier: 'emergency-response', motif: 'Severity rail', desc: 'Hard-edged severity rail with hazard hatch. Severity is encoded by shape and label, never color alone.', tagline: 'Signal over noise. Seconds matter. Triage is built for emergency and high-urgency decision surfaces.' },
+      atlas: { href: '../../design_system/generated/atlas.css', tier: 'research-evidence', motif: 'Folio margin', desc: 'Typographic margin rule and folio numerals. Evidence strength uses a labelled GRADE badge.', tagline: 'Evidence has a shape. Atlas is built for research, citation and guideline surfaces.' },
+      cobalt: { href: '../../design_system/generated/cobalt.css', tier: 'audit-administration', motif: 'Blueprint registration', desc: 'Registration crosses and tabular numerals for audit trails. Provenance uses labelled badges.', tagline: 'Traceable by design. Cobalt is built for registries, audit trails and administration.' },
+      serein: { href: '../../design_system/generated/serein.css', tier: 'patient-accessibility', motif: 'Quiet halo', desc: 'Generous breathing space, 48px targets and a single static focus halo. Motion is zero by design.', tagline: 'Quiet by default. Clear always. Serein is built for patient-facing and neurodiverse interfaces.' },
+      meridian: { href: '../../design_system/generated/meridian.css', tier: 'operations-dashboard', motif: 'Registration grid', desc: 'A 3px status rail, hairline rules and tabular numerals for dense multi-patient dashboards.', tagline: 'Many signals. One clear line. Meridian is built for high-density clinical operations.' }
+    };
+
+    let currentSystem = 'vitals';
+    let switchState = 'vitals';
+    let switchBusy = false;
+    let cssLink = document.querySelector('link[data-md-system]');
+    if (!cssLink) {
+      cssLink = document.createElement('link');
+      cssLink.rel = 'stylesheet';
+      cssLink.dataset.mdSystem = 'active';
+      document.head.appendChild(cssLink);
+    }
+
+    const SWITCH_MACHINE = {
+      vitals: { SELECT: 'loading', RESET: 'vitals' },
+      triage: { SELECT: 'loading', RESET: 'vitals' },
+      atlas: { SELECT: 'loading', RESET: 'vitals' },
+      cobalt: { SELECT: 'loading', RESET: 'vitals' },
+      serein: { SELECT: 'loading', RESET: 'vitals' },
+      meridian: { SELECT: 'loading', RESET: 'vitals' },
+      loading: { STYLE_READY: 'applied', STYLE_ERROR: 'error' },
+      applied: { TIMEOUT: 'idle' },
+      idle: { SELECT: 'loading', SELECT_VITALS: 'vitals', SELECT_TRIAGE: 'triage', SELECT_ATLAS: 'atlas', SELECT_COBALT: 'cobalt', SELECT_SEREIN: 'serein', SELECT_MERIDIAN: 'meridian', RESET: 'vitals' },
+      error: { RETRY: 'loading', RESET: 'vitals' }
+    };
+
+    function switchTransition(event) {
+      const next = (SWITCH_MACHINE[switchState] || {})[event];
+      if (!next) return false;
+      switchState = next;
+      return true;
+    }
+
+    function applySystem(id) {
+      const cfg = SYSTEMS[id];
+      if (!cfg) return;
+      currentSystem = id;
+      document.documentElement.dataset.mdSystem = id;
+      document.querySelector('#tagline').textContent = cfg.tagline;
+      document.querySelector('#tier-tag').textContent = cfg.tier;
+      document.querySelector('#motif-title').textContent = cfg.motif;
+      document.querySelector('#motif-desc').textContent = cfg.desc;
+      document.querySelectorAll('[data-system]').forEach((el) => {
+        el.setAttribute('aria-pressed', String(el.dataset.system === id));
+      });
+      transition('RESET'); // reset the calculator FSM on system switch
+    }
+
+    function setSystem(id) {
+      if (switchBusy || !SYSTEMS[id]) return; // double-submit lock
+      if (!switchTransition('SELECT')) return;
+      switchBusy = true;
+      cssLink.onload = () => {
+        switchBusy = false;
+        if (switchTransition('STYLE_READY')) {
+          applySystem(id);
+          switchTransition('TIMEOUT');
+        }
+      };
+      cssLink.onerror = () => {
+        switchBusy = false;
+        switchTransition('STYLE_ERROR');
+      };
+      cssLink.href = SYSTEMS[id].href;
+    }
+
+    document.querySelectorAll('[data-system]').forEach((el) => {
+      el.addEventListener('click', () => setSystem(el.dataset.system));
+    });
+
+    const themeToggle = document.getElementById('theme-toggle');
+    themeToggle.addEventListener('click', () => {
+      const root = document.documentElement;
+      const next = root.dataset.mdTheme === 'dark' ? 'light' : 'dark';
+      root.dataset.mdTheme = next;
+      themeToggle.setAttribute('aria-label', 'Switch to ' + (next === 'dark' ? 'light' : 'dark') + ' theme');
+    });
+
+    // FSM: idle -> validating -> loading -> success|error -> idle
+    const MACHINE = {
+      idle: { SUBMIT: 'validating', RESET: 'idle' },
+      validating: { VALID: 'loading', INVALID: 'error' },
+      loading: { RESOLVE: 'success', REJECT: 'error' },
+      success: { TIMEOUT: 'idle', RESET: 'idle' },
+      error: { RETRY: 'validating', RESET: 'idle' }
+    };
+    let state = 'idle';
+    let inFlight = false;
+    let timer = null;
+    const statusEl = document.getElementById('state-status');
+    const resultEl = document.getElementById('result');
+    const computeBtn = document.getElementById('compute');
+
+    function transition(event) {
+      const next = (MACHINE[state] || {})[event];
+      if (!next) return false;
+      state = next;
+      statusEl.textContent = 'state: ' + state;
+      computeBtn.disabled = state === 'loading' || state === 'validating';
+      computeBtn.setAttribute('aria-busy', String(state === 'loading'));
+      return true;
+    }
+
+    computeBtn.addEventListener('click', () => {
+      if (inFlight || state === 'loading' || state === 'validating') return; // double-submit lock
+      if (!transition('SUBMIT')) return;
+      const weight = parseFloat(document.getElementById('weight').value);
+      const dose = parseFloat(document.getElementById('dose').value);
+      if (!Number.isFinite(weight) || !Number.isFinite(dose) || weight <= 0 || dose < 0 || weight > 300 || dose > 100) {
+        transition('INVALID');
+        resultEl.textContent = 'refused · input outside deterministic bounds';
+        return;
+      }
+      transition('VALID');
+      inFlight = true;
+      resultEl.textContent = 'computing · locked against double submission';
+      window.setTimeout(() => {
+        const total = Math.round(weight * dose * 100) / 100;
+        inFlight = false;
+        if (transition('RESOLVE')) {
+          resultEl.textContent = String(total) + ' mg · verified';
+          window.clearTimeout(timer);
+          timer = window.setTimeout(() => transition('TIMEOUT'), 1600);
+        }
+      }, 240);
+    });
+
+    ['weight', 'dose'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', () => {
+        if (state === 'error') transition('RESET');
+      });
+    });
+  </script>
+</body>
+</html>

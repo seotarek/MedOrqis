@@ -100,6 +100,21 @@ Instructions:
     break;
   }
 
+  case 'design:compile':
+  case 'design:verify':
+  case 'design:gates': {
+    const { spawnSync } = require('child_process');
+    const python = process.env.PYTHON || 'python3';
+    const scripts = {
+      'design:compile': ['design_system/compiler.py'],
+      'design:verify': ['design_system/compiler.py', '--check'],
+      'design:gates': ['gates/run_all_gates.py']
+    };
+    const proc = spawnSync(python, scripts[command], { cwd: ROOT_DIR, stdio: 'inherit' });
+    process.exit(proc.status === null ? 2 : proc.status);
+    break;
+  }
+
   case 'help':
   default: {
     console.log(BANNER);
@@ -107,6 +122,9 @@ Instructions:
     console.log('  \x1b[36mnpx medorqis list\x1b[0m      List all 24 risk-tiered clinical AI skills');
     console.log('  \x1b[36mnpx medorqis prompt\x1b[0m    Generate universal prompt to give to ANY AI model');
     console.log('  \x1b[36mnpx medorqis mcp\x1b[0m       Show MCP server stdio configuration');
+    console.log('  \x1b[36mnpx medorqis design:compile\x1b[0m  Compile the six DTCG design systems');
+    console.log('  \x1b[36mnpx medorqis design:verify\x1b[0m   Fail if generated CSS is stale');
+    console.log('  \x1b[36mnpx medorqis design:gates\x1b[0m    Run all fifteen deterministic gates');
     console.log('  \x1b[36mnpx medorqis help\x1b[0m      Display this help message\n');
     console.log('\x1b[1mInstall Skills into your Agent:\x1b[0m');
     console.log('  \x1b[32mnpx skills add seotarek/MedOrqis\x1b[0m                   \x1b[90m# Install full suite\x1b[0m');

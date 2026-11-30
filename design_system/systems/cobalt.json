@@ -1,0 +1,121 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$description": "MedOrqis Cobalt — structured, audit-grade system for enterprise administration, registries and provenance tables. Palette: cobalt blue + graphite + verified green. Unique signature: blueprint registration marks and tabular numerals.",
+  "id": "cobalt",
+  "name": "Cobalt",
+  "tagline": "Traceable by design.",
+  "tier": "audit-administration",
+  "tokens": {
+    "primitive": {
+      "color": {
+        "graphite": {
+          "950": { "$type": "color", "$value": "#0b1220" },
+          "900": { "$type": "color", "$value": "#152036" },
+          "800": { "$type": "color", "$value": "#22304c" },
+          "700": { "$type": "color", "$value": "#33445f" },
+          "600": { "$type": "color", "$value": "#4d5f79" },
+          "500": { "$type": "color", "$value": "#6b7d96" },
+          "400": { "$type": "color", "$value": "#94a5bb" },
+          "300": { "$type": "color", "$value": "#bfcbda" },
+          "200": { "$type": "color", "$value": "#dde5ef" },
+          "100": { "$type": "color", "$value": "#eef2f8" },
+          "50": { "$type": "color", "$value": "#f4f7fc" },
+          "0": { "$type": "color", "$value": "#ffffff" }
+        },
+        "cobalt": {
+          "800": { "$type": "color", "$value": "#0f3d7a" },
+          "700": { "$type": "color", "$value": "#12408a" },
+          "600": { "$type": "color", "$value": "#1a4b8f" },
+          "500": { "$type": "color", "$value": "#2b5ca3" },
+          "300": { "$type": "color", "$value": "#8ab4ff" },
+          "100": { "$type": "color", "$value": "#d9e7ff" }
+        },
+        "clay": {
+          "700": { "$type": "color", "$value": "#7a4200" },
+          "300": { "$type": "color", "$value": "#f0b454" },
+          "100": { "$type": "color", "$value": "#fff0d4" }
+        },
+        "verified": {
+          "700": { "$type": "color", "$value": "#0b5c3a" },
+          "500": { "$type": "color", "$value": "#7ecfa8" },
+          "100": { "$type": "color", "$value": "#d9f5e7" }
+        },
+        "alert": {
+          "700": { "$type": "color", "$value": "#8c1a28" },
+          "500": { "$type": "color", "$value": "#ff8b98" },
+          "100": { "$type": "color", "$value": "#ffe4e8" }
+        }
+      },
+      "dimension": {
+        "space": {
+          "1": { "$type": "dimension", "$value": "0.25rem" },
+          "2": { "$type": "dimension", "$value": "0.5rem" },
+          "3": { "$type": "dimension", "$value": "0.75rem" },
+          "4": { "$type": "dimension", "$value": "1rem" },
+          "6": { "$type": "dimension", "$value": "1.5rem" },
+          "8": { "$type": "dimension", "$value": "2rem" }
+        },
+        "radius": {
+          "sm": { "$type": "dimension", "$value": "1px" },
+          "md": { "$type": "dimension", "$value": "3px" },
+          "lg": { "$type": "dimension", "$value": "6px" }
+        },
+        "rule": { "$type": "dimension", "$value": "2px" },
+        "touch": { "$type": "dimension", "$value": "44px" }
+      },
+      "fontFamily": {
+        "sans": { "$type": "fontFamily", "$value": "'IBM Plex Sans', 'Noto Sans Arabic', system-ui, sans-serif" },
+        "mono": { "$type": "fontFamily", "$value": "'IBM Plex Mono', ui-monospace, monospace" }
+      },
+      "duration": {
+        "fast": { "$type": "duration", "$value": "90ms" },
+        "calm": { "$type": "duration", "$value": "180ms" }
+      }
+    },
+    "semantic": {
+      "light": {
+        "canvas": { "$type": "color", "$value": "{color.graphite.50}" },
+        "panel": { "$type": "color", "$value": "{color.graphite.0}" },
+        "subtle": { "$type": "color", "$value": "{color.graphite.200}" },
+        "text": { "$type": "color", "$value": "{color.graphite.950}" },
+        "text-muted": { "$type": "color", "$value": "{color.graphite.700}" },
+        "border": { "$type": "color", "$value": "{color.graphite.600}" },
+        "accent": { "$type": "color", "$value": "{color.cobalt.700}" },
+        "accent-text": { "$type": "color", "$value": "{color.graphite.0}" },
+        "warning": { "$type": "color", "$value": "{color.clay.700}" },
+        "danger": { "$type": "color", "$value": "{color.alert.700}" },
+        "verified": { "$type": "color", "$value": "{color.verified.700}" }
+      },
+      "dark": {
+        "canvas": { "$type": "color", "$value": "{color.graphite.950}" },
+        "panel": { "$type": "color", "$value": "{color.graphite.900}" },
+        "subtle": { "$type": "color", "$value": "{color.graphite.800}" },
+        "text": { "$type": "color", "$value": "{color.graphite.50}" },
+        "text-muted": { "$type": "color", "$value": "{color.graphite.300}" },
+        "border": { "$type": "color", "$value": "{color.graphite.400}" },
+        "accent": { "$type": "color", "$value": "{color.cobalt.300}" },
+        "accent-text": { "$type": "color", "$value": "{color.graphite.950}" },
+        "warning": { "$type": "color", "$value": "{color.clay.300}" },
+        "danger": { "$type": "color", "$value": "{color.alert.500}" },
+        "verified": { "$type": "color", "$value": "{color.verified.500}" }
+      }
+    }
+  },
+  "signature": {
+    "motif": "blueprint-registration",
+    "description": "Registration crosses at table corners and tabular numerals for audit trails. Provenance is encoded by labelled badges, never color alone.",
+    "css": {
+      "border-block-start": "var(--md-sys-rule, 2px) solid var(--md-sys-accent)",
+      "font-variant-numeric": "tabular-nums"
+    }
+  },
+  "contrastPairs": [
+    { "name": "Cobalt body on canvas", "bg": "canvas", "fg": "text", "tier": "text", "themes": ["light", "dark"] },
+    { "name": "Cobalt muted on panel", "bg": "panel", "fg": "text-muted", "tier": "text", "themes": ["light", "dark"] },
+    { "name": "Cobalt action label", "bg": "accent", "fg": "accent-text", "tier": "text", "themes": ["light", "dark"] },
+    { "name": "Cobalt warning on canvas", "bg": "canvas", "fg": "warning", "tier": "text", "themes": ["light", "dark"] },
+    { "name": "Cobalt danger on canvas", "bg": "canvas", "fg": "danger", "tier": "text", "themes": ["light", "dark"] },
+    { "name": "Cobalt verified on canvas", "bg": "canvas", "fg": "verified", "tier": "text", "themes": ["light", "dark"] },
+    { "name": "Cobalt border on panel", "bg": "panel", "fg": "border", "tier": "ui", "themes": ["light", "dark"] }
+  ]
+}

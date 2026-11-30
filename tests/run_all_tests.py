@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 MedOrqis Master Test Runner & Automated Verification Report Generator
-Executes all 4 test suites and auto-generates VERIFICATION_REPORT.md and LANGUAGE_COVERAGE_MATRIX.md
+Executes all 5 test suites and auto-generates VERIFICATION_REPORT.md and LANGUAGE_COVERAGE_MATRIX.md
 with 100% dynamic calculations directly derived from TestResult and test fixtures.
 """
 
@@ -172,6 +172,14 @@ def run_all_suites():
             "scope": "Negation preservation with clause-stop boundaries across 126 curated test cases (MSA, Egyptian, Gulf, Levantine, Maghrebi, EN, FR, ES), BiDi numeric/unit fidelity (mg, mcg, g), regional trade brand-to-INN mapping."
         },
         {
+            "id": "5",
+            "name": "Design Systems, DTCG Compiler & Deterministic Gate Tests",
+            "dir": os.path.join(BASE_DIR, "tests", "design_system"),
+            "pattern": "test_design_systems.py",
+            "module": "design_system/compiler.py & gates/run_all_gates.py",
+            "scope": "Six unique DTCG systems (Vitals, Triage, Atlas, Cobalt, Serein, Meridian), byte-reproducible CSS compilation, WCAG AAA contrast recomputation from tokens, FSM reachability and double-submit locks, fifteen parallel deterministic gates."
+        },
+        {
             "id": "4",
             "name": "Security, PHI Redaction, Citation & Platform Adapter Tests",
             "dir": os.path.join(BASE_DIR, "tests", "platform_adapters"),
@@ -193,11 +201,13 @@ def run_all_suites():
 
     for s_info in suites_info:
         m = run_suite_and_get_metrics(loader, s_info["dir"], s_info["pattern"])
+        # Report paths relative to the repo root so evidence is reproducible.
+        s_info_for_report = {**s_info, "dir": os.path.relpath(s_info["dir"], BASE_DIR)}
         total_tests += m["tests_run"]
         total_passed += m["passed"]
         total_failures += m["failures"]
         total_errors += m["errors"]
-        suite_metrics.append({**s_info, **m})
+        suite_metrics.append({**s_info_for_report, **m})
         print(f"[{m['status']}] {s_info['name']}: {m['passed']}/{m['tests_run']} passed ({m['pass_rate']}% in {m['duration_seconds']}s)")
 
     overall_pass_rate = (total_passed / total_tests * 100.0) if total_tests > 0 else 0.0

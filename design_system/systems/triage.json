@@ -1,0 +1,116 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$description": "MedOrqis Triage — high-urgency, high-clarity emergency signal system. Palette: oxidised copper + hazard amber + crisis red. Unique signature: diagonal hazard stripes and hard-edged severity rails.",
+  "id": "triage",
+  "name": "Triage",
+  "tagline": "Signal over noise. Seconds matter.",
+  "tier": "emergency-response",
+  "tokens": {
+    "primitive": {
+      "color": {
+        "slate": {
+          "950": { "$type": "color", "$value": "#12100e" },
+          "900": { "$type": "color", "$value": "#211d19" },
+          "800": { "$type": "color", "$value": "#332c25" },
+          "700": { "$type": "color", "$value": "#4a4036" },
+          "600": { "$type": "color", "$value": "#685b4c" },
+          "500": { "$type": "color", "$value": "#8a7a66" },
+          "400": { "$type": "color", "$value": "#b2a28c" },
+          "300": { "$type": "color", "$value": "#d3c6b3" },
+          "200": { "$type": "color", "$value": "#e9e0d2" },
+          "100": { "$type": "color", "$value": "#f6f1e8" },
+          "50": { "$type": "color", "$value": "#fbf8f2" },
+          "0": { "$type": "color", "$value": "#ffffff" }
+        },
+        "copper": {
+          "700": { "$type": "color", "$value": "#7d3b12" },
+          "600": { "$type": "color", "$value": "#a34c15" },
+          "500": { "$type": "color", "$value": "#c25c19" },
+          "300": { "$type": "color", "$value": "#e89a56" },
+          "100": { "$type": "color", "$value": "#fbe6d2" }
+        },
+        "hazard": {
+          "700": { "$type": "color", "$value": "#7a4a00" },
+          "600": { "$type": "color", "$value": "#a16100" },
+          "500": { "$type": "color", "$value": "#c67800" },
+          "300": { "$type": "color", "$value": "#f0ae3c" },
+          "100": { "$type": "color", "$value": "#fff1d6" }
+        },
+        "crisis": {
+          "800": { "$type": "color", "$value": "#700f1a" },
+          "700": { "$type": "color", "$value": "#971521" },
+          "600": { "$type": "color", "$value": "#bf1c2a" },
+          "500": { "$type": "color", "$value": "#ff8590" },
+          "100": { "$type": "color", "$value": "#ffdee1" }
+        }
+      },
+      "dimension": {
+        "space": {
+          "1": { "$type": "dimension", "$value": "0.25rem" },
+          "2": { "$type": "dimension", "$value": "0.5rem" },
+          "3": { "$type": "dimension", "$value": "0.75rem" },
+          "4": { "$type": "dimension", "$value": "1rem" },
+          "6": { "$type": "dimension", "$value": "1.5rem" },
+          "8": { "$type": "dimension", "$value": "2rem" }
+        },
+        "radius": {
+          "sm": { "$type": "dimension", "$value": "0px" },
+          "md": { "$type": "dimension", "$value": "2px" },
+          "lg": { "$type": "dimension", "$value": "4px" }
+        },
+        "rail": { "$type": "dimension", "$value": "6px" },
+        "touch": { "$type": "dimension", "$value": "44px" }
+      },
+      "fontFamily": {
+        "sans": { "$type": "fontFamily", "$value": "'Barlow Condensed', 'Noto Sans Arabic', system-ui, sans-serif" },
+        "mono": { "$type": "fontFamily", "$value": "'IBM Plex Mono', ui-monospace, monospace" }
+      },
+      "duration": {
+        "fast": { "$type": "duration", "$value": "80ms" },
+        "calm": { "$type": "duration", "$value": "160ms" }
+      }
+    },
+    "semantic": {
+      "light": {
+        "canvas": { "$type": "color", "$value": "{color.slate.50}" },
+        "panel": { "$type": "color", "$value": "{color.slate.0}" },
+        "subtle": { "$type": "color", "$value": "{color.slate.200}" },
+        "text": { "$type": "color", "$value": "{color.slate.950}" },
+        "text-muted": { "$type": "color", "$value": "{color.slate.700}" },
+        "border": { "$type": "color", "$value": "{color.slate.600}" },
+        "accent": { "$type": "color", "$value": "{color.copper.700}" },
+        "accent-text": { "$type": "color", "$value": "{color.slate.0}" },
+        "warning": { "$type": "color", "$value": "{color.hazard.700}" },
+        "danger": { "$type": "color", "$value": "{color.crisis.800}" }
+      },
+      "dark": {
+        "canvas": { "$type": "color", "$value": "{color.slate.950}" },
+        "panel": { "$type": "color", "$value": "{color.slate.900}" },
+        "subtle": { "$type": "color", "$value": "{color.slate.800}" },
+        "text": { "$type": "color", "$value": "{color.slate.50}" },
+        "text-muted": { "$type": "color", "$value": "{color.slate.300}" },
+        "border": { "$type": "color", "$value": "{color.slate.400}" },
+        "accent": { "$type": "color", "$value": "{color.copper.300}" },
+        "accent-text": { "$type": "color", "$value": "{color.slate.950}" },
+        "warning": { "$type": "color", "$value": "{color.hazard.300}" },
+        "danger": { "$type": "color", "$value": "{color.crisis.500}" }
+      }
+    }
+  },
+  "signature": {
+    "motif": "severity-rail",
+    "description": "Hard-edged 6px severity rail with diagonal hazard hatch on warning surfaces. Severity is encoded by shape and label, never by color alone.",
+    "css": {
+      "border-inline-start": "var(--md-sys-rail) solid var(--md-sys-accent)",
+      "background-image": "repeating-linear-gradient(45deg, transparent 0 6px, var(--md-sys-subtle) 6px 12px)"
+    }
+  },
+  "contrastPairs": [
+    { "name": "Triage body on canvas", "bg": "canvas", "fg": "text", "tier": "text", "themes": ["light", "dark"] },
+    { "name": "Triage muted on panel", "bg": "panel", "fg": "text-muted", "tier": "text", "themes": ["light", "dark"] },
+    { "name": "Triage action label", "bg": "accent", "fg": "accent-text", "tier": "text", "themes": ["light", "dark"] },
+    { "name": "Triage warning on canvas", "bg": "canvas", "fg": "warning", "tier": "text", "themes": ["light", "dark"] },
+    { "name": "Triage danger on canvas", "bg": "canvas", "fg": "danger", "tier": "text", "themes": ["light", "dark"] },
+    { "name": "Triage border on panel", "bg": "panel", "fg": "border", "tier": "ui", "themes": ["light", "dark"] }
+  ]
+}
