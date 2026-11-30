@@ -24,6 +24,7 @@ gates/
   token_gate.py                        # DTCG tier, reference and theme symmetry
   bidi_gate.py                         # RTL dir/lang, bdi isolation, no flips
   a11y_gate.py                         # WCAG 2.2 names, focus, 44px targets
+  performance_gate.py                  # CSS byte budgets, no external requests
   logical_gate.py                      # zero physical CSS axes
   fsm_gate.py                          # reachability, deadlocks, async locks
   antislop_gate.py                     # generic gradients, emoji, raw hex
