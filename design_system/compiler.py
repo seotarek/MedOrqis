@@ -192,9 +192,12 @@ def compile_all() -> list[Path]:
         out.write_text(emit_css(data), encoding="utf-8")
         written.append(out)
     # Manifest gives deterministic evidence of what was compiled.
+    release_path = ROOT / "design_system/release.json"
+    release = json.loads(release_path.read_text(encoding="utf-8")) if release_path.exists() else {}
     manifest = {
         "compiler": "design_system/compiler.py",
-        "version": 1,
+        "manifestVersion": 2,
+        "release": release.get("release"),
         "systems": [
             {
                 "id": (d := load_system(src))["id"],
@@ -221,13 +224,21 @@ def main() -> int:
     args = parser.parse_args()
     try:
         if args.check:
-            before = {p: p.read_bytes() for p in GENERATED.glob("*.css")}
+            before = {
+                p.name: p.read_bytes()
+                for p in sorted(GENERATED.glob("*"))
+                if p.suffix in {".css", ".json"}
+            }
             compile_all()
-            after = {p: p.read_bytes() for p in GENERATED.glob("*.css")}
+            after = {
+                p.name: p.read_bytes()
+                for p in sorted(GENERATED.glob("*"))
+                if p.suffix in {".css", ".json"}
+            }
             if before != after:
-                print("FAIL: generated CSS is stale. Run: python3 design_system/compiler.py")
+                print("FAIL: generated artifacts are stale. Run: python3 design_system/compiler.py")
                 return 1
-            print("PASS: generated CSS is current and reproducible.")
+            print("PASS: generated CSS and manifest are current and reproducible.")
             return 0
         for path in compile_all():
             print(f"Compiled {path.relative_to(ROOT)}")

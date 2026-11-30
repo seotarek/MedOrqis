@@ -177,7 +177,7 @@ def run_all_suites():
             "dir": os.path.join(BASE_DIR, "tests", "design_system"),
             "pattern": "test_design_systems.py",
             "module": "design_system/compiler.py & gates/run_all_gates.py",
-            "scope": "Seven unique DTCG systems (Vitals, Triage, Atlas, Cobalt, Serein, Meridian, Asepsis), byte-reproducible CSS compilation, WCAG AAA contrast recomputation from tokens, FSM reachability and double-submit locks, seventeen parallel deterministic gates."
+            "scope": "Seven unique DTCG systems (Vitals, Triage, Atlas, Cobalt, Serein, Meridian, Asepsis), byte-reproducible CSS compilation, WCAG AAA contrast recomputation from tokens, FSM reachability and double-submit locks, eighteen parallel deterministic gates."
         },
         {
             "id": "4",
