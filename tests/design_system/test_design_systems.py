@@ -63,6 +63,18 @@ class TestDesignSystems(unittest.TestCase):
         self.assertEqual(evidence["summary"]["gates"], 9)
         self.assertEqual(evidence["summary"]["failed"], 0)
 
+    def test_cli_design_commands(self):
+        cli = ROOT / "bin/medorqis.js"
+        source = cli.read_text(encoding="utf-8")
+        for command in ("design:compile", "design:verify", "design:gates"):
+            self.assertIn(f"case '{command}'", source)
+        proc = subprocess.run(
+            ["node", str(cli), "design:verify"],
+            cwd=ROOT, capture_output=True, text=True,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        self.assertIn("PASS", proc.stdout)
+
     def test_showcase_surfaces_are_safe(self):
         showcase = ROOT / "examples/golden-showcase"
         for name in ("index.html", "ar.html", "tokens.html"):
