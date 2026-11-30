@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 MedOrqis Master Test Runner & Automated Verification Report Generator
-Executes all 4 test suites and auto-generates VERIFICATION_REPORT.md and LANGUAGE_COVERAGE_MATRIX.md
+Executes all 5 test suites and auto-generates VERIFICATION_REPORT.md and LANGUAGE_COVERAGE_MATRIX.md
 with 100% dynamic calculations directly derived from TestResult and test fixtures.
 """
 

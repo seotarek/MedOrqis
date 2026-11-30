@@ -95,6 +95,11 @@ def main() -> int:
     (EVIDENCE / "last_run.json").write_text(
         json.dumps(evidence, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
+    try:
+        from junit import emit_junit
+        emit_junit(evidence, EVIDENCE / "junit.xml")
+    except (ImportError, OSError):
+        pass  # JUnit is additive evidence; never fail a gate run over reporting.
 
     if args.json:
         print(json.dumps(evidence, indent=2, ensure_ascii=False))

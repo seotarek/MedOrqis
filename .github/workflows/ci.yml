@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: read
+  checks: write
 
 jobs:
   verify:
@@ -39,6 +40,14 @@ jobs:
       - name: Run Deterministic Interface Gates
         run: |
           python3 gates/run_all_gates.py
+
+      - name: Publish Gate JUnit Evidence
+        if: always()
+        uses: mikepenz/action-junit-report@v4
+        with:
+          report_paths: gates/evidence/junit.xml
+          check_name: Design System Gates (Python ${{ matrix.python-version }})
+          fail_on_failure: true
 
       - name: Run Harmonized Clinical Test Suites
         run: |

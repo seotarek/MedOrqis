@@ -1,8 +1,8 @@
 # MedOrqis — Synthetic NLP Benchmark & Dialect Regression Matrix (v2.1.1)
 
-**Execution Timestamp**: `2026-11-30T02:14:34.318946+00:00`  
-**Release Tag**: `v2.1.2-46-g20d419f`  
-**Base Commit**: `20d419f`  
+**Execution Timestamp**: `2026-11-30T02:21:35.732785+00:00`  
+**Release Tag**: `v2.1.2-47-g0118c0c`  
+**Base Commit**: `0118c0c`  
 **Benchmark Scope**: Automated Syntactic Unit-Test Fixtures (126 cases)  
 **Governance Policy**: Two-Axis Separation (Algorithmic Invariance vs Real-World Clinical Validation)
 

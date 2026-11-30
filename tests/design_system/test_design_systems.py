@@ -1,4 +1,4 @@
-"""Deterministic tests for the three MedOrqis design systems and gates."""
+"""Deterministic tests for the five MedOrqis design systems and gates."""
 
 from __future__ import annotations
 
@@ -87,6 +87,21 @@ class TestDesignSystems(unittest.TestCase):
         registry = (showcase / "tokens.html").read_text(encoding="utf-8")
         self.assertIn("replaceChildren", registry)
         self.assertIn("createElement", registry)
+
+    def test_junit_evidence_is_well_formed(self):
+        """Gate evidence must be consumable by CI as JUnit XML."""
+        import xml.etree.ElementTree as ET
+        junit = ROOT / "gates/evidence/junit.xml"
+        if not junit.exists():
+            subprocess.run(
+                [sys.executable, str(ROOT / "gates/run_all_gates.py")],
+                cwd=ROOT, check=True, capture_output=True,
+            )
+        root = ET.parse(junit).getroot()
+        self.assertEqual(root.tag, "testsuites")
+        self.assertEqual(int(root.attrib["tests"]), 13)
+        self.assertEqual(int(root.attrib["failures"]), 0)
+        self.assertEqual(len(root.findall("testsuite")), 13)
 
     def test_browser_token_resolver_matches_compiler(self):
         """Regression: the token registry previously resolved DTCG refs to 'undefined'."""
