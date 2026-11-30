@@ -61,6 +61,41 @@
         "requiresFeedbackStates": [],
         "forbidOpacityDimmingInLoading": true
       }
+    },
+    {
+      "name": "system-switch",
+      "initial": "vitals",
+      "states": {
+        "vitals": { "on": { "SELECT": "loading", "RESET": "vitals" } },
+        "triage": { "on": { "SELECT": "loading", "RESET": "vitals" } },
+        "atlas": { "on": { "SELECT": "loading", "RESET": "vitals" } },
+        "cobalt": { "on": { "SELECT": "loading", "RESET": "vitals" } },
+        "serein": { "on": { "SELECT": "loading", "RESET": "vitals" } },
+        "loading": {
+          "isAsync": true,
+          "allowClick": false,
+          "on": { "STYLE_READY": "applied", "STYLE_ERROR": "error" }
+        },
+        "applied": { "durationMs": 120, "on": { "TIMEOUT": "idle" } },
+        "idle": {
+          "on": {
+            "SELECT": "loading",
+            "SELECT_VITALS": "vitals",
+            "SELECT_TRIAGE": "triage",
+            "SELECT_ATLAS": "atlas",
+            "SELECT_COBALT": "cobalt",
+            "SELECT_SEREIN": "serein",
+            "RESET": "vitals"
+          }
+        },
+        "error": { "on": { "RETRY": "loading", "RESET": "vitals" } }
+      },
+      "invariants": {
+        "requiresAsyncStates": ["loading"],
+        "requiresDoubleSubmitLock": ["loading"],
+        "requiresFeedbackStates": ["error", "applied"],
+        "forbidOpacityDimmingInLoading": true
+      }
     }
   ]
 }

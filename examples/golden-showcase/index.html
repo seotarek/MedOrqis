@@ -127,6 +127,8 @@
     };
 
     let currentSystem = 'vitals';
+    let switchState = 'vitals';
+    let switchBusy = false;
     let cssLink = document.querySelector('link[data-md-system]');
     if (!cssLink) {
       cssLink = document.createElement('link');
@@ -135,11 +137,29 @@
       document.head.appendChild(cssLink);
     }
 
-    function setSystem(id) {
+    const SWITCH_MACHINE = {
+      vitals: { SELECT: 'loading', RESET: 'vitals' },
+      triage: { SELECT: 'loading', RESET: 'vitals' },
+      atlas: { SELECT: 'loading', RESET: 'vitals' },
+      cobalt: { SELECT: 'loading', RESET: 'vitals' },
+      serein: { SELECT: 'loading', RESET: 'vitals' },
+      loading: { STYLE_READY: 'applied', STYLE_ERROR: 'error' },
+      applied: { TIMEOUT: 'idle' },
+      idle: { SELECT: 'loading', SELECT_VITALS: 'vitals', SELECT_TRIAGE: 'triage', SELECT_ATLAS: 'atlas', SELECT_COBALT: 'cobalt', SELECT_SEREIN: 'serein', RESET: 'vitals' },
+      error: { RETRY: 'loading', RESET: 'vitals' }
+    };
+
+    function switchTransition(event) {
+      const next = (SWITCH_MACHINE[switchState] || {})[event];
+      if (!next) return false;
+      switchState = next;
+      return true;
+    }
+
+    function applySystem(id) {
       const cfg = SYSTEMS[id];
       if (!cfg) return;
       currentSystem = id;
-      cssLink.href = cfg.href;
       document.documentElement.dataset.mdSystem = id;
       document.querySelector('#tagline').textContent = cfg.tagline;
       document.querySelector('#tier-tag').textContent = cfg.tier;
@@ -148,8 +168,25 @@
       document.querySelectorAll('[data-system]').forEach((el) => {
         el.setAttribute('aria-pressed', String(el.dataset.system === id));
       });
-      // Reset FSM on system switch.
-      transition('RESET');
+      transition('RESET'); // reset the calculator FSM on system switch
+    }
+
+    function setSystem(id) {
+      if (switchBusy || !SYSTEMS[id]) return; // double-submit lock
+      if (!switchTransition('SELECT')) return;
+      switchBusy = true;
+      cssLink.onload = () => {
+        switchBusy = false;
+        if (switchTransition('STYLE_READY')) {
+          applySystem(id);
+          switchTransition('TIMEOUT');
+        }
+      };
+      cssLink.onerror = () => {
+        switchBusy = false;
+        switchTransition('STYLE_ERROR');
+      };
+      cssLink.href = SYSTEMS[id].href;
     }
 
     document.querySelectorAll('[data-system]').forEach((el) => {
