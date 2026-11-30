@@ -1,7 +1,7 @@
 {
   "$schema": "../schemas/clinical_rule_entry.schema.json",
   "manifest_version": "2.1.2",
-  "generated_at": "2026-11-30T00:48:01.745828+00:00",
+  "generated_at": "2026-11-30T00:56:50.626786+00:00",
   "hashing_algorithm": "SHA-256",
   "total_fingerprinted_files": 46,
   "provenance_policy": "ISO 14971 / IEC 62304 Medical Device File Integrity Assurance",

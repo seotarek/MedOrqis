@@ -1,8 +1,8 @@
 {
-  "timestamp": "2026-11-30T00:48:02.623066+00:00",
+  "timestamp": "2026-11-30T00:56:51.205243+00:00",
   "summary": {
-    "gates": 7,
-    "passed": 7,
+    "gates": 8,
+    "passed": 8,
     "failed": 0,
     "status": "ALL_GATES_PASSED"
   },
@@ -517,9 +517,9 @@
       "report": {
         "gate": "logical-properties",
         "status": "PASS",
-        "checked_files": 13,
+        "checked_files": 14,
         "metrics": {
-          "declarations_scanned": 364
+          "declarations_scanned": 404
         },
         "findings": []
       }
@@ -576,14 +576,31 @@
       }
     },
     {
+      "name": "bidi-integrity",
+      "exit_code": 0,
+      "status": "PASS",
+      "report": {
+        "gate": "bidi-integrity",
+        "status": "PASS",
+        "checked_files": 1,
+        "metrics": {
+          "rtl_surfaces": 1
+        },
+        "findings": []
+      }
+    },
+    {
       "name": "layout-stability",
       "exit_code": 0,
       "status": "PASS",
       "report": {
         "gate": "layout-stability",
         "status": "PASS",
-        "checked_files": 1,
+        "checked_files": 2,
         "metrics": {
+          "examples/golden-showcase/ar.html": {
+            "max_depth": 6
+          },
           "examples/golden-showcase/index.html": {
             "max_depth": 7
           }
@@ -598,7 +615,7 @@
       "report": {
         "gate": "security-sast",
         "status": "PASS",
-        "checked_files": 3,
+        "checked_files": 4,
         "metrics": {
           "patterns": 8,
           "allowlisted": 0

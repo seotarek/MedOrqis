@@ -21,6 +21,7 @@ design_system/
 gates/
   contrast_gate.py                     # WCAG 2.2 AAA text / AA UI math
   token_gate.py                        # DTCG tier, reference and theme symmetry
+  bidi_gate.py                         # RTL dir/lang, bdi isolation, no flips
   logical_gate.py                      # zero physical CSS axes
   fsm_gate.py                          # reachability, deadlocks, async locks
   antislop_gate.py                     # generic gradients, emoji, raw hex
@@ -65,6 +66,6 @@ No AI-indigo gradients, no raw emoji controls, no generic font stacks, no hardco
 
 ## Live showcase
 
-Open `examples/golden-showcase/index.html` (or the published Pages path) to switch between all four systems and both themes, and to exercise the FSM-driven calculator.
+Open `examples/golden-showcase/index.html` (or the published Pages path) to switch between all four systems and both themes, and to exercise the FSM-driven calculator. The Arabic RTL counterpart is `examples/golden-showcase/ar.html`, which demonstrates `bdi`-isolated numeric/unit runs.
 
 > Clinical disclaimer: these systems govern presentation only. They are not medical devices and do not replace licensed clinical review.

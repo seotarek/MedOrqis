@@ -1,8 +1,8 @@
 {
   "report_version": "2.1.1",
-  "timestamp": "2026-11-30T00:48:03.026594+00:00",
-  "release_tag": "v2.1.2-33-g82044df",
-  "base_commit": "82044df7a9f46952c83cc6e396573a1b8c6dbabf",
+  "timestamp": "2026-11-30T00:56:51.738121+00:00",
+  "release_tag": "v2.1.2-34-gfa880ca",
+  "base_commit": "fa880ca05e70d16de354daa07ba53577f3fec25c",
   "python_version": "3.15.2 (3.15.2-1.fc45.x86_64, Oct 26 2026, 00:00:00) [GCC 16.2.1 20260819 (Red Hat 16.2.1-2)]",
   "total_tests": 65,
   "passed": 65,
@@ -28,7 +28,7 @@
       "errors": 0,
       "pass_rate": 100.0,
       "status": "PASSED",
-      "duration_seconds": 0.057
+      "duration_seconds": 0.032
     },
     {
       "id": "2",
@@ -43,7 +43,7 @@
       "errors": 0,
       "pass_rate": 100.0,
       "status": "PASSED",
-      "duration_seconds": 0.021
+      "duration_seconds": 0.014
     },
     {
       "id": "3",
@@ -58,7 +58,7 @@
       "errors": 0,
       "pass_rate": 100.0,
       "status": "PASSED",
-      "duration_seconds": 0.012
+      "duration_seconds": 0.01
     },
     {
       "id": "5",
@@ -66,14 +66,14 @@
       "dir": "/home/tarek/.paradev/worktrees/pc/perpetual-hexagon-c4036e03/tests/design_system",
       "pattern": "test_design_systems.py",
       "module": "design_system/compiler.py & gates/run_all_gates.py",
-      "scope": "Four unique DTCG systems (Vitals, Triage, Atlas, Cobalt), byte-reproducible CSS compilation, WCAG AAA contrast recomputation from tokens, FSM reachability and double-submit locks, seven parallel deterministic gates.",
+      "scope": "Four unique DTCG systems (Vitals, Triage, Atlas, Cobalt), byte-reproducible CSS compilation, WCAG AAA contrast recomputation from tokens, FSM reachability and double-submit locks, eight parallel deterministic gates.",
       "tests_run": 6,
       "passed": 6,
       "failures": 0,
       "errors": 0,
       "pass_rate": 100.0,
       "status": "PASSED",
-      "duration_seconds": 0.922
+      "duration_seconds": 0.741
     },
     {
       "id": "4",
@@ -88,7 +88,7 @@
       "errors": 0,
       "pass_rate": 100.0,
       "status": "PASSED",
-      "duration_seconds": 0.22
+      "duration_seconds": 0.279
     }
   ]
 }

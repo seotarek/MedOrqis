@@ -29,6 +29,7 @@ GATES = [
     ("logical-properties", "logical_gate.py", ["design_system", "examples/golden-showcase"]),
     ("fsm-integrity", "fsm_gate.py", ["design_system/fsm/component-states.json"]),
     ("anti-slop", "antislop_gate.py", ["design_system", "examples/golden-showcase"]),
+    ("bidi-integrity", "bidi_gate.py", ["examples/golden-showcase"]),
     ("layout-stability", "layout_gate.py", ["examples/golden-showcase"]),
     ("security-sast", "security_gate.py", ["design_system", "examples/golden-showcase"]),
 ]
