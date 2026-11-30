@@ -54,14 +54,14 @@ class TestDesignSystems(unittest.TestCase):
         )
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
 
-    def test_all_sixteen_gates_pass(self):
+    def test_all_seventeen_gates_pass(self):
         proc = subprocess.run(
             [sys.executable, str(ROOT / "gates/run_all_gates.py"), "--json"],
             cwd=ROOT, capture_output=True, text=True,
         )
         self.assertEqual(proc.returncode, 0, proc.stdout[:1000] + proc.stderr[:1000])
         evidence = json.loads(proc.stdout)
-        self.assertEqual(evidence["summary"]["gates"], 16)
+        self.assertEqual(evidence["summary"]["gates"], 17)
         self.assertEqual(evidence["summary"]["failed"], 0)
 
     def test_cli_design_commands(self):
@@ -110,9 +110,9 @@ class TestDesignSystems(unittest.TestCase):
             )
         root = ET.parse(junit).getroot()
         self.assertEqual(root.tag, "testsuites")
-        self.assertEqual(int(root.attrib["tests"]), 16)
+        self.assertEqual(int(root.attrib["tests"]), 17)
         self.assertEqual(int(root.attrib["failures"]), 0)
-        self.assertEqual(len(root.findall("testsuite")), 16)
+        self.assertEqual(len(root.findall("testsuite")), 17)
 
     def test_browser_token_resolver_matches_compiler(self):
         """Regression: the token registry previously resolved DTCG refs to 'undefined'."""
