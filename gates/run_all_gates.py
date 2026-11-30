@@ -25,6 +25,7 @@ EVIDENCE = GATES_DIR / "evidence"
 
 GATES = [
     ("contrast", "contrast_gate.py", ["design_system/systems"]),
+    ("dtcg-token-integrity", "token_gate.py", ["design_system/systems"]),
     ("logical-properties", "logical_gate.py", ["design_system", "examples/golden-showcase"]),
     ("fsm-integrity", "fsm_gate.py", ["design_system/fsm/component-states.json"]),
     ("anti-slop", "antislop_gate.py", ["design_system", "examples/golden-showcase"]),

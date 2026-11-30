@@ -1,8 +1,8 @@
 {
-  "timestamp": "2026-11-30T00:43:59.643952+00:00",
+  "timestamp": "2026-11-30T00:48:02.623066+00:00",
   "summary": {
-    "gates": 6,
-    "passed": 6,
+    "gates": 7,
+    "passed": 7,
     "failed": 0,
     "status": "ALL_GATES_PASSED"
   },
@@ -471,6 +471,41 @@
               "pass": true
             }
           ]
+        },
+        "findings": []
+      }
+    },
+    {
+      "name": "dtcg-token-integrity",
+      "exit_code": 0,
+      "status": "PASS",
+      "report": {
+        "gate": "dtcg-token-integrity",
+        "status": "PASS",
+        "checked_files": 4,
+        "metrics": {
+          "systems": {
+            "atlas": {
+              "primitives": 41,
+              "semantic_keys": 11,
+              "pairs": 6
+            },
+            "cobalt": {
+              "primitives": 42,
+              "semantic_keys": 11,
+              "pairs": 7
+            },
+            "triage": {
+              "primitives": 42,
+              "semantic_keys": 10,
+              "pairs": 6
+            },
+            "vitals": {
+              "primitives": 42,
+              "semantic_keys": 10,
+              "pairs": 6
+            }
+          }
         },
         "findings": []
       }
