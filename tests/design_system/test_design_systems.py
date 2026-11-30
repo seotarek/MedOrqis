@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "gates"))
 
 from design_system.compiler import emit_css, load_system  # noqa: E402
-from _core.contrast import contrast_ratio, hex_to_rgb, system_tokens  # noqa: E402
+from _core.contrast import REF, contrast_ratio, hex_to_rgb, system_tokens  # noqa: E402
 
 
 class TestDesignSystems(unittest.TestCase):
@@ -87,6 +87,21 @@ class TestDesignSystems(unittest.TestCase):
         registry = (showcase / "tokens.html").read_text(encoding="utf-8")
         self.assertIn("replaceChildren", registry)
         self.assertIn("createElement", registry)
+
+    def test_browser_token_resolver_matches_compiler(self):
+        """Regression: the token registry previously resolved DTCG refs to 'undefined'."""
+        registry = (ROOT / "examples/golden-showcase/tokens.html").read_text(encoding="utf-8")
+        self.assertIn("token && typeof token === 'object' ? token.$value : token", registry)
+        self.assertIn("async function load(id)", registry)  # page performs a render pass
+        for src in sorted((ROOT / "design_system/systems").glob("*.json")):
+            system = load_system(src)
+            flat, semantics = system_tokens(system)
+            for theme in ("light", "dark"):
+                for name, token in system["tokens"]["semantic"][theme].items():
+                    raw = str(token.get("$value", token.get("value")))
+                    match = REF.fullmatch(raw)
+                    self.assertIsNotNone(match, f"{src.name}:{theme}:{name}")
+                    self.assertIn(match.group(1), flat)
 
     def test_fsm_graph_properties(self):
         spec = json.loads((ROOT / "design_system/fsm/component-states.json").read_text(encoding="utf-8"))

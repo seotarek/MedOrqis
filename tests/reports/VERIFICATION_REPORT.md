@@ -1,10 +1,10 @@
 # MedOrqis — Automated Verification Report (v2.1.1)
 
-**Execution Timestamp**: `2026-11-30T01:42:54.474729+00:00`  
-**Release Tag**: `v2.1.2-43-g9b57fda`  
-**Base Commit**: `9b57fdab600d1823a19365622345508bc62f34e8`  
+**Execution Timestamp**: `2026-11-30T01:50:08.296375+00:00`  
+**Release Tag**: `v2.1.2-44-g6749331`  
+**Base Commit**: `674933172db074e26ca7d73d96b9d9c56a249a07`  
 **Overall Automated Status**: **ALL_TESTS_PASSED (100.0% Pass Rate)**  
-**Total Tests**: `67/67` passed  
+**Total Tests**: `68/68` passed  
 **Clinical Review Status**: `PENDING_INSTITUTIONAL_CLINICAL_SIGN_OFF` (Decoupled Governance Policy)
 
 > [!IMPORTANT]
@@ -24,9 +24,9 @@
 | **1. Deterministic Clinical Engines & Documentation Tests** | `core/clinical_calculators.py & core/clinical_documenter.py` | CHA2DS2-VA (ESC 2024 sex neutrality), CKD-EPI 2021, Bedside Schwartz, Cockcroft-Gault, Pediatric Dose Capping, HAS-BLED, NEWS2, Wells DVT/PE, MELD-Na (OPTN 2016), Glasgow-Blatchford, ACC/AHA Pooled Cohort ASCVD, plus Deterministic SOAP/ISBAR generation, Laboratory Panic Values, and automated risk score embedding. | 34 | 100.0% | **PASSED** |
 | **2. Clinical Safety Guardrails & Epistemic Provenance Tests** | `core/safety_guardrails.py & core/context_validator.py` | Epistemic provenance lockdown (hypothesis dosing refusal, empty provenance refusal), missing age gatekeeper, sentinel emergency triggers (Stroke FAST, ACS crushing chest pain, anaphylaxis, match_mode ANY), red-flag female atypical MI, anticoagulation + GI bleed conflict, critical DDI screening (Warfarin + NSAID, Apixaban + Diclofenac, Sildenafil + Nitroglycerin), negated symptom filtering. | 11 | 100.0% | **PASSED** |
 | **3. Multilingual Semantic Invariance & Dialect Benchmark** | `core/terminology_normalizer.py` | Negation preservation with clause-stop boundaries across 126 curated test cases (MSA, Egyptian, Gulf, Levantine, Maghrebi, EN, FR, ES), BiDi numeric/unit fidelity (mg, mcg, g), regional trade brand-to-INN mapping. | 3 | 100.0% | **PASSED** |
-| **5. Design Systems, DTCG Compiler & Deterministic Gate Tests** | `design_system/compiler.py & gates/run_all_gates.py` | Five unique DTCG systems (Vitals, Triage, Atlas, Cobalt, Serein), byte-reproducible CSS compilation, WCAG AAA contrast recomputation from tokens, FSM reachability and double-submit locks, eleven parallel deterministic gates. | 8 | 100.0% | **PASSED** |
+| **5. Design Systems, DTCG Compiler & Deterministic Gate Tests** | `design_system/compiler.py & gates/run_all_gates.py` | Five unique DTCG systems (Vitals, Triage, Atlas, Cobalt, Serein), byte-reproducible CSS compilation, WCAG AAA contrast recomputation from tokens, FSM reachability and double-submit locks, eleven parallel deterministic gates. | 9 | 100.0% | **PASSED** |
 | **4. Security, PHI Redaction, Citation & Platform Adapter Tests** | `core/ & mcp_server/ & adapters/ & skills/` | SHA-256 cryptographic file integrity manifest (45 files: 24 skills, 11 core modules, dictionaries), PHI scrubbing (Egypt NID 14d, Saudi Iqama 10d, MRN), prompt injection defense, 2-stage citation entailment & population mismatch, live stdio MCP JSON-RPC contract, OpenAI strict parameters, scalar allowed-tools frontmatter in all 24 skills. | 11 | 100.0% | **PASSED** |
-| **TOTAL** | **Entire Ecosystem** | **End-to-End Automated Verification** | **67** | **100.0%** | **ALL_TESTS_PASSED** |
+| **TOTAL** | **Entire Ecosystem** | **End-to-End Automated Verification** | **68** | **100.0%** | **ALL_TESTS_PASSED** |
 
 ---
 

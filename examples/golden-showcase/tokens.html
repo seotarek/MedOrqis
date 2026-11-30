@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MedOrqis — Design Token Registry</title>
-  <meta name="description" content="Live DTCG token registry for four MedOrqis design systems with verified WCAG contrast evidence.">
+  <meta name="description" content="Live DTCG token registry for five MedOrqis design systems with verified WCAG contrast evidence.">
   <link rel="stylesheet" href="../../design_system/generated/vitals.css">
   <style>
     body { margin: 0; background-color: var(--md-sys-canvas); color: var(--md-sys-text); font-family: var(--md-sys-font-sans); line-height: 1.5; }
@@ -34,7 +34,7 @@
       <div><p class="eyebrow">MedOrqis / token registry</p><h1>Design token evidence</h1></div>
       <button class="control" type="button" id="theme-toggle">Toggle theme</button>
     </header>
-    <p>Four DTCG systems. Every value below is read from the source-of-truth JSON and every ratio is recomputed with the WCAG luminance equation — nothing is hardcoded in this page.</p>
+    <p>Five DTCG systems. Every value below is read from the source-of-truth JSON and every ratio is recomputed with the WCAG luminance equation — nothing is hardcoded in this page.</p>
     <div class="controls" role="group" aria-label="Choose design system">
       <button class="control" type="button" data-system="vitals" aria-pressed="true">Vitals</button>
       <button class="control" type="button" data-system="triage" aria-pressed="false">Triage</button>
@@ -90,7 +90,8 @@
       if (!m) return String(raw);
       if (stack.has(m[1]) || !(m[1] in flat)) throw new Error('bad token ref: ' + m[1]);
       stack.add(m[1]);
-      return resolve(flat[m[1]].$value, flat, stack);
+      const token = flat[m[1]];
+      return resolve(token && typeof token === 'object' ? token.$value : token, flat, stack);
     }
 
     function luminance(hex) {
