@@ -25,6 +25,7 @@ gates/
   bidi_gate.py                         # RTL dir/lang, bdi isolation, no flips
   a11y_gate.py                         # WCAG 2.2 names, focus, 44px targets
   performance_gate.py                  # CSS byte budgets, no external requests
+  visual_gate.py                       # snapshot spec integrity and selectors
   logical_gate.py                      # zero physical CSS axes
   fsm_gate.py                          # reachability, deadlocks, async locks
   antislop_gate.py                     # generic gradients, emoji, raw hex
@@ -66,6 +67,10 @@ The showcase implements the same graph at runtime with an in-flight guard.
 ## Anti-slop and directional neutrality
 
 No AI-indigo gradients, no raw emoji controls, no generic font stacks, no hardcoded hex outside token sources. All authored CSS uses `margin-inline`, `padding-inline`, `border-inline-start`, `min-block-size`, `min-inline-size` and logical border radii.
+
+## Visual regression specification
+
+`design_system/visual-snapshots.json` declares eight reproducible snapshots (both themes, all five systems, the RTL page and the token registry). The visual gate verifies every case points to a real page, a compiled CSS file, and selectors that exist. The spec is tool-agnostic: any headless browser runner can consume it with the fixed viewport and reduced-motion defaults.
 
 ## Live showcase
 

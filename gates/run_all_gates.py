@@ -34,6 +34,7 @@ GATES = [
     ("wcag-a11y-structure", "a11y_gate.py", ["examples/golden-showcase"]),
     ("security-sast", "security_gate.py", ["design_system", "examples/golden-showcase"]),
     ("performance-budget", "performance_gate.py", []),
+    ("visual-regression-spec", "visual_gate.py", []),
 ]
 
 
@@ -68,7 +69,7 @@ def main() -> int:
     for name, script, default_args in GATES:
         if args.target:
             # Gates with their own argument schema opt out of the generic override.
-            gate_args = default_args if script in {"performance_gate.py"} else [args.target]
+            gate_args = default_args if script in {"performance_gate.py", "visual_gate.py"} else [args.target]
         else:
             gate_args = default_args
         jobs.append((name, script, gate_args))
