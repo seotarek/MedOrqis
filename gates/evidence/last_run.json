@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-30T01:02:39.701904+00:00",
+  "timestamp": "2026-11-30T01:06:44.110682+00:00",
   "summary": {
     "gates": 9,
     "passed": 9,
@@ -517,9 +517,9 @@
       "report": {
         "gate": "logical-properties",
         "status": "PASS",
-        "checked_files": 14,
+        "checked_files": 15,
         "metrics": {
-          "declarations_scanned": 404
+          "declarations_scanned": 479
         },
         "findings": []
       }
@@ -596,13 +596,16 @@
       "report": {
         "gate": "layout-stability",
         "status": "PASS",
-        "checked_files": 2,
+        "checked_files": 3,
         "metrics": {
           "examples/golden-showcase/ar.html": {
             "max_depth": 6
           },
           "examples/golden-showcase/index.html": {
             "max_depth": 7
+          },
+          "examples/golden-showcase/tokens.html": {
+            "max_depth": 9
           }
         },
         "findings": []
@@ -615,12 +618,15 @@
       "report": {
         "gate": "wcag-a11y-structure",
         "status": "PASS",
-        "checked_files": 2,
+        "checked_files": 3,
         "metrics": {
           "examples/golden-showcase/ar.html": {
             "focus_visible": true
           },
           "examples/golden-showcase/index.html": {
+            "focus_visible": true
+          },
+          "examples/golden-showcase/tokens.html": {
             "focus_visible": true
           }
         },
@@ -634,7 +640,7 @@
       "report": {
         "gate": "security-sast",
         "status": "PASS",
-        "checked_files": 4,
+        "checked_files": 5,
         "metrics": {
           "patterns": 8,
           "allowlisted": 0

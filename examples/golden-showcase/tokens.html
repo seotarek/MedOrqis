@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-md-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MedOrqis — Design Token Registry</title>
+  <meta name="description" content="Live DTCG token registry for four MedOrqis design systems with verified WCAG contrast evidence.">
+  <link rel="stylesheet" href="../../design_system/generated/vitals.css">
+  <style>
+    body { margin: 0; background-color: var(--md-sys-canvas); color: var(--md-sys-text); font-family: var(--md-sys-font-sans); line-height: 1.5; }
+    .shell { max-inline-size: 76rem; margin-inline: auto; padding-inline: var(--md-sys-space-4); padding-block: var(--md-sys-space-8); }
+    .masthead { display: flex; flex-wrap: wrap; gap: var(--md-sys-space-3); justify-content: space-between; align-items: center; border-block-end: 1px solid var(--md-sys-border); padding-block-end: var(--md-sys-space-4); }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -0.02em; }
+    .eyebrow { font-family: var(--md-sys-font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--md-sys-text-muted); }
+    .controls { display: flex; flex-wrap: wrap; gap: var(--md-sys-space-2); margin-block: var(--md-sys-space-5); }
+    .control { min-block-size: 44px; min-inline-size: 44px; padding-inline: var(--md-sys-space-3); background-color: var(--md-sys-panel); color: var(--md-sys-text); border: 1px solid var(--md-sys-border); border-radius: var(--md-sys-radius-sm); cursor: pointer; }
+    .control[aria-pressed="true"] { background-color: var(--md-sys-accent); color: var(--md-sys-accent-text); }
+    .control:focus-visible { outline: 3px solid var(--md-sys-accent); outline-offset: 2px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--md-sys-space-4); }
+    .card { background-color: var(--md-sys-panel); border: 1px solid var(--md-sys-border); border-radius: var(--md-sys-radius-md); padding-inline: var(--md-sys-space-4); padding-block: var(--md-sys-space-4); }
+    .swatch-row { display: flex; align-items: center; gap: var(--md-sys-space-2); padding-block: 0.2rem; font-family: var(--md-sys-font-mono); font-size: 0.75rem; }
+    .swatch { inline-size: 1.5rem; block-size: 1.5rem; border: 1px solid var(--md-sys-border); border-radius: var(--md-sys-radius-sm); }
+    .pass { color: var(--md-sys-verified, var(--md-sys-accent)); }
+    .fail { color: var(--md-sys-danger); }
+    table { inline-size: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    th, td { padding-block: var(--md-sys-space-2); padding-inline: var(--md-sys-space-2); border-block-end: 1px solid var(--md-sys-border); text-align: start; }
+    th { font-family: var(--md-sys-font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--md-sys-text-muted); }
+    code { font-family: var(--md-sys-font-mono); font-size: 0.8em; }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <div><p class="eyebrow">MedOrqis / token registry</p><h1>Design token evidence</h1></div>
+      <button class="control" type="button" id="theme-toggle">Toggle theme</button>
+    </header>
+    <p>Four DTCG systems. Every value below is read from the source-of-truth JSON and every ratio is recomputed with the WCAG luminance equation — nothing is hardcoded in this page.</p>
+    <div class="controls" role="group" aria-label="Choose design system">
+      <button class="control" type="button" data-system="vitals" aria-pressed="true">Vitals</button>
+      <button class="control" type="button" data-system="triage" aria-pressed="false">Triage</button>
+      <button class="control" type="button" data-system="atlas" aria-pressed="false">Atlas</button>
+      <button class="control" type="button" data-system="cobalt" aria-pressed="false">Cobalt</button>
+    </div>
+    <section aria-labelledby="palette-heading">
+      <h2 id="palette-heading" class="eyebrow">Primitive palette</h2>
+      <div class="grid" id="palette"></div>
+    </section>
+    <section aria-labelledby="semantic-heading" style="margin-block-start: var(--md-sys-space-6)">
+      <h2 id="semantic-heading" class="eyebrow">Semantic tokens</h2>
+      <div class="grid" id="semantic"></div>
+    </section>
+    <section aria-labelledby="contrast-heading" style="margin-block-start: var(--md-sys-space-6)">
+      <h2 id="contrast-heading" class="eyebrow">Verified contrast</h2>
+      <div class="card"><table><thead><tr><th>Pair</th><th>Theme</th><th>Ratio</th><th>Required</th><th>Status</th></tr></thead><tbody id="contrast"></tbody></table></div>
+    </section>
+  </main>
+  <script>
+    const PATHS = {
+      vitals: '../../design_system/systems/vitals.json',
+      triage: '../../design_system/systems/triage.json',
+      atlas: '../../design_system/systems/atlas.json',
+      cobalt: '../../design_system/systems/cobalt.json'
+    };
+    const CSS = {
+      vitals: '../../design_system/generated/vitals.css',
+      triage: '../../design_system/generated/triage.css',
+      atlas: '../../design_system/generated/atlas.css',
+      cobalt: '../../design_system/generated/cobalt.css'
+    };
+    const REF = /^\{([a-zA-Z0-9_.-]+)\}$/;
+    let active = 'vitals';
+    let link = document.querySelector('link[data-md-system]');
+    if (!link) { link = document.createElement('link'); link.rel = 'stylesheet'; link.dataset.mdSystem = 'active'; document.head.appendChild(link); }
+
+    function flatTokens(node, prefix = '', out = {}) {
+      for (const [key, value] of Object.entries(node)) {
+        if (key.startsWith('$')) continue;
+        const path = prefix ? `${prefix}.${key}` : key;
+        if (value && typeof value === 'object' && '$value' in value) out[path] = value;
+        else if (value && typeof value === 'object') flatTokens(value, path, out);
+      }
+      return out;
+    }
+
+    function resolve(raw, flat, stack = new Set()) {
+      const m = REF.exec(String(raw).trim());
+      if (!m) return String(raw);
+      if (stack.has(m[1]) || !(m[1] in flat)) throw new Error('bad token ref: ' + m[1]);
+      stack.add(m[1]);
+      return resolve(flat[m[1]].$value, flat, stack);
+    }
+
+    function luminance(hex) {
+      const s = hex.trim().replace('#', '');
+      const rgb = [0, 2, 4].map((i) => parseInt(s.slice(i, i + 2), 16) / 255);
+      const [r, g, b] = rgb.map((c) => c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    }
+    function ratio(a, b) {
+      const la = luminance(a), lb = luminance(b);
+      return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+    }
+
+    async function load(id) {
+      active = id;
+      link.href = CSS[id];
+      document.documentElement.dataset.mdSystem = id;
+      document.querySelectorAll('[data-system]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.system === id)));
+      const data = await (await fetch(PATHS[id])).json();
+      const flat = flatTokens(data.tokens.primitive);
+      const resolved = {};
+      for (const [k, v] of Object.entries(flat)) resolved[k] = resolve(v.$value, flat);
+      const colors = Object.entries(flat).filter(([k]) => k.startsWith('color.') && resolved[k].startsWith('#'));
+      const groups = {};
+      colors.forEach(([path]) => {
+        const parts = path.split('.');
+        const group = parts[1];
+        (groups[group] ||= []).push(path);
+      });
+      const paletteEl = document.getElementById('palette');
+      paletteEl.replaceChildren();
+      for (const [name, paths] of Object.entries(groups)) {
+        const card = document.createElement('article');
+        card.className = 'card';
+        const heading = document.createElement('h3');
+        heading.textContent = name;
+        card.append(heading);
+        for (const p of paths) {
+          const row = document.createElement('div');
+          row.className = 'swatch-row';
+          const swatch = document.createElement('span');
+          swatch.className = 'swatch';
+          swatch.style.backgroundColor = resolved[p];
+          const label = document.createElement('span');
+          label.textContent = p.split('.').slice(2).join('.');
+          const code = document.createElement('code');
+          code.textContent = resolved[p];
+          row.append(swatch, label, code);
+          card.append(row);
+        }
+        paletteEl.append(card);
+      }
+
+      const semantics = data.tokens.semantic;
+      const semanticEl = document.getElementById('semantic');
+      semanticEl.replaceChildren();
+      for (const theme of ['light', 'dark']) {
+        const card = document.createElement('article');
+        card.className = 'card';
+        const heading = document.createElement('h3');
+        heading.textContent = theme;
+        card.append(heading);
+        for (const [name, token] of Object.entries(semantics[theme])) {
+          const value = resolve(token.$value, resolved);
+          const row = document.createElement('div');
+          row.className = 'swatch-row';
+          const swatch = document.createElement('span');
+          swatch.className = 'swatch';
+          swatch.style.backgroundColor = value;
+          const label = document.createElement('span');
+          label.textContent = name;
+          const code = document.createElement('code');
+          code.textContent = value;
+          row.append(swatch, label, code);
+          card.append(row);
+        }
+        semanticEl.append(card);
+      }
+
+      const tbody = document.getElementById('contrast');
+      tbody.replaceChildren();
+      for (const pair of data.contrastPairs) {
+        const min = pair.tier === 'text' ? 7 : 4.5;
+        for (const theme of pair.themes) {
+          const bg = resolve(semantics[theme][pair.bg].$value, resolved);
+          const fg = resolve(semantics[theme][pair.fg].$value, resolved);
+          const value = ratio(bg, fg);
+          const ok = value >= min;
+          const tr = document.createElement('tr');
+          for (const [text, className] of [
+            [pair.name, ''], [theme, ''], [value.toFixed(2) + ':1', ''],
+            [min + ':1', ''], [ok ? 'PASS' : 'FAIL', ok ? 'pass' : 'fail']
+          ]) {
+            const td = document.createElement('td');
+            td.textContent = text;
+            if (className) td.className = className;
+            tr.append(td);
+          }
+          tbody.append(tr);
+        }
+      }
+    }
+
+    document.querySelectorAll('[data-system]').forEach((b) => b.addEventListener('click', () => load(b.dataset.system)));
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      const root = document.documentElement;
+      root.dataset.mdTheme = root.dataset.mdTheme === 'dark' ? 'light' : 'dark';
+    });
+    load(active).catch((err) => {
+      const tbody = document.getElementById('contrast');
+      tbody.replaceChildren();
+      const tr = document.createElement('tr');
+      const td = document.createElement('td');
+      td.colSpan = 5;
+      td.className = 'fail';
+      td.textContent = err.message;
+      tr.append(td);
+      tbody.append(tr);
+    });
+  </script>
+</body>
+</html>

@@ -1,8 +1,8 @@
 # MedOrqis — Automated Verification Report (v2.1.1)
 
-**Execution Timestamp**: `2026-11-30T01:02:40.160332+00:00`  
-**Release Tag**: `v2.1.2-35-g763e179`  
-**Base Commit**: `763e1790ff09a3bd92282c5215c081398808ccc4`  
+**Execution Timestamp**: `2026-11-30T01:06:11.177387+00:00`  
+**Release Tag**: `v2.1.2-36-g8313e70`  
+**Base Commit**: `8313e70077a5c8d14b8db82937d274ffa49c9cbd`  
 **Overall Automated Status**: **ALL_TESTS_PASSED (100.0% Pass Rate)**  
 **Total Tests**: `65/65` passed  
 **Clinical Review Status**: `PENDING_INSTITUTIONAL_CLINICAL_SIGN_OFF` (Decoupled Governance Policy)

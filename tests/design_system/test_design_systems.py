@@ -63,6 +63,19 @@ class TestDesignSystems(unittest.TestCase):
         self.assertEqual(evidence["summary"]["gates"], 9)
         self.assertEqual(evidence["summary"]["failed"], 0)
 
+    def test_showcase_surfaces_are_safe(self):
+        showcase = ROOT / "examples/golden-showcase"
+        for name in ("index.html", "ar.html", "tokens.html"):
+            page = showcase / name
+            self.assertTrue(page.is_file(), f"missing showcase page: {name}")
+            text = page.read_text(encoding="utf-8")
+            self.assertIn("<html", text)
+            self.assertIn('lang=', text)
+            self.assertNotIn(".innerHTML", text)
+        registry = (showcase / "tokens.html").read_text(encoding="utf-8")
+        self.assertIn("replaceChildren", registry)
+        self.assertIn("createElement", registry)
+
     def test_fsm_graph_properties(self):
         spec = json.loads((ROOT / "design_system/fsm/component-states.json").read_text(encoding="utf-8"))
         for machine in spec["machines"]:
