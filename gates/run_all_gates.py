@@ -40,6 +40,7 @@ GATES = [
     ("docs-freshness", "docs_freshness_gate.py", []),
     ("system-registry", "system_registry_gate.py", ["design_system/systems"]),
     ("motion-theme", "motion_theme_gate.py", ["design_system/generated"]),
+    ("evidence-freshness", "evidence_gate.py", []),
 ]
 
 
@@ -71,10 +72,9 @@ def main() -> int:
     args = parser.parse_args()
 
     jobs = []
+    deferred = []  # gates that must run after evidence is written
     for name, script, default_args in GATES:
         if args.target:
-            # Only source-scanning gates accept a user target. Structural,
-            # contract and manifest gates must always inspect their own truth.
             scan_gates = {
                 "contrast_gate.py", "token_gate.py", "logical_gate.py",
                 "antislop_gate.py", "bidi_gate.py", "layout_gate.py",
@@ -83,32 +83,56 @@ def main() -> int:
             gate_args = [args.target] if script in scan_gates else default_args
         else:
             gate_args = default_args
-        jobs.append((name, script, gate_args))
+        if script == "evidence_gate.py":
+            deferred.append((name, script, gate_args))
+        else:
+            jobs.append((name, script, gate_args))
 
-    with ThreadPoolExecutor(max_workers=len(jobs)) as pool:
+    with ThreadPoolExecutor(max_workers=max(1, len(jobs))) as pool:
         results = list(pool.map(lambda j: run_gate(*j), jobs))
 
-    passed = sum(1 for r in results if r["exit_code"] == 0)
-    failed = len(results) - passed
-    evidence = {
-        "timestamp": datetime.now(timezone.utc).isoformat(),
-        "summary": {
-            "gates": len(results),
-            "passed": passed,
-            "failed": failed,
-            "status": "ALL_GATES_PASSED" if failed == 0 else "GATES_FAILED",
-        },
-        "results": results,
-    }
-    EVIDENCE.mkdir(parents=True, exist_ok=True)
-    (EVIDENCE / "last_run.json").write_text(
-        json.dumps(evidence, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
-    )
-    try:
-        from junit import emit_junit
-        emit_junit(evidence, EVIDENCE / "junit.xml")
-    except (ImportError, OSError):
-        pass  # JUnit is additive evidence; never fail a gate run over reporting.
+    def _write_evidence(results: list[dict]) -> dict:
+        passed = sum(1 for r in results if r["exit_code"] == 0)
+        failed_count = len(results) - passed
+        evidence = {
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "summary": {
+                "gates": len(results),
+                "passed": passed,
+                "failed": failed_count,
+                "status": "ALL_GATES_PASSED" if failed_count == 0 else "GATES_FAILED",
+            },
+            "results": results,
+        }
+        EVIDENCE.mkdir(parents=True, exist_ok=True)
+        (EVIDENCE / "last_run.json").write_text(
+            json.dumps(evidence, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
+        try:
+            from junit import emit_junit
+            emit_junit(evidence, EVIDENCE / "junit.xml")
+        except (ImportError, OSError):
+            pass
+        return evidence
+
+    # Write provisional evidence including deferred placeholders so that
+    # evidence-freshness validates against the full expected registry.
+    provisional = results + [{
+        "name": n, "exit_code": 0, "status": "PENDING",
+        "report": {"status": "PENDING", "gate": n, "findings": [], "metrics": {}},
+    } for n, _, _ in deferred]
+    evidence = _write_evidence(provisional)
+    for job in deferred:
+        dr = run_gate(*job)
+        # Replace placeholder with real result.
+        for i, r in enumerate(results):
+            pass
+        provisional = [r for r in provisional if r["name"] != job[0]] + [dr]
+        # Keep original ordering.
+        order = [n for n, _, _ in GATES]
+        provisional.sort(key=lambda r: order.index(r["name"]) if r["name"] in order else 999)
+        results = [r for r in provisional if r.get("status") != "PENDING"]
+        evidence = _write_evidence(provisional)
 
     if args.json:
         print(json.dumps(evidence, indent=2, ensure_ascii=False))
@@ -121,11 +145,11 @@ def main() -> int:
             findings = len(payload.get("findings", [])) if isinstance(payload, dict) else 0
             print(f"[{str(r['status']):5s}] {r['name']:<20s} exit={r['exit_code']} findings={findings}")
         print("-" * 68)
-        print(f"RESULT: {evidence['summary']['status']} ({passed}/{len(results)} gates passed)")
+        print(f"RESULT: {evidence['summary']['status']} ({evidence['summary']['passed']}/{len(results)} gates passed)")
         print(f"Evidence: {EVIDENCE.relative_to(ROOT)}/last_run.json")
         print("=" * 68)
 
-    return 0 if failed == 0 else 1
+    return 0 if evidence["summary"]["failed"] == 0 else 1
 
 
 if __name__ == "__main__":

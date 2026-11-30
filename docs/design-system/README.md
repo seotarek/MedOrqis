@@ -33,6 +33,7 @@ gates/
   docs_freshness_gate.py               # human copy vs machine-readable truth
   system_registry_gate.py              # every system wired into all surfaces
   motion_theme_gate.py                 # color-scheme and reduced-motion contract
+  evidence_gate.py                     # evidence matches orchestrator registry
   logical_gate.py                      # zero physical CSS axes
   fsm_gate.py                          # reachability, deadlocks, async locks
   antislop_gate.py                     # generic gradients, emoji, raw hex
@@ -52,7 +53,7 @@ Compile and verify:
 ```bash
 python3 design_system/compiler.py
 python3 design_system/compiler.py --check   # fails if generated CSS is stale
-python3 gates/run_all_gates.py              # all sixteen gates, real exit codes
+python3 gates/run_all_gates.py              # all seventeen gates, real exit codes
 ```
 
 ## Contrast governance
