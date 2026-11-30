@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuites name="medorqis-gates" tests="15" failures="0" errors="0">
+<testsuites name="medorqis-gates" tests="16" failures="0" errors="0">
 <testsuite name="contrast" tests="1" failures="0" errors="0">
   <testcase name="contrast" />
 </testsuite>
@@ -44,5 +44,8 @@
 </testsuite>
 <testsuite name="system-registry" tests="1" failures="0" errors="0">
   <testcase name="system-registry" />
+</testsuite>
+<testsuite name="motion-theme" tests="1" failures="0" errors="0">
+  <testcase name="motion-theme" />
 </testsuite>
 </testsuites>

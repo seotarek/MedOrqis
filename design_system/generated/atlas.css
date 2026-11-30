@@ -5,6 +5,7 @@
 :root {
   --md-system-id: atlas;
   --md-system-motif: folio-margin;
+  color-scheme: light dark;
   --md-t-color-mineral-100: #f8edca;
   --md-t-color-mineral-300: #d0b457;
   --md-t-color-mineral-500: #997d20;
@@ -122,5 +123,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .md-button { transition-duration: 0ms; }
+  *, *::before, *::after {
+    animation-duration: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0ms !important;
+    scroll-behavior: auto !important;
+  }
 }

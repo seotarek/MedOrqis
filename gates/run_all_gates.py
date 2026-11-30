@@ -39,6 +39,7 @@ GATES = [
     ("release-manifest", "release_gate.py", []),
     ("docs-freshness", "docs_freshness_gate.py", []),
     ("system-registry", "system_registry_gate.py", ["design_system/systems"]),
+    ("motion-theme", "motion_theme_gate.py", ["design_system/generated"]),
 ]
 
 

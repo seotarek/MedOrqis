@@ -5,6 +5,7 @@
 :root {
   --md-system-id: cobalt;
   --md-system-motif: blueprint-registration;
+  color-scheme: light dark;
   --md-t-color-alert-100: #ffe4e8;
   --md-t-color-alert-500: #ff8b98;
   --md-t-color-alert-700: #8c1a28;
@@ -123,5 +124,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .md-button { transition-duration: 0ms; }
+  *, *::before, *::after {
+    animation-duration: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0ms !important;
+    scroll-behavior: auto !important;
+  }
 }

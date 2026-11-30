@@ -5,6 +5,7 @@
 :root {
   --md-system-id: vitals;
   --md-system-motif: waveform-baseline;
+  color-scheme: light dark;
   --md-t-color-amber-100: #fff0d4;
   --md-t-color-amber-300: #f0b454;
   --md-t-color-amber-500: #b56b00;
@@ -121,5 +122,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .md-button { transition-duration: 0ms; }
+  *, *::before, *::after {
+    animation-duration: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0ms !important;
+    scroll-behavior: auto !important;
+  }
 }
