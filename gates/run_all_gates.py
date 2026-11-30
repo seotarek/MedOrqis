@@ -41,6 +41,7 @@ GATES = [
     ("system-registry", "system_registry_gate.py", ["design_system/systems"]),
     ("motion-theme", "motion_theme_gate.py", ["design_system/generated"]),
     ("evidence-freshness", "evidence_gate.py", []),
+    ("manifest-integrity", "manifest_gate.py", []),
 ]
 
 
@@ -121,6 +122,8 @@ def main() -> int:
         "name": n, "exit_code": 0, "status": "PENDING",
         "report": {"status": "PENDING", "gate": n, "findings": [], "metrics": {}},
     } for n, _, _ in deferred]
+    order = [n for n, _, _ in GATES]
+    provisional.sort(key=lambda r: order.index(r["name"]) if r["name"] in order else 999)
     evidence = _write_evidence(provisional)
     for job in deferred:
         dr = run_gate(*job)

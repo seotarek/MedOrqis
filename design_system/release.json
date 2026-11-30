@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "release": "1.4.1",
+  "release": "1.4.2",
   "released": "2026-11-30",
   "policy": "Semantic versioning for the design-system layer. MAJOR: token contract breaking change. MINOR: new system or gate. PATCH: token value or copy fix.",
   "systems": {
@@ -34,10 +34,17 @@
     }
   },
   "gates": {
-    "count": 17,
+    "count": 18,
     "policy": "All gates must exit 0 before a release is tagged."
   },
   "changelog": [
+    {
+      "version": "1.4.2",
+      "date": "2026-12-01",
+      "changes": [
+        "Add manifest-integrity gate; compiler manifest includes release version and checks JSON artifacts"
+      ]
+    },
     {
       "version": "1.4.1",
       "date": "2026-11-30",

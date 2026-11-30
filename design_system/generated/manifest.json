@@ -1,6 +1,7 @@
 {
   "compiler": "design_system/compiler.py",
-  "version": 1,
+  "manifestVersion": 2,
+  "release": "1.4.2",
   "systems": [
     {
       "id": "asepsis",

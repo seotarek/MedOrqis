@@ -1,8 +1,8 @@
 {
-  "timestamp": "2026-11-30T21:55:21.225971+00:00",
+  "timestamp": "2026-11-30T22:05:09.916664+00:00",
   "summary": {
-    "gates": 17,
-    "passed": 17,
+    "gates": 18,
+    "passed": 18,
     "failed": 0,
     "status": "ALL_GATES_PASSED"
   },
@@ -1067,11 +1067,11 @@
         "status": "PASS",
         "checked_files": 2,
         "metrics": {
-          "release": "1.4.1",
+          "release": "1.4.2",
           "systems": 7,
-          "declared_gates": 17,
-          "actual_gates": 17,
-          "changelog_entries": 8
+          "declared_gates": 18,
+          "actual_gates": 18,
+          "changelog_entries": 9
         },
         "findings": []
       }
@@ -1087,7 +1087,7 @@
         "metrics": {
           "docs_checked": 6,
           "system_count": 7,
-          "gate_count": 17
+          "gate_count": 18
         },
         "findings": []
       }
@@ -1131,9 +1131,24 @@
         "status": "PASS",
         "checked_files": 3,
         "metrics": {
-          "expected_gates": 17,
-          "json_gates": 17,
-          "junit_suites": 17
+          "expected_gates": 18,
+          "json_gates": 18,
+          "junit_suites": 18
+        },
+        "findings": []
+      }
+    },
+    {
+      "name": "manifest-integrity",
+      "exit_code": 0,
+      "status": "PASS",
+      "report": {
+        "gate": "manifest-integrity",
+        "status": "PASS",
+        "checked_files": 1,
+        "metrics": {
+          "systems": 7,
+          "manifest_entries": 7
         },
         "findings": []
       }
