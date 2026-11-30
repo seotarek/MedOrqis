@@ -40,6 +40,7 @@
       <button class="control" type="button" data-system="triage" aria-pressed="false">Triage</button>
       <button class="control" type="button" data-system="atlas" aria-pressed="false">Atlas</button>
       <button class="control" type="button" data-system="cobalt" aria-pressed="false">Cobalt</button>
+      <button class="control" type="button" data-system="serein" aria-pressed="false">Serein</button>
     </div>
     <section aria-labelledby="palette-heading">
       <h2 id="palette-heading" class="eyebrow">Primitive palette</h2>
@@ -59,13 +60,15 @@
       vitals: '../../design_system/systems/vitals.json',
       triage: '../../design_system/systems/triage.json',
       atlas: '../../design_system/systems/atlas.json',
-      cobalt: '../../design_system/systems/cobalt.json'
+      cobalt: '../../design_system/systems/cobalt.json',
+      serein: '../../design_system/systems/serein.json'
     };
     const CSS = {
       vitals: '../../design_system/generated/vitals.css',
       triage: '../../design_system/generated/triage.css',
       atlas: '../../design_system/generated/atlas.css',
-      cobalt: '../../design_system/generated/cobalt.css'
+      cobalt: '../../design_system/generated/cobalt.css',
+      serein: '../../design_system/generated/serein.css'
     };
     const REF = /^\{([a-zA-Z0-9_.-]+)\}$/;
     let active = 'vitals';

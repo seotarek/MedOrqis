@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-30T01:09:32.276208+00:00",
+  "timestamp": "2026-11-30T01:18:22.252794+00:00",
   "summary": {
     "gates": 9,
     "passed": 9,
@@ -14,9 +14,9 @@
       "report": {
         "gate": "contrast",
         "status": "PASS",
-        "checked_files": 4,
+        "checked_files": 5,
         "metrics": {
-          "pairs_checked": 50,
+          "pairs_checked": 62,
           "minimum_text": 7.0,
           "minimum_ui": 4.5,
           "ratios": [
@@ -255,6 +255,114 @@
               "pass": true
             },
             {
+              "system": "serein",
+              "pair": "Serein body on canvas",
+              "theme": "light",
+              "tier": "text",
+              "ratio": 17.618,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "serein",
+              "pair": "Serein body on canvas",
+              "theme": "dark",
+              "tier": "text",
+              "ratio": 17.618,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "serein",
+              "pair": "Serein muted on panel",
+              "theme": "light",
+              "tier": "text",
+              "ratio": 10.259,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "serein",
+              "pair": "Serein muted on panel",
+              "theme": "dark",
+              "tier": "text",
+              "ratio": 9.182,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "serein",
+              "pair": "Serein action label",
+              "theme": "light",
+              "tier": "text",
+              "ratio": 10.624,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "serein",
+              "pair": "Serein action label",
+              "theme": "dark",
+              "tier": "text",
+              "ratio": 11.542,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "serein",
+              "pair": "Serein warning on canvas",
+              "theme": "light",
+              "tier": "text",
+              "ratio": 7.544,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "serein",
+              "pair": "Serein warning on canvas",
+              "theme": "dark",
+              "tier": "text",
+              "ratio": 11.731,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "serein",
+              "pair": "Serein danger on canvas",
+              "theme": "light",
+              "tier": "text",
+              "ratio": 8.835,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "serein",
+              "pair": "Serein danger on canvas",
+              "theme": "dark",
+              "tier": "text",
+              "ratio": 9.674,
+              "minimum": 7.0,
+              "pass": true
+            },
+            {
+              "system": "serein",
+              "pair": "Serein border on panel",
+              "theme": "light",
+              "tier": "ui",
+              "ratio": 4.627,
+              "minimum": 4.5,
+              "pass": true
+            },
+            {
+              "system": "serein",
+              "pair": "Serein border on panel",
+              "theme": "dark",
+              "tier": "ui",
+              "ratio": 6.171,
+              "minimum": 4.5,
+              "pass": true
+            },
+            {
               "system": "triage",
               "pair": "Triage body on canvas",
               "theme": "light",
@@ -482,7 +590,7 @@
       "report": {
         "gate": "dtcg-token-integrity",
         "status": "PASS",
-        "checked_files": 4,
+        "checked_files": 5,
         "metrics": {
           "systems": {
             "atlas": {
@@ -494,6 +602,11 @@
               "primitives": 42,
               "semantic_keys": 11,
               "pairs": 7
+            },
+            "serein": {
+              "primitives": 39,
+              "semantic_keys": 10,
+              "pairs": 6
             },
             "triage": {
               "primitives": 42,
@@ -517,9 +630,9 @@
       "report": {
         "gate": "logical-properties",
         "status": "PASS",
-        "checked_files": 15,
+        "checked_files": 17,
         "metrics": {
-          "declarations_scanned": 479
+          "declarations_scanned": 537
         },
         "findings": []
       }

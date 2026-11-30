@@ -17,11 +17,11 @@ from _core.contrast import contrast_ratio, hex_to_rgb, system_tokens  # noqa: E4
 
 
 class TestDesignSystems(unittest.TestCase):
-    def test_four_unique_systems(self):
+    def test_five_unique_systems(self):
         systems = [load_system(p) for p in sorted((ROOT / "design_system/systems").glob("*.json"))]
-        self.assertEqual([s["id"] for s in systems], ["atlas", "cobalt", "triage", "vitals"])
-        self.assertEqual(len({s["signature"]["motif"] for s in systems}), 4)
-        self.assertEqual(len({s["name"] for s in systems}), 4)
+        self.assertEqual([s["id"] for s in systems], ["atlas", "cobalt", "serein", "triage", "vitals"])
+        self.assertEqual(len({s["signature"]["motif"] for s in systems}), 5)
+        self.assertEqual(len({s["name"] for s in systems}), 5)
 
     def test_compiler_is_reproducible_and_logical(self):
         for src in sorted((ROOT / "design_system/systems").glob("*.json")):

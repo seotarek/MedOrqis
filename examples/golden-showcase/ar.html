@@ -30,6 +30,7 @@
       <button class="control" type="button" data-system="triage" aria-pressed="false">ترياج</button>
       <button class="control" type="button" data-system="atlas" aria-pressed="false">أطلس</button>
       <button class="control" type="button" data-system="cobalt" aria-pressed="false">كوبالت</button>
+      <button class="control" type="button" data-system="serein" aria-pressed="false">سيرين</button>
     </div>
 
     <section class="card" aria-labelledby="dose-title">
@@ -45,6 +46,7 @@
         <li>ترياج — الطوارئ والإسعاف الأولي.</li>
         <li>أطلس — الأدلة والمراجع العلمية.</li>
         <li>كوبالت — السجلات والتدقيق الإداري.</li>
+        <li>سيرين — واجهات المرضى وتجربة هادئة منخفضة التحفيز.</li>
       </ul>
     </section>
   </main>
@@ -54,7 +56,8 @@
       vitals: '../../design_system/generated/vitals.css',
       triage: '../../design_system/generated/triage.css',
       atlas: '../../design_system/generated/atlas.css',
-      cobalt: '../../design_system/generated/cobalt.css'
+      cobalt: '../../design_system/generated/cobalt.css',
+      serein: '../../design_system/generated/serein.css'
     };
     let link = document.querySelector('link[data-md-system]');
     if (!link) { link = document.createElement('link'); link.rel = 'stylesheet'; link.dataset.mdSystem = 'active'; document.head.appendChild(link); }

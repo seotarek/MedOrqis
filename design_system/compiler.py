@@ -118,6 +118,8 @@ def emit_css(data: dict[str, Any]) -> str:
         add(f"  --md-sys-hairline: {resolved['dimension.hairline']['value']};")
     if "dimension.margin" in resolved:
         add(f"  --md-sys-margin: {resolved['dimension.margin']['value']};")
+    if "dimension.halo" in resolved:
+        add(f"  --md-sys-halo: {resolved['dimension.halo']['value']};")
     add("}")
     add("")
 

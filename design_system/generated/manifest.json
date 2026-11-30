@@ -19,6 +19,14 @@
       "sha256": "77290b2f9d3bc6ce6ce7ba187ca78fdae7d2d6878383245793feb6dc99b72c2c"
     },
     {
+      "id": "serein",
+      "name": "Serein",
+      "tier": "patient-accessibility",
+      "source": "design_system/systems/serein.json",
+      "output": "design_system/generated/serein.css",
+      "sha256": "f9ee416df78037ba6fe9fbb8215bf895a36fa6d9d1d4198f204cda8365a6ae70"
+    },
+    {
       "id": "triage",
       "name": "Triage",
       "tier": "emergency-response",
