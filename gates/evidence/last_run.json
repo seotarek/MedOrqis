@@ -1,8 +1,8 @@
 {
-  "timestamp": "2026-11-30T02:21:34.794249+00:00",
+  "timestamp": "2026-11-30T02:30:04.648399+00:00",
   "summary": {
-    "gates": 13,
-    "passed": 13,
+    "gates": 14,
+    "passed": 14,
     "failed": 0,
     "status": "ALL_GATES_PASSED"
   },
@@ -839,9 +839,25 @@
         "metrics": {
           "release": "1.2.0",
           "systems": 5,
-          "declared_gates": 13,
-          "actual_gates": 13,
+          "declared_gates": 14,
+          "actual_gates": 14,
           "changelog_entries": 3
+        },
+        "findings": []
+      }
+    },
+    {
+      "name": "docs-freshness",
+      "exit_code": 0,
+      "status": "PASS",
+      "report": {
+        "gate": "docs-freshness",
+        "status": "PASS",
+        "checked_files": 6,
+        "metrics": {
+          "docs_checked": 6,
+          "system_count": 5,
+          "gate_count": 14
         },
         "findings": []
       }

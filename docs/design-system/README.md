@@ -18,7 +18,7 @@ design_system/
   compiler.py                         # deterministic CSS compiler
   generated/{id}.css                   # committed, byte-reproducible CSS
   generated/manifest.json              # SHA-256 of every generated artifact
-  fsm/component-states.json            # three component state machines
+  fsm/component-states.json            # four component state machines
 gates/
   contrast_gate.py                     # WCAG 2.2 AAA text / AA UI math
   token_gate.py                        # DTCG tier, reference and theme symmetry
@@ -28,6 +28,7 @@ gates/
   visual_gate.py                       # snapshot spec integrity and selectors
   css_contract_gate.py                 # compiled component contract and syntax
   release_gate.py                      # semver manifest vs actual systems/gates
+  docs_freshness_gate.py               # human copy vs machine-readable truth
   logical_gate.py                      # zero physical CSS axes
   fsm_gate.py                          # reachability, deadlocks, async locks
   antislop_gate.py                     # generic gradients, emoji, raw hex
@@ -47,7 +48,7 @@ Compile and verify:
 ```bash
 python3 design_system/compiler.py
 python3 design_system/compiler.py --check   # fails if generated CSS is stale
-python3 gates/run_all_gates.py              # all six gates, real exit codes
+python3 gates/run_all_gates.py              # all fourteen gates, real exit codes
 ```
 
 ## Contrast governance
