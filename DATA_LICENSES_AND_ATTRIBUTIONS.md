@@ -1,6 +1,8 @@
 # MedOrqis — Data Licenses, Attribution & Redistribution Policy
 
-## 1. Proprietary & Restricted Medical Terminology Policy
+## 1. Third-Party Restricted Medical Terminology Policy
+
+This repository is licensed under Apache 2.0 (see `LICENSE`). The policy below concerns third-party terminology databases only and does not restrict the Apache-2.0 licence of this repository's contents.
 To ensure full compliance with international copyright and data licensing standards:
 - **No Unlicensed Database Dumps**: This repository does NOT dump, redistribute, or mirror full proprietary or restricted terminology databases (e.g., full SNOMED CT releases, LOINC databases, or proprietary drug compendia).
 - **Curated Educational Subset**: Local dictionaries (`dictionaries/`) contain only small, license-compliant reference subsets (<200 high-frequency terms) explicitly selected for testing deterministic algorithms, negation detection, and safety guardrails.
